@@ -2,9 +2,10 @@
 """视觉/文本模型调用封装（DashScope OpenAI 兼容端点）。
 
 用法：
-  python tools/vlm.py --img pages/v1/ch001-.../p0001.jpg --prompt "描述这一页"
+  python tools/vlm.py --img pages/.../p0001.jpg --prompt "描述这一页"
   python tools/vlm.py --selftest
 环境：DASHSCOPE_API_KEY（不落盘、不打印）
+可用视觉模型（本账号实测）：qwen3-vl-plus
 """
 import argparse
 import base64
@@ -28,7 +29,7 @@ def client():
         key = os.environ.get('DASHSCOPE_API_KEY')
         if not key:
             raise SystemExit('缺少 DASHSCOPE_API_KEY')
-        _client = OpenAI(api_key=key, base_url=BASE, timeout=120, max_retries=2)
+        _client = OpenAI(api_key=key, base_url=BASE, timeout=180, max_retries=2)
     return _client
 
 
@@ -46,12 +47,7 @@ def mime(path):
     return 'image/jpeg'
 
 
-def ask_img(path, prompt, model=None, max_tokens=1200, temperature=0.1, json_only=False):
-    """返回 (text, usage_dict)。"""
-    model = model or MODEL_VLM
-    content = [{"type": "image_url",
-                "image_url": {"url": "data:%s;base64,%s" % (mime(path), b64(path))}},
-               {"type": "text", "text": prompt}]
+def _call(content, model, max_tokens, temperature, json_only):
     kwargs = {}
     if json_only:
         kwargs['response_format'] = {"type": "json_object"}
@@ -59,28 +55,33 @@ def ask_img(path, prompt, model=None, max_tokens=1200, temperature=0.1, json_onl
     r = client().chat.completions.create(
         model=model, messages=[{"role": "user", "content": content}],
         max_tokens=max_tokens, temperature=temperature, **kwargs)
-    txt = r.choices[0].message.content or ''
     u = r.usage
     usage = {'prompt': getattr(u, 'prompt_tokens', None),
              'completion': getattr(u, 'completion_tokens', None),
              'sec': round(time.time() - t0, 2), 'model': model}
-    return txt, usage
+    return (r.choices[0].message.content or ''), usage
+
+
+def ask_img(path, prompt, model=None, max_tokens=1200, temperature=0.1, json_only=False):
+    content = [{"type": "image_url",
+                "image_url": {"url": "data:%s;base64,%s" % (mime(path), b64(path))}},
+               {"type": "text", "text": prompt}]
+    return _call(content, model or MODEL_VLM, max_tokens, temperature, json_only)
+
+
+def ask_imgs(paths, prompt, model=None, max_tokens=1200, temperature=0.1, json_only=False):
+    """多图输入：顺序即提示词里的「第 1 张 / 第 2 张」。"""
+    content = []
+    for p in paths:
+        content.append({"type": "image_url",
+                        "image_url": {"url": "data:%s;base64,%s" % (mime(p), b64(p))}})
+    content.append({"type": "text", "text": prompt})
+    return _call(content, model or MODEL_VLM, max_tokens, temperature, json_only)
 
 
 def ask_text(prompt, model=None, max_tokens=2000, temperature=0.2, json_only=False):
-    model = model or MODEL_TXT
-    kwargs = {}
-    if json_only:
-        kwargs['response_format'] = {"type": "json_object"}
-    t0 = time.time()
-    r = client().chat.completions.create(
-        model=model, messages=[{"role": "user", "content": prompt}],
-        max_tokens=max_tokens, temperature=temperature, **kwargs)
-    u = r.usage
-    return (r.choices[0].message.content or '',
-            {'prompt': getattr(u, 'prompt_tokens', None),
-             'completion': getattr(u, 'completion_tokens', None),
-             'sec': round(time.time() - t0, 2), 'model': model})
+    content = [{"type": "text", "text": prompt}]
+    return _call(content, model or MODEL_TXT, max_tokens, temperature, json_only)
 
 
 def selftest():
