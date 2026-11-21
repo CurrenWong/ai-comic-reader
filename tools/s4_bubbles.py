@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""S4 文本行 → 气泡聚类，并挂到 S6 的 panel 上。
+"""S4 文本行 → 气泡聚类，挂到 S6 的 panel 上，并做名字校验。
 
 输入：data/ocr.jsonl、data/pages.vlm.jsonl
-输出：data/panels.jsonl（一行一页，含 panels + 每格台词）
+输出：data/panels.jsonl（一行一页）
 
 聚类规则：两行若水平重叠且垂直间距 < 1.2 倍行高，则并入同一气泡。
+名字校验：模型给的人名若与人物卡发色锚点冲突，降级为 unknown_x 并保留 name_hint。
 """
 import argparse
 import json
@@ -12,6 +13,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
 OCR = os.path.join(ROOT, 'data', 'ocr.jsonl')
 VLM = os.path.join(ROOT, 'data', 'pages.vlm.jsonl')
 OUT = os.path.join(ROOT, 'data', 'panels.jsonl')
@@ -74,7 +76,6 @@ def center(box):
 
 
 def in_panel(nbox, pbbox):
-    """nbox/bbox 均为 0-1000 归一化 [x,y,w,h]。"""
     cx, cy = center([nbox[0], nbox[1], nbox[0] + nbox[2], nbox[1] + nbox[3]])
     px, py, pw, ph = pbbox
     return px <= cx <= px + pw and py <= cy <= py + ph
@@ -101,7 +102,6 @@ def main():
         panels = []
         if v:
             panels = v['vlm'].get('panels') or []
-        # 把气泡挂到格
         for b in bubbles:
             b['panel'] = None
             for pn in panels:
@@ -113,8 +113,29 @@ def main():
             pn['dialogue'] = ''.join(b['text'] for b in pn['bubbles'])
         rows.append({'page': e['page'], 'chapter': e['chapter'], 'vol': e['vol'],
                      'local_page': e['local_page'], 'file': e['file'],
-                     'panels': panels, 'orphan_bubbles': [b for b in bubbles if b['panel'] is None],
+                     'panels': panels,
+                     'orphan_bubbles': [b for b in bubbles if b['panel'] is None],
                      'page_summary': (v or {}).get('vlm', {}).get('page_summary')})
+
+    # —— 名字校验：需要整章台词做语境，故在全部格构建完之后统一过一遍 ——
+    rej_total = 0
+    try:
+        import s4b_nameguard as ng
+        roster = ng.load_roster()
+        by_ch = {}
+        for r in rows:
+            by_ch.setdefault(r['chapter'], []).append(r)
+        for ch, rs in by_ch.items():
+            ctext = ng.collect_chapter_text(rs)
+            for r in rs:
+                for pn in r['panels']:
+                    for nm, why in ng.guard(pn, roster, ctext):
+                        rej_total += 1
+                        if a.chapter:
+                            print('  ! p%d 格%s 弃用「%s」：%s'
+                                  % (r['page'], pn.get('id'), nm, why))
+    except Exception as ex:
+        print('  名字校验跳过：', ex)
 
     # 合并写：按 page 覆盖，保留其它章节
     old = {}
@@ -134,7 +155,8 @@ def main():
     tot_panels = sum(len(r['panels']) for r in rows)
     tot_b = sum(len(pn['bubbles']) for r in rows for pn in r['panels'])
     orph = sum(len(r['orphan_bubbles']) for r in rows)
-    print('pages %d | panels %d | 格内气泡 %d | 未挂格气泡 %d' % (len(rows), tot_panels, tot_b, orph))
+    print('pages %d | panels %d | 格内气泡 %d | 未挂格 %d | 弃名 %d'
+          % (len(rows), tot_panels, tot_b, orph, rej_total))
     print('->', OUT)
 
 
