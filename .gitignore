@@ -1,0 +1,39 @@
+# —— 二进制 / 大文件一律不入库 ——
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.pdf
+*.epub
+*.mobi
+*.azw3
+*.zip
+*.7z
+*.tar
+*.gz
+
+# 原书与解包产物
+src/
+pages/
+data/ocr.jsonl
+data/pages.jsonl
+data/comic.db
+data/comic.db-*
+data/vectors/
+chars/refs/*.jpg
+chars/refs/*.png
+
+# 渲染中间物
+plan/png/
+*.pyc
+__pycache__/
+.venv/
+venv/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
