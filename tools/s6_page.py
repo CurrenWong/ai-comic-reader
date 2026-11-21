@@ -85,10 +85,25 @@ def upscale(path, factor=1.6, dst=None):
 def run(path, factor=1.6, model=None):
     src = upscale(path, factor)
     prompt = PROMPT % {'names': load_names()}
-    txt, usage = vlm.ask_img(src, prompt, model=model, max_tokens=2000,
+    txt, usage = vlm.ask_img(src, prompt, model=model, max_tokens=3000,
                              temperature=0.05, json_only=True)
     m = re.search(r'\{.*\}', txt, re.S)
-    data = json.loads(m.group(0)) if m else {'raw': txt}
+    data = None
+    if m:
+        try:
+            data = json.loads(m.group(0))
+        except Exception:
+            try:
+                from json_repair import repair_json
+                fixed = repair_json(m.group(0), return_objects=True)
+                if isinstance(fixed, dict):
+                    data = fixed
+                    data.setdefault('flags', []).append('json_repaired')
+            except Exception:
+                pass
+    if data is None:
+        data = {'panels': [], 'page_summary': '', 'flags': ['json_parse_failed'],
+                'raw': txt[:800]}
     return data, usage
 
 

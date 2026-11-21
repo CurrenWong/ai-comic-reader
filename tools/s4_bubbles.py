@@ -116,9 +116,20 @@ def main():
                      'panels': panels, 'orphan_bubbles': [b for b in bubbles if b['panel'] is None],
                      'page_summary': (v or {}).get('vlm', {}).get('page_summary')})
 
+    # 合并写：按 page 覆盖，保留其它章节
+    old = {}
+    if os.path.exists(OUT):
+        for line in open(OUT, encoding='utf-8'):
+            try:
+                r0 = json.loads(line)
+                old[r0['page']] = r0
+            except Exception:
+                pass
+    for r in rows:
+        old[r['page']] = r
     with open(OUT, 'w', encoding='utf-8') as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + '\n')
+        for k in sorted(old):
+            f.write(json.dumps(old[k], ensure_ascii=False) + '\n')
 
     tot_panels = sum(len(r['panels']) for r in rows)
     tot_b = sum(len(pn['bubbles']) for r in rows for pn in r['panels'])
