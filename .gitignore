@@ -19,8 +19,9 @@
 # 原书与解包产物
 src/
 pages/
-data/ocr.jsonl
-data/pages.jsonl
+data/*.jsonl
+!data/samples/*.jsonl
+data/tmp/
 data/comic.db
 data/comic.db-*
 data/vectors/
