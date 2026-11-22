@@ -38,3 +38,14 @@ venv/
 .idea/
 Thumbs.db
 desktop.ini
+
+# 人物图像与拼图（体积大，按需本地保留）
+chars/*.jpg
+chars/heads/
+chars/gallery/
+chars/refs/
+data/tmp/
+data/_superseded/*.jsonl
+
+# 一次性脚本的中间产物
+tools/__pycache__/
