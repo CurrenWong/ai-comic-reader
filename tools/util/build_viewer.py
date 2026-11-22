@@ -122,12 +122,27 @@ def main():
 
     # 无簇人物（靠规则筛人 / 台词锚点认定，比如玄离、郑先生）
     for name, v in names.items():
-        if [p for p in v.get('pids', []) if not p.startswith('NOCLUSTER_')]:
-            continue
+        real_pids = [p for p in v.get('pids', []) if not p.startswith('NOCLUSTER_')]
+        # 已被簇覆盖的图不再重复展示
+        covered = set()
+        for pid in real_pids:
+            c = next((x for x in graph['persons'] if x['id'] == pid), None)
+            if c:
+                covered |= set(c.get('members', []))
+
         imgs, pages, rdesc = collect_hits(name)
         for e in v.get('extra_members', []):
             if e not in imgs:
                 imgs.append(e)
+        extra_imgs = [m for m in imgs if m not in covered]
+
+        # 无簇：全量展示；有簇：只在「未被簇覆盖的命中图」够多时才单独出一张卡
+        if real_pids and len(extra_imgs) < 5:
+            continue
+        if not real_pids:
+            imgs = extra_imgs
+        else:
+            imgs = extra_imgs
         mem = [t for t in (thumb(m) for m in imgs) if t]
         n_img += len(mem)
         if not pages and name in final:
@@ -135,7 +150,7 @@ def main():
         desc = (edits.get('persons', {}) or {}).get(name) or \
             (edits.get('clusters', {}) or {}).get('NOCLUSTER_' + name) or rdesc or (v.get('note') or '')
         persons.append({
-            'id': 'NOCLUSTER_' + name,
+            'id': ('NOCLUSTER_' + name) if not real_pids else ('HITS_' + name),
             'name': name,
             'hair': '',
             'style': '',
@@ -145,7 +160,8 @@ def main():
             'pages': pages,
             'chapters': [ch for ch in dict.fromkeys(page_ch.get(pg) for pg in
                                                    sorted(set(pages))) if ch],
-            'source': 'nocluster',
+            'source': 'nocluster' if not real_pids else 'hits',
+            'pids': real_pids,
         })
 
     payload = {
@@ -383,7 +399,11 @@ function card(p, maxN) {
     <h2>${nameVal || p.id} <span class="pill">${p.id}</span>
       ${p.hair ? '<span class="pill">发色 ' + p.hair + '</span>' : ''}
       ${p.style ? '<span class="pill">发型 ' + p.style + '</span>' : ''}
-      ${p.source === 'nocluster' ? '<span class="pill" style="background:#fef3c7;color:#92400e">无簇·规则筛人</span>' : ''}
+      ${p.source === 'nocluster'
+          ? '<span class="pill" style="background:#fef3c7;color:#92400e">无簇·规则筛人</span>'
+          : (p.source === 'hits'
+             ? '<span class="pill" style="background:#e0e7ff;color:#3730a3">规则/扫描命中图</span>'
+             : '')}
       ${outN ? '<span class="pill" style="background:#fee2e2;color:#991b1b">已剔除 ' + outN + '</span>' : ''}
     </h2>
     <div class="meta">${p.pages.length} 页 · ${p.chapters.length} 章 ·
