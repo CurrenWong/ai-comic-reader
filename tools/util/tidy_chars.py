@@ -4,7 +4,7 @@ import os
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-os.chdir(os.path.join(ROOT, 'chars'))
+os.chdir(os.path.join(ROOT, 'chars', 'img'))
 
 KEEP = {
     'final_清凝.jpg', 'final_老君.jpg', 'final_无限.jpg', 'final_玄离.jpg',

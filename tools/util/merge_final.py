@@ -20,6 +20,7 @@ PAIRS = [('老君', ['named_老君.json', 'named_老君_b.json']),
 
 
 def main():
+    os.makedirs(os.path.join(ROOT, 'chars', 'img'), exist_ok=True)
     report = []
     for name, files in PAIRS:
         hits = {}
@@ -128,7 +129,7 @@ def main():
                 im.thumbnail((cw - 8, chh - 6))
                 sheet.paste(im, (x, y))
             dr.text((x + 2, y + chh), 'p%d' % h['page'], fill=(30, 30, 30))
-        out = os.path.join(ROOT, 'chars', 'final_%s.jpg' % name)
+        out = os.path.join(ROOT, 'chars', 'img', 'final_%s.jpg' % name)
         sheet.save(out, quality=90)
         print('   ->', out, sheet.size)
 

@@ -108,6 +108,8 @@
 | `rule_<名>.json` | 外观规则筛出的人 | step10 |
 | `named_<名>.json` | 全书扫描命中 | step20 |
 | `chars/人物档案.md` | 已确认人物的档案例（外观/图/页表/证据），自动合成勿手改 | util/build_profiles |
+| `chars/img/*.jpg` | 汇总拼图：`final_<名>`（代表图集合）、`merge_map`、`person_table`、`cast_sheet` | util/merge_final / merge_map / person_table |
+| `chars/temp/` | 临时缩略图与一次性拼图，可删 | build_viewer / 人工 |
 
 ## 四、执行顺序（详见 PIPELINE.md）
 

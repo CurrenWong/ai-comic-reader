@@ -19,17 +19,18 @@
 |---|---|---|
 | `heads/` | **单个人头裁图**，命名 `p0019_3_1.jpg` = 第 19 页、第 3 格、第 1 个人 | `step06_heads` |
 | `gallery/` | **按簇编号分目录**（`v1c02-24` = 卷一第 2 章第 24 槽位），每个目录里是该簇的裁图副本 | `step19_gallery` |
+| `img/` | **汇总拼图**（人物代表图集合、映射图、小结表），见下节 | `merge_final` / `merge_map` / `person_table` |
 | `refs/` | 手工挑的参考图（35 张），用于种子比对 | 人工 / `auto_seed` |
 | `temp/` | **临时文件，可随时删**，见下 | — |
 
-## 三、根目录保留的拼图（当前有效）
+## 三、img/ 里的拼图（当前有效）
 
 | 文件 | 用途 |
 |---|---|
-| `final_清凝.jpg` `final_老君.jpg` `final_无限.jpg` `final_玄离.jpg` `final_郑先生.jpg` | 五个人物的代表图集合（每人一张拼图，挑图/复核用） |
-| `merge_map.jpg` | 人物 ↔ 簇 的映射可视化，一眼看谁混进了谁 |
-| `person_table.jpg` | 人物页数小结表 |
-| `cast_sheet.jpg` | 各章人物表拼图 |
+| `img/final_清凝.jpg` `img/final_老君.jpg` `img/final_无限.jpg` `img/final_玄离.jpg` `img/final_郑先生.jpg` | 五个人物的代表图集合（每人一张拼图，挑图/复核用） |
+| `img/merge_map.jpg` | 人物 ↔ 簇 的映射可视化，一眼看谁混进了谁 |
+| `img/person_table.jpg` | 人物页数小结表 |
+| `img/cast_sheet.jpg` | 各章人物表拼图 |
 
 ## 四、temp/ 里是什么
 

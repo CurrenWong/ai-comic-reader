@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, 'data', 'casts.json'), encoding='utf-8'))
-OUT = os.path.join(ROOT, 'chars', 'cast_sheet.jpg')
+OUT = os.path.join(ROOT, 'chars', 'img', 'cast_sheet.jpg')
 
 want = sys.argv[1:] or ['二六 无限', '一二 医者', '二四 读书']
 rows = [c for c in D['casts'] if any(w in c['chapter'] for w in want)]

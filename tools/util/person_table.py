@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 SRC = os.environ.get('SRC', os.path.join(ROOT, 'data', 'person_graph3.json'))
 D = json.load(open(SRC, encoding='utf-8'))
 ps = D['persons']
-OUT = os.path.join(ROOT, 'chars', 'person_table.jpg')
+OUT = os.path.join(ROOT, 'chars', 'img', 'person_table.jpg')
 TOPN = int(sys.argv[1]) if len(sys.argv) > 1 else 24
 
 dist = Counter()

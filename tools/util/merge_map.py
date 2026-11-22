@@ -53,7 +53,7 @@ for i, (name, info) in enumerate(UN.items()):
         d.text((x + 2, y + CH - 26), pid, fill=(190, 60, 40), font=f2)
         x += CW
 
-sheet.save(os.path.join(ROOT, 'chars', 'merge_map.jpg'), quality=92)
-print('-> chars/merge_map.jpg', sheet.size)
+sheet.save(os.path.join(ROOT, 'chars', 'img', 'merge_map.jpg'), quality=92)
+print('-> chars/img/merge_map.jpg', sheet.size)
 for name, info in UN.items():
     print('%-5s %s  页数 %d' % (name, info.get('pids'), pages.get(name, 0)))
