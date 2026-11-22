@@ -1,0 +1,113 @@
+[
+ {
+  "id": "Q01",
+  "seed": "chars/heads/p0777_4_1.jpg",
+  "desc": "深蓝色长发，覆盖额头，侧脸低头微笑，戴大圆形蓝色耳饰",
+  "score": 6.5,
+  "chapters": 12,
+  "pages": 28,
+  "alts": [
+   "chars/heads/p0777_4_1.jpg",
+   "chars/heads/p0205_5_2.jpg",
+   "chars/heads/p0157_4_2.jpg",
+   "chars/heads/p0092_2_4.jpg"
+  ]
+ },
+ {
+  "id": "Q02",
+  "seed": "chars/heads/p0205_1_1.jpg",
+  "desc": "侧脸尖耳，灰黑短发，眯眼笑，咬红色食物",
+  "score": 6.37,
+  "chapters": 5,
+  "pages": 13,
+  "alts": [
+   "chars/heads/p0205_1_1.jpg",
+   "chars/heads/p0067_1_1.jpg",
+   "chars/heads/p0169_2_3.jpg",
+   "chars/heads/p0018_3_5.jpg"
+  ]
+ },
+ {
+  "id": "Q03",
+  "seed": "chars/heads/p0173_1_3.jpg",
+  "desc": "远景小人，黑发高髻，戴黑色冠饰，面部模糊",
+  "score": 6.5,
+  "chapters": 4,
+  "pages": 14,
+  "alts": [
+   "chars/heads/p0173_1_3.jpg",
+   "chars/heads/p0131_1_1.jpg",
+   "chars/heads/p0137_2_1.jpg",
+   "chars/heads/p0130_3_2.jpg"
+  ]
+ },
+ {
+  "id": "Q04",
+  "seed": "chars/heads/p0208_3_7.jpg",
+  "desc": "蓝短发，蓝色瞳孔，戴黑色头带（中间有银色矩形装饰）和大型圆形蓝色耳环",
+  "score": 6.5,
+  "chapters": 4,
+  "pages": 8,
+  "alts": [
+   "chars/heads/p0208_3_7.jpg",
+   "chars/heads/p0077_2_1.jpg",
+   "chars/heads/p0110_3_3.jpg",
+   "chars/heads/p0127_3_5.jpg"
+  ]
+ },
+ {
+  "id": "Q05",
+  "seed": "chars/heads/p0048_4_7.jpg",
+  "desc": "深棕色齐刘海短发，扎双小髻（发髻处有浅色发饰），侧脸，睁大眼睛，无明显耳饰",
+  "score": 6.5,
+  "chapters": 4,
+  "pages": 7,
+  "alts": [
+   "chars/heads/p0048_4_7.jpg",
+   "chars/heads/p0162_6_3.jpg",
+   "chars/heads/p0223_1_2.jpg",
+   "chars/heads/p0023_3_2.jpg"
+  ]
+ },
+ {
+  "id": "Q06",
+  "seed": "chars/heads/p0108_3_1.jpg",
+  "desc": "黑色短卷发，扎双马尾（左侧可见蓝色发带），蓝瞳，张嘴大笑，左耳可见",
+  "score": 6.5,
+  "chapters": 3,
+  "pages": 10,
+  "alts": [
+   "chars/heads/p0108_3_1.jpg",
+   "chars/heads/p0105_2_1.jpg",
+   "chars/heads/p0091_3_1.jpg",
+   "chars/heads/p0072_3_1.jpg"
+  ]
+ },
+ {
+  "id": "Q07",
+  "seed": "chars/heads/p0145_4_1.jpg",
+  "desc": "齐肩短发，深灰褐色微卷，蓝瞳，无明显配饰",
+  "score": 6.5,
+  "chapters": 3,
+  "pages": 7,
+  "alts": [
+   "chars/heads/p0145_4_1.jpg",
+   "chars/heads/p0010_2_9.jpg",
+   "chars/heads/p0146_4_2.jpg",
+   "chars/heads/p0128_2_2.jpg"
+  ]
+ },
+ {
+  "id": "Q08",
+  "seed": "chars/heads/p0022_4_2.jpg",
+  "desc": "黑色齐刘海短发，浅蓝绿色大眼睛，张嘴惊讶表情，无配饰",
+  "score": 4.08,
+  "chapters": 3,
+  "pages": 6,
+  "alts": [
+   "chars/heads/p0022_4_2.jpg",
+   "chars/heads/p0042_1_2.jpg",
+   "chars/heads/p0152_4_1.jpg"
+  ]
+ }
+]

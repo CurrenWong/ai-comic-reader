@@ -1,0 +1,2584 @@
+[
+ {
+  "id": "Q01",
+  "n_chapters": 12,
+  "pages": 28,
+  "desc": "深蓝色长发，覆盖额头，侧脸低头微笑，戴大圆形蓝色耳饰",
+  "rep": "chars/heads/p0146_5_2.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 17
+   },
+   {
+    "name": "清凝",
+    "score": 8
+   },
+   {
+    "name": "玄离",
+    "score": 2
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q02",
+  "n_chapters": 5,
+  "pages": 13,
+  "desc": "侧脸尖耳，灰黑短发，眯眼笑，咬红色食物",
+  "rep": "chars/heads/p0235_2_4.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 16
+   },
+   {
+    "name": "小清凝",
+    "score": 4
+   },
+   {
+    "name": "玄离",
+    "score": 2
+   },
+   {
+    "name": "老君",
+    "score": 2
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q03",
+  "n_chapters": 4,
+  "pages": 14,
+  "desc": "远景小人，黑发高髻，戴黑色冠饰，面部模糊",
+  "rep": "chars/heads/p0033_2_7.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 24
+   },
+   {
+    "name": "小清凝",
+    "score": 11
+   },
+   {
+    "name": "老君",
+    "score": 7
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q04",
+  "n_chapters": 4,
+  "pages": 8,
+  "desc": "蓝短发，蓝色瞳孔，戴黑色头带（中间有银色矩形装饰）和大型圆形蓝色耳环",
+  "rep": "chars/heads/p0077_2_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "玄离",
+    "score": 2
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q05",
+  "n_chapters": 4,
+  "pages": 7,
+  "desc": "深棕色齐刘海短发，扎双小髻（发髻处有浅色发饰），侧脸，睁大眼睛，无明显耳饰",
+  "rep": "chars/heads/p0023_3_2.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 12
+   },
+   {
+    "name": "无限",
+    "score": 10
+   },
+   {
+    "name": "清凝",
+    "score": 5
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q06",
+  "n_chapters": 3,
+  "pages": 10,
+  "desc": "黑色短卷发，扎双马尾（左侧可见蓝色发带），蓝瞳，张嘴大笑，左耳可见",
+  "rep": "chars/heads/p0074_1_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 6
+   },
+   {
+    "name": "小清凝",
+    "score": 4
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q07",
+  "n_chapters": 3,
+  "pages": 7,
+  "desc": "齐肩短发，深灰褐色微卷，蓝瞳，无明显配饰",
+  "rep": "chars/heads/p0145_4_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 11
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q08",
+  "n_chapters": 3,
+  "pages": 6,
+  "desc": "黑色齐刘海短发，浅蓝绿色大眼睛，张嘴惊讶表情，无配饰",
+  "rep": "chars/heads/p0022_4_2.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 12
+   },
+   {
+    "name": "玄离",
+    "score": 11
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q09",
+  "n_chapters": 2,
+  "pages": 6,
+  "desc": "黑色短发，略凌乱；浅灰绿色瞳孔；左脸颊有小污渍；右耳戴单颗水滴形耳坠；表情委屈含泪",
+  "rep": "chars/heads/p0006_4_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "老君",
+    "score": 2
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q10",
+  "n_chapters": 2,
+  "pages": 6,
+  "desc": "侧脸女性/少年，黑发垂髻，遮面，仅露半脸轮廓与一只眼",
+  "rep": "chars/heads/p0018_1_6.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 11
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q11",
+  "n_chapters": 2,
+  "pages": 5,
+  "desc": "男性，侧脸，长黑发披肩，留短须，面部半遮，右眼可见",
+  "rep": "chars/heads/p0012_3_10.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 11
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q12",
+  "n_chapters": 2,
+  "pages": 5,
+  "desc": "黑色中长发，额前有碎发，左脸颊有污渍与划痕，闭眼，肤色偏白，无明显配饰",
+  "rep": "chars/heads/p0066_5_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 5
+   },
+   {
+    "name": "清凝",
+    "score": 2
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q13",
+  "n_chapters": 2,
+  "pages": 5,
+  "desc": "绿皮肤蛙类头，戴黑帽，小眼，无发",
+  "rep": "chars/heads/p0798_4_6.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 17
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q14",
+  "n_chapters": 2,
+  "pages": 5,
+  "desc": "黑色高髻，插簪，女性，侧脸，略带忧伤表情",
+  "rep": "chars/heads/p0037_3_15.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 42
+   },
+   {
+    "name": "老君",
+    "score": 26
+   },
+   {
+    "name": "玄离",
+    "score": 21
+   },
+   {
+    "name": "小清凝",
+    "score": 9
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q15",
+  "n_chapters": 2,
+  "pages": 5,
+  "desc": "深蓝绿色短发，束起部分发尾；浅绿色瞳孔；无显著配饰",
+  "rep": "chars/heads/p0222_4_1.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 10
+   },
+   {
+    "name": "老君",
+    "score": 2
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q16",
+  "n_chapters": 2,
+  "pages": 4,
+  "desc": "短发蓬松，黑发，黑瞳，张嘴，远景较模糊",
+  "rep": "chars/heads/p0029_1_14.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 5
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q17",
+  "n_chapters": 2,
+  "pages": 4,
+  "desc": "黑长发，齐刘海，蓝色大眼睛，头戴青绿色蝴蝶结发饰",
+  "rep": "chars/heads/p0541_3_1.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 2
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q18",
+  "n_chapters": 2,
+  "pages": 4,
+  "desc": "束发髻，深色，闭眼，远景略模糊",
+  "rep": "chars/heads/p0112_2_2.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 3
+   },
+   {
+    "name": "清凝",
+    "score": 2
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q19",
+  "n_chapters": 2,
+  "pages": 3,
+  "desc": "深棕色长发，部分垂落遮眼；浅灰绿色瞳孔；双眼睁开，眼神锐利，眉间有细纹；无明显配饰",
+  "rep": "chars/heads/p0004_3_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 7
+   },
+   {
+    "name": "无限",
+    "score": 3
+   },
+   {
+    "name": "老君",
+    "score": 2
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q20",
+  "n_chapters": 2,
+  "pages": 3,
+  "desc": "深棕短发，扎小髻，侧脸，可见耳饰轮廓",
+  "rep": "chars/heads/p0029_2_7.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q21",
+  "n_chapters": 1,
+  "pages": 4,
+  "desc": "仅见部分头顶与白发后脑勺，无面部特征，疑似同一老者背影",
+  "rep": "chars/heads/p0795_3_3.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q22",
+  "n_chapters": 1,
+  "pages": 3,
+  "desc": "黑色长发，额前有金色头带/刘海覆盖部分额头，双眼细长锐利（瞳色深），双耳戴银色大圆环耳环，嘴角微扬露尖牙，面部有胡茬；为正面近景特写",
+  "rep": "chars/heads/p0535_1_1.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q23",
+  "n_chapters": 1,
+  "pages": 3,
+  "desc": "黑色长发背影（仅后脑与部分发丝可见），无配饰",
+  "rep": "chars/heads/p0104_3_5.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q24",
+  "n_chapters": 1,
+  "pages": 3,
+  "desc": "灰白短发，鬓角斑白；戴棕褐色官帽（带红边与方形金属饰片）；浓密八字胡；闭眼微笑；浅色瞳孔",
+  "rep": "chars/heads/p0047_3_6.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 3
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q25",
+  "n_chapters": 1,
+  "pages": 3,
+  "desc": "灰白短发束顶髻，无胡须，瞳色深，表情惊恐张口",
+  "rep": "chars/heads/p0175_1_1.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q26",
+  "n_chapters": 1,
+  "pages": 3,
+  "desc": "短发束髻，发色深褐，面带笑容，额前有细碎刘海",
+  "rep": "chars/heads/p0173_2_2.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q27",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发，远景，极小，仅头部剪影",
+  "rep": "chars/heads/p0047_1_12.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q28",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发，仅部分可见，侧脸轮廓",
+  "rep": "chars/heads/p0073_1_8.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q29",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发，孩童脸型，大眼睛，咧嘴笑，无配饰",
+  "rep": "chars/heads/p0073_1_7.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q30",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发蓬松，圆脸，睁大双眼张嘴大笑，无配饰",
+  "rep": "chars/heads/p0060_1_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q31",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑短发，浓眉，八字胡，络腮胡短须，正脸略侧，神情严肃",
+  "rep": "chars/heads/p0056_2_2.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 4
+   },
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "老君",
+    "score": 4
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q32",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑短发双髻（或双丸子），红晕脸颊，眯眼笑",
+  "rep": "chars/heads/p0087_3_7.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q33",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑短发，侧脸，仅部分可见，远景",
+  "rep": "chars/heads/p0097_2_7.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q34",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深灰/黑短发凌乱，侧脸，戴黑色眼罩覆盖双眼，额前有碎发；无其他配饰",
+  "rep": "chars/heads/p0153_2_4.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q35",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "卷曲黑短发（及肩），蓝色眼睛，无明显配饰，略带惊愕表情",
+  "rep": "chars/heads/p0107_2_3.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q36",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发（部分遮脸），仅露右半脸与一只眼睛，头顶有问号符号（非身体部分，但属头部区域标注）",
+  "rep": "chars/heads/p0131_2_3.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q37",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发束起，侧脸，戴简单发簪，表情惊讶",
+  "rep": "chars/heads/p0263_4_2.jpg",
+  "candidates": [
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "玄离"
+ },
+ {
+  "id": "Q38",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发，束起或戴发冠（顶部轮廓较整齐），侧脸，有深色头饰/发带痕迹",
+  "rep": "chars/heads/p0191_2_3.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q39",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝/黑短发微翘，戴圆形眼镜，侧脸微笑，有小辫或发饰细节",
+  "rep": "chars/heads/p0193_5_3.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 7
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q40",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发，蓬松凌乱，戴圆形眼镜，瞳色深；头微低，侧脸可见",
+  "rep": "chars/heads/p0191_6_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q41",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发束成小髻，浓眉怒目，瞳色深黑，无配饰",
+  "rep": "chars/heads/p0249_2_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 7
+   },
+   {
+    "name": "无限",
+    "score": 3
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q42",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑短发，侧后方视角，仅见后脑与部分侧脸，无明显特征",
+  "rep": "chars/heads/p0209_3_6.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q43",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发凌乱，戴黄色头带，睁眼怒视，面部有胡茬，仅露上半脸",
+  "rep": "chars/heads/p0544_4_3.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q44",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑短发，齐刘海，蓝色大眼睛，左侧发间系青色蝴蝶结",
+  "rep": "chars/heads/p0512_3_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q45",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "远景小人，黑发束顶髻，戴黑色头巾/冠饰，面部模糊",
+  "rep": "chars/heads/p0033_2_6.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "老君",
+    "score": 3
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q46",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑发高髻（丸子头），黑瞳，面带惊愕表情，脸颊有红晕",
+  "rep": "chars/heads/p0055_3_5.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q47",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "双髻黑发，蓝绿色丝带束发，蓝瞳，张嘴笑，侧脸朝右",
+  "rep": "chars/heads/p0059_2_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q48",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "中长蓝发，额前有黑色发带，蓝瞳，戴蓝色大耳环",
+  "rep": "chars/heads/p0102_2_2.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q49",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑卷发及肩，尖耳，紫瞳，戴红绳项链，微笑",
+  "rep": "chars/heads/p0097_2_3.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q50",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "短黑发，戴浅色头巾，侧脸，左耳有黑色纹身状装饰，瞳色深",
+  "rep": "chars/heads/p0116_3_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q51",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "仰视视角，短黑发，张嘴惊叫，戴红色围巾，面部夸张变形",
+  "rep": "chars/heads/p0267_2_4.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 3
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q52",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "圆脸少年，短黑发，张嘴惊呼，无明显配饰",
+  "rep": "chars/heads/p0267_3_2.jpg",
+  "candidates": [
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "玄离"
+ },
+ {
+  "id": "Q53",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑发束起，戴红色头巾/发带，仅露后脑与部分侧脸轮廓",
+  "rep": "chars/heads/p0263_1_3.jpg",
+  "candidates": [
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "玄离"
+ },
+ {
+  "id": "Q54",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "正面，短黑发，张嘴似喊叫，眉目清晰",
+  "rep": "chars/heads/p0173_1_6.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q55",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "远景小人头，黑卷发，绿衣，面部简化",
+  "rep": "chars/heads/p0235_2_9.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q56",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "女性头，黑发高盘髻，插红花，戴金色大耳环，浓眉大眼，咧嘴笑",
+  "rep": "chars/heads/p0237_1_6.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 3
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q57",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "远景小人头，黑发，极小，仅大致轮廓",
+  "rep": "chars/heads/p0196_3_9.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q58",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "远景儿童/少年，黑发短，小脸，黑瞳",
+  "rep": "chars/heads/p0245_2_13.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q59",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "远景女性，黑发低髻，小脸，黑瞳，模糊但可辨",
+  "rep": "chars/heads/p0245_2_10.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q60",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "仅露右侧半脸轮廓，短黑发，闭眼微笑，无明显配饰（远景局部）",
+  "rep": "chars/heads/p0248_1_3.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 3
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q61",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "同上人物，黑发高髻配深色发簪，垂发；浅绿色瞳孔；左眼微眯、右眼睁大，嘴角上扬呈说话状",
+  "rep": "chars/heads/p0228_2_2.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 10
+   },
+   {
+    "name": "小清凝",
+    "score": 3
+   },
+   {
+    "name": "清凝",
+    "score": 3
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q62",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深灰蓝色长发，尖耳，紫色瞳孔，戴金色耳环与红色颈饰",
+  "rep": "chars/heads/p0157_7_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q63",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝长发双垂髻，额前齐刘海，黄绿色瞳，尖耳，右耳戴小环",
+  "rep": "chars/heads/p0796_7_2.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q64",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝长发束起，闭眼，无配饰",
+  "rep": "chars/heads/p0181_3_4.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 3
+   },
+   {
+    "name": "老君",
+    "score": 3
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q65",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝色长发（部分遮脸），金色环形耳饰，仅后脑与侧脸轮廓可见",
+  "rep": "chars/heads/p0233_2_3.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 3
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q66",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝色长发披散，侧躺闭眼，黑瞳（闭合），无配饰",
+  "rep": "chars/heads/p0221_1_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q67",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "蓝长发，额前缠白色绷带，浅蓝瞳色，侧脸仰卧",
+  "rep": "chars/heads/p0223_3_1.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 10
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q68",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝色长发披肩，侧脸轮廓清晰；仅见鼻、唇与下颌线，无可见眼睛或瞳色；无配饰",
+  "rep": "chars/heads/p0228_3_2.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 10
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q69",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝长发束起，部分发丝垂落，背影视角，无可见瞳色或配饰",
+  "rep": "chars/heads/p0539_1_1.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q70",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "蓝长发，中分，细长眉眼，闭目，无明显配饰",
+  "rep": "chars/heads/p0512_3_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q71",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "蓝中长发垂肩，闭眼微笑，侧脸，无配饰",
+  "rep": "chars/heads/p0515_3_3.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 4
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q72",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "蓝长发束起，浅蓝色瞳孔，侧脸，无配饰",
+  "rep": "chars/heads/p0515_3_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 4
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q73",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色长发背影/侧后方，仅见部分发丝轮廓，无面部特征",
+  "rep": "chars/heads/p0062_3_3.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q74",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "侧脸，黑长发盘起，戴绿色环形耳饰，浅色瞳孔（可见部分）",
+  "rep": "chars/heads/p0052_1_4.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q75",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色长发背影/侧后方，仅见后脑与部分发丝，无面部特征",
+  "rep": "chars/heads/p0079_1_3.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q76",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑长发编辫，侧脸，戴耳饰，远景较小",
+  "rep": "chars/heads/p0097_2_6.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q77",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝/黑长发及肩，额前有白色束发带，侧脸可见，瞳色浅（可能浅蓝或灰），衣领有白纹饰",
+  "rep": "chars/heads/p0125_3_4.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q78",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "蓝长发束于脑后，额前有黑色发带，蓝色瞳孔，侧脸望向右方",
+  "rep": "chars/heads/p0265_3_1.jpg",
+  "candidates": [
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "玄离"
+ },
+ {
+  "id": "Q79",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝黑色中长发，略蓬松，尖耳（精灵耳），双眼睁大呈白色无瞳孔状，表情惊恐",
+  "rep": "chars/heads/p0215_1_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q80",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色长发及肩，略蓬松，侧脸，浅色瞳孔，无明显配饰",
+  "rep": "chars/heads/p0212_2_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q81",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色长发，额前有金色头带，左耳戴银色大圆环耳饰，侧脸，黑瞳",
+  "rep": "chars/heads/p0536_4_1.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q82",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色长发，侧脸，发间系青蓝色蝴蝶结（带白边），浅色皮肤，可见一只眼睛",
+  "rep": "chars/heads/p0516_6_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q83",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "短发，深色，戴头盔/护额，金属反光",
+  "rep": "chars/heads/p0010_2_14.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 10
+   },
+   {
+    "name": "老君",
+    "score": 3
+   },
+   {
+    "name": "无限",
+    "score": 3
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q84",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "浅色短发，头顶有蝴蝶结状装饰，无明显瞳色（侧脸/背影视角）",
+  "rep": "chars/heads/p0122_1_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q85",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深色短发，侧脸，可见耳廓与下颌线，无明显配饰",
+  "rep": "chars/heads/p0264_1_1.jpg",
+  "candidates": [
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "玄离"
+ },
+ {
+  "id": "Q86",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色齐肩短发+刘海，蓝色大眼睛",
+  "rep": "chars/heads/p0189_3_2.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 3
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q87",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "背影头部，深色短发，仅后脑勺与颈部上部可见",
+  "rep": "chars/heads/p0246_1_7.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q88",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "浅绿色蓬松圆形发型（类似云朵/菜花），白色简笔画眼睛（两点为瞳），无明显配饰",
+  "rep": "chars/heads/p0028_1_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 10
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q89",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "齐刘海短卷发，深棕色；大而圆的青绿色瞳孔；左耳戴浅蓝环形耳饰",
+  "rep": "chars/heads/p0120_3_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q90",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深棕色头发盘成双髻（或丸子头），大眼睛，手捂嘴，表情惊讶",
+  "rep": "chars/heads/p0116_1_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q91",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深棕短卷发，黑色小眼（Q版），无配饰",
+  "rep": "chars/heads/p0130_3_6.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q92",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "无可见头部细节；仅对话气泡‘小花儿……’，无头像或人物轮廓",
+  "rep": "chars/heads/p0166_1_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 3
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q93",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑长直+齐刘海+蓝瞳+粉色蝴蝶结领饰",
+  "rep": "chars/heads/p0774_4_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q94",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "绿色蛙脸，戴黑色高帽，黄色耳廓状装饰，单眼眯笑，无发",
+  "rep": "chars/heads/p0798_4_4.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q95",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深棕色低髻发型（侧后视角），可见部分蓝瞳，无配饰",
+  "rep": "chars/heads/p0211_3_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q96",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "灰白短发，戴棕色官帽（帽顶平、前有深色带与方形饰片），八字胡，眯眼笑，侧脸朝左",
+  "rep": "chars/heads/p0047_4_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q97",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "灰白短发，老年男性，侧脸，轮廓模糊",
+  "rep": "chars/heads/p0037_3_11.jpg",
+  "candidates": [
+   {
+    "name": "玄离",
+    "score": 10
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "玄离"
+ },
+ {
+  "id": "Q98",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色长发垂至肩下，右侧发髻用青蓝色布带束起，侧脸轮廓清晰，耳垂可见，无耳饰",
+  "rep": "chars/heads/p0107_1_5.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q99",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短发，发髻插红花，侧脸，浅色瞳孔",
+  "rep": "chars/heads/p0236_5_6.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 4
+   },
+   {
+    "name": "清凝",
+    "score": 3
+   },
+   {
+    "name": "无限",
+    "score": 3
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q100",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑发束髻，远景小人，仅头部轮廓可见",
+  "rep": "chars/heads/p0196_4_6.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q101",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色盘发髻，插有细簪（隐约可见），侧脸望向左下方，黑瞳，手掩口部",
+  "rep": "chars/heads/p0059_1_3.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q102",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深蓝短发侧影（Q版），仅见后脑与部分侧脸轮廓",
+  "rep": "chars/heads/p0130_3_8.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q103",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "黑色短卷发，双马尾（右侧可见小蓝蝴蝶结），大圆眼，张嘴笑，无明显配饰",
+  "rep": "chars/heads/p0091_6_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q104",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "浅棕卷发，中分，右侧耳垂戴黑色小圆环耳饰；闭眼笑，露出尖牙（吸血鬼特征）；肤色苍白",
+  "rep": "chars/heads/p0800_2_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q105",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "束发髻，深灰褐色短发，睁大双眼，瞳色浅灰，面部惊恐扭曲",
+  "rep": "chars/heads/p0172_2_1.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q106",
+  "n_chapters": 1,
+  "pages": 2,
+  "desc": "深青灰色中长发，束成小髻（顶髻），额前有碎发；浅绿色瞳孔；左脸颊有一滴汗珠；无明显配饰",
+  "rep": "chars/heads/p0224_1_1.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 10
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q107",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑色短发，远景小头像，侧脸，黑瞳模糊",
+  "rep": "chars/heads/p0081_3_8.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q108",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑色短发，圆脸，睁大双眼，表情紧张，无配饰",
+  "rep": "chars/heads/p0151_3_7.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q109",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "远景背影，黑短发，戴黑色兜帽或头巾，仅见后脑轮廓",
+  "rep": "chars/heads/p0117_3_8.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q110",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑色短发带尖耳，红瞳，戴红色颈饰（同左上角色，为同一人）",
+  "rep": "chars/heads/p0170_3_4.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q111",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深蓝色中短发，额前有黑色发带，蓝瞳，面带温和微笑",
+  "rep": "chars/heads/p0161_3_2.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q112",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "幼童黑短发，圆脸，大眼笑，无配饰",
+  "rep": "chars/heads/p0771_4_9.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q113",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑短发，浓黑粗眉，八字胡，闭眼大笑侧脸，无明显配饰",
+  "rep": "chars/heads/p0197_3_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q114",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑色短发双髻，发尾系浅青色丝带；侧脸微怒，眯眼，黑瞳",
+  "rep": "chars/heads/p0215_4_4.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q115",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "远景人物，黑发，模糊，无法辨识细节",
+  "rep": "chars/heads/p0037_4_5.jpg",
+  "candidates": [
+   {
+    "name": "玄离",
+    "score": 10
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "玄离"
+ },
+ {
+  "id": "Q116",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "远景小童头，黑发齐刘海，圆脸笑眼，细节模糊",
+  "rep": "chars/heads/p0087_5_6.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q117",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "侧脸黑发，部分遮面，仅见一只眼睛，发型简洁",
+  "rep": "chars/heads/p0087_5_3.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q118",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑发，闭眼熟睡，面部朝上，有Zzz睡眠符号覆盖",
+  "rep": "chars/heads/p0124_3_5.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q119",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "仰卧，短黑发，面部苍白，闭眼，无明显配饰",
+  "rep": "chars/heads/p0778_3_4.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 4
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ },
+ {
+  "id": "Q120",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑发束起，仅露后脑与部分侧脸，远景模糊",
+  "rep": "chars/heads/p0196_4_3.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q121",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "齐刘海黑发，扎双髻，大眼睛，浅色瞳孔，穿绿衣",
+  "rep": "chars/heads/p0196_4_2.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q122",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深蓝色中长发，额前有白色束发带，紫灰色瞳（与上一格同人）",
+  "rep": "chars/heads/p0169_3_4.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q123",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深蓝色中长发，额前有白色横带发饰，正面略侧，深蓝瞳孔",
+  "rep": "chars/heads/p0169_4_2.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q124",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深蓝色中长发，低头侧脸，发尾微翘，无明显配饰",
+  "rep": "chars/heads/p0143_2_3.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q125",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "正面，深蓝色长发，蓝色瞳孔，额间有白点标记，戴黑色细头带",
+  "rep": "chars/heads/p0141_3_2.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q126",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "蓝紫色长发，侧脸，发量蓬松，戴大型蓝色圆环耳饰，与上一格蓝发角色为同一人（角度不同）",
+  "rep": "chars/heads/p0126_3_5.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q127",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深蓝色中长发侧分，戴大圆形蓝色耳环，侧脸，浅色瞳（细节模糊）",
+  "rep": "chars/heads/p0776_1_2.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q128",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深蓝色中长发，微卷，侧脸，黑瞳，无显著配饰",
+  "rep": "chars/heads/p0196_3_4.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q129",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "远景坐姿人物，黑中长发，穿蓝袍，面部模糊但可见头部轮廓",
+  "rep": "chars/heads/p0065_2_3.jpg",
+  "candidates": [
+   {
+    "name": "小清凝",
+    "score": 1
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "玄离",
+    "score": 1
+   }
+  ],
+  "best": "小清凝"
+ },
+ {
+  "id": "Q130",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "蓝黑色中长发，额前有白色束发带，浅蓝色瞳孔，侧脸略带惊讶表情",
+  "rep": "chars/heads/p0125_3_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q131",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑长发垂肩，侧后方视角，仅见后脑与部分侧脸轮廓，无明显特征",
+  "rep": "chars/heads/p0778_4_4.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   },
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q132",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "黑色长发编成粗辫垂于背后，尖长精灵耳外露，背影视角无面部特征",
+  "rep": "chars/heads/p0213_3_1.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q133",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深色短发，发型蓬松，面部瘦削，眼神惊惶，无配饰",
+  "rep": "chars/heads/p0008_1_4.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 4
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q134",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "齐肩短发，深灰黑色；双眼紧闭，泪水滑落；无明显配饰",
+  "rep": "chars/heads/p0006_5_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q135",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深色短发，侧后方背影，仅见后脑轮廓，极小但勉强可辨",
+  "rep": "chars/heads/p0162_6_4.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q136",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "远景小人，深色短发，面部不可辨",
+  "rep": "chars/heads/p0184_2_8.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q137",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "灰白稀疏短发，秃顶趋势，戴圆框眼镜，惊愕表情，正面",
+  "rep": "chars/heads/p0185_2_3.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q138",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "粉色猪头（拟人化动物角色），无毛发，小黑眼珠，鼻孔明显；非人类但为‘头部’可见主体",
+  "rep": "chars/heads/p0081_4_5.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 1
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q139",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "灰白短发，老年男性，侧脸，无配饰",
+  "rep": "chars/heads/p0037_2_10.jpg",
+  "candidates": [
+   {
+    "name": "玄离",
+    "score": 10
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "玄离"
+ },
+ {
+  "id": "Q140",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "灰白短发稀疏，山羊胡，闭眼微笑，无配饰",
+  "rep": "chars/heads/p0181_4_5.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q141",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "男性正面，黑发束髻（发髻在头顶后），浓眉，深色瞳孔，表情凝重",
+  "rep": "chars/heads/p0096_3_6.jpg",
+  "candidates": [],
+  "best": null
+ },
+ {
+  "id": "Q142",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "远景人物头部，黑发束髻，体型小，细节模糊，疑似男性",
+  "rep": "chars/heads/p0096_3_10.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 3
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q143",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "光头，左眼戴单片眼镜（镜片有螺旋纹），右眼睁大，浓黑八字胡，肤色偏粉",
+  "rep": "chars/heads/p0083_3_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 4
+   },
+   {
+    "name": "清凝",
+    "score": 4
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q144",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "蓝紫色中长发，戴黑色头带（带白色标志），蓝色瞳孔，侧脸略带微笑",
+  "rep": "chars/heads/p0022_4_1.jpg",
+  "candidates": [
+   {
+    "name": "老君",
+    "score": 10
+   },
+   {
+    "name": "清凝",
+    "score": 1
+   }
+  ],
+  "best": "老君"
+ },
+ {
+  "id": "Q145",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "深蓝蓬松中长发，尖耳，白瞳无虹膜，红绳项链（同右上角色）",
+  "rep": "chars/heads/p0215_3_4.jpg",
+  "candidates": [
+   {
+    "name": "清凝",
+    "score": 4
+   },
+   {
+    "name": "小清凝",
+    "score": 3
+   },
+   {
+    "name": "老君",
+    "score": 1
+   }
+  ],
+  "best": "清凝"
+ },
+ {
+  "id": "Q146",
+  "n_chapters": 1,
+  "pages": 1,
+  "desc": "红发高束髻（无蝴蝶结），闭眼，红唇，额间红痣，戴金色长耳坠（刻有‘今’字）",
+  "rep": "chars/heads/p0544_2_3.jpg",
+  "candidates": [
+   {
+    "name": "无限",
+    "score": 1
+   }
+  ],
+  "best": "无限"
+ }
+]

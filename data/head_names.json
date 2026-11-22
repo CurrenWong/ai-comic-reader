@@ -1,0 +1,51 @@
+{
+ "chars/heads/p0019_3_1.jpg": {
+  "name": "李清凝",
+  "source": "self_intro",
+  "page": 19,
+  "panel": "3",
+  "evidence": "我·…··…我叫李清凝！"
+ },
+ "chars/heads/p0043_1_1.jpg": {
+  "name": "玄离",
+  "source": "self_intro",
+  "page": 43,
+  "panel": "1",
+  "evidence": "我叫玄离。不用怕，这些小家伙呀，只是用来吓唬人的"
+ },
+ "chars/heads/p0142_3_1.jpg": {
+  "name": "老君",
+  "source": "vocative_single",
+  "page": 142,
+  "panel": "3",
+  "evidence": "老君！"
+ },
+ "chars/heads/p0195_1_1.jpg": {
+  "name": "老君",
+  "source": "vocative_single",
+  "page": 195,
+  "panel": "1",
+  "evidence": "老君回来啦一"
+ },
+ "chars/heads/p0249_3_1.jpg": {
+  "name": "清凝",
+  "source": "vocative_single",
+  "page": 249,
+  "panel": "3",
+  "evidence": "清凝!"
+ },
+ "chars/heads/p0517_3_1.jpg": {
+  "name": "清凝",
+  "source": "vocative_single",
+  "page": 517,
+  "panel": "3",
+  "evidence": "李清凝！！！终于追上你了。"
+ },
+ "chars/heads/p0519_1_1.jpg": {
+  "name": "无限",
+  "source": "vocative_single",
+  "page": 519,
+  "panel": "1",
+  "evidence": "不敢看无限"
+ }
+}
