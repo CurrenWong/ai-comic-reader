@@ -83,8 +83,10 @@ def main():
             lines.append('- **%s** 外观：%s（发色 %s，发型 %s）' % (
                 c['id'], c.get('rep_desc', '—'), c.get('hair', '?'), c.get('style', '?')))
         lines.append('- 出场页：**%d 页** —— %s' % (len(set(pages)), rng(pages)))
+        exc = set(info.get('exclude', []))
+        n_mem = sum(len([m for m in c.get('members', []) if m not in exc]) for c in clusters)
         lines.append('- 簇成员：%d 张头图（`%s`）' % (
-            sum(len(c.get('members', [])) for c in clusters) + len(extra),
+            n_mem + len([e for e in extra if e not in exc]),
             '、'.join(extra) if extra else '整簇归属'))
         if evid:
             lines.append('- 身份证据：%s' % '；'.join(evid[:6]))
