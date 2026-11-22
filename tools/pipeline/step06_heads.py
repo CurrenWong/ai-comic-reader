@@ -123,6 +123,7 @@ def main():
     ap.add_argument('--pages', help='只处理这些页，逗号分隔，如 15,23,43')
     ap.add_argument('--heads-dir', help='裁图输出目录（默认 chars/heads）')
     ap.add_argument('--out', help='jsonl 输出（默认 data/heads.jsonl）')
+    ap.add_argument('--dry', action='store_true', help='只统计待跑格数，不调用模型')
     a = ap.parse_args()
 
     global HEADS, OUT
@@ -158,6 +159,10 @@ def main():
     if a.limit:
         jobs = jobs[:a.limit]
     print('待切格 %d（已完成 %d）' % (len(jobs), len(done)), flush=True)
+    if a.dry:
+        est = len(jobs) * 22.0 / max(1, a.workers) / 60
+        print('预估 %.0f 分钟（按 22s/格、%d 并发）' % (est, a.workers))
+        return 0
 
     n = 0
     with open(OUT, 'a', encoding='utf-8') as f, cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
