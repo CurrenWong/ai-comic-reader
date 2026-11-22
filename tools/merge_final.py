@@ -7,10 +7,12 @@ import sys
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GRAPH = os.path.join(ROOT, 'data', 'person_graph3.json')
 PAIRS = [('老君', ['named_老君.json', 'named_老君_b.json']),
          ('清凝', ['named_清凝.json']),
          ('无限', ['named_无限.json']),
-         ('玄离', ['named_玄离.json'])]
+         ('玄离', ['named_玄离.json']),
+         ('郑先生', [])]
 
 
 def main():
@@ -27,6 +29,18 @@ def main():
                 k = (h['page'], h['panel'])
                 if k not in hits or h['votes'] > hits[k]['votes']:
                     hits[k] = h
+        # 兜底：直接把人工指认的 pid 的页并进来（郑先生这类没有扫描产物的）
+        UNP = os.path.join(ROOT, 'data', 'user_names.json')
+        if os.path.exists(UNP):
+            un = json.load(open(UNP, encoding='utf-8'))
+            gp = json.load(open(GRAPH, encoding='utf-8'))
+            gby = {x['id']: x for x in gp['persons']}
+            for pid in (un.get(name, {}).get('pids') or []):
+                if pid in gby:
+                    for pg in gby[pid]['pages']:
+                        hits.setdefault((pg, 'x'), {'page': pg, 'panel': 'x',
+                                                    'file': gby[pid]['rep'],
+                                                    'votes': 1, 'basis': 'pid'})
         pages = sorted({k[0] for k in hits})
         # 描述规则命中（s9g 产物）—— 必须在取页号之前并入
         rp = os.path.join(ROOT, 'data', 'rule_%s.json' % name)
@@ -36,7 +50,19 @@ def main():
                 k = (h['page'], h['panel'])
                 hits.setdefault(k, {'page': h['page'], 'panel': h['panel'],
                                     'file': h['file'], 'votes': 2, 'basis': 'desc_rule'})
-            pages = sorted({k[0] for k in hits})
+            # 兜底：直接把人工指认的 pid 的页并进来（郑先生这类没有扫描产物的）
+        UNP = os.path.join(ROOT, 'data', 'user_names.json')
+        if os.path.exists(UNP):
+            un = json.load(open(UNP, encoding='utf-8'))
+            gp = json.load(open(GRAPH, encoding='utf-8'))
+            gby = {x['id']: x for x in gp['persons']}
+            for pid in (un.get(name, {}).get('pids') or []):
+                if pid in gby:
+                    for pg in gby[pid]['pages']:
+                        hits.setdefault((pg, 'x'), {'page': pg, 'panel': 'x',
+                                                    'file': gby[pid]['rep'],
+                                                    'votes': 1, 'basis': 'pid'})
+        pages = sorted({k[0] for k in hits})
 
         # 台词证据页
         hn = json.load(open(os.path.join(ROOT, 'data', 'head_names.json'), encoding='utf-8'))
