@@ -1,0 +1,74 @@
+{
+ "calls": 68,
+ "persons": [
+  {
+   "key": "p0019_2_1",
+   "n": 3,
+   "pages": [
+    10,
+    15,
+    19
+   ],
+   "chapters": [
+    "〇一 清凝"
+   ],
+   "rep": "chars/heads/p0019_2_1.jpg",
+   "rep_desc": "齐刘海短发，深棕色，蓝绿色大眼睛，无配饰",
+   "heads": [
+    "p0019_2_1",
+    "p0015_3_6",
+    "p0010_4_1"
+   ],
+   "files": [
+    "chars/heads/p0019_2_1.jpg",
+    "chars/heads/p0015_3_6.jpg",
+    "chars/heads/p0010_4_1.jpg"
+   ]
+  },
+  {
+   "key": "p0011_2_3",
+   "n": 3,
+   "pages": [
+    10,
+    11,
+    15
+   ],
+   "chapters": [
+    "〇一 清凝"
+   ],
+   "rep": "chars/heads/p0011_2_3.jpg",
+   "rep_desc": "光头老者，仅余稀疏灰白短发，眉眼低垂，皱纹深，无瞳色细节（闭目或半睁）",
+   "heads": [
+    "p0011_2_3",
+    "p0010_4_2",
+    "p0015_1_1"
+   ],
+   "files": [
+    "chars/heads/p0011_2_3.jpg",
+    "chars/heads/p0010_4_2.jpg",
+    "chars/heads/p0015_1_1.jpg"
+   ]
+  },
+  {
+   "key": "p0019_2_2",
+   "n": 2,
+   "pages": [
+    15,
+    19
+   ],
+   "chapters": [
+    "〇一 清凝"
+   ],
+   "rep": "chars/heads/p0019_2_2.jpg",
+   "rep_desc": "双马尾长发，深棕色，刘海遮额，仅见头顶与部分侧脸，无可见瞳色或配饰",
+   "heads": [
+    "p0019_2_2",
+    "p0015_1_2"
+   ],
+   "files": [
+    "chars/heads/p0019_2_2.jpg",
+    "chars/heads/p0015_1_2.jpg"
+   ]
+  }
+ ]
+}

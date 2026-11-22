@@ -16671,8 +16671,8 @@
   },
   {
    "pid": "v1c27-01",
-   "name": null,
-   "status": "unknown",
+   "name": "无限",
+   "status": "named",
    "vol": 1,
    "chapter": "二六 无限",
    "pages": [
@@ -16706,7 +16706,8 @@
      "panel": "1",
      "file": "chars/gallery/v1c27-01/p0228_1.jpg"
     }
-   ]
+   ],
+   "note": "卷二六 无限，p222 床上伤员，用户确认"
   },
   {
    "pid": "v1c27-02",

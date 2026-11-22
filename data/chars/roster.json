@@ -317,21 +317,6 @@
    "conf": 0.88,
    "in_book": true,
    "refs": [
-    "chars/gallery/v1c22-04/p0180_4.jpg",
-    "chars/gallery/v1c22-04/p0182_1.jpg",
-    "chars/gallery/v1c28-31/p0238_4.jpg",
-    "chars/gallery/v1c24-07/p0195_2.jpg",
-    "chars/gallery/v1c24-07/p0201_3.jpg",
-    "chars/gallery/v1c23-05/p0187_2.jpg",
-    "chars/gallery/v1c23-05/p0188_2.jpg",
-    "chars/gallery/v1c26-01/p0213_4.jpg",
-    "chars/gallery/v1c26-01/p0214_1.jpg",
-    "chars/gallery/v1c26-01/p0215_1.jpg",
-    "chars/gallery/v2c03-04/p0263_1.jpg",
-    "chars/gallery/v2c03-04/p0265_3.jpg",
-    "chars/gallery/v2c03-04/p0269_3.jpg",
-    "chars/gallery/v2c01-29/p0248_7.jpg",
-    "chars/gallery/v3c03-01/p0537_1.jpg",
     "chars/gallery/v3c03-01/p0538_1.jpg",
     "chars/gallery/v3c03-01/p0539_1.jpg",
     "chars/gallery/v3c01-01/p0512_1.jpg",
@@ -340,7 +325,10 @@
     "chars/gallery/v4c01-01/p0771_2.jpg",
     "chars/gallery/v4c01-01/p0775_1.jpg",
     "chars/gallery/v4c01-01/p0778_2.jpg",
-    "chars/gallery/v4c03-15/p0796_7.jpg"
+    "chars/gallery/v4c03-15/p0796_7.jpg",
+    "chars/gallery/v1c27-01/p0223_1.jpg",
+    "chars/gallery/v1c27-01/p0224_2.jpg",
+    "chars/gallery/v1c27-01/p0228_1.jpg"
    ]
   },
   {
