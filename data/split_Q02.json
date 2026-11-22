@@ -1,0 +1,13 @@
+{
+ "pid": "Q02",
+ "target": "清凝",
+ "keep": [],
+ "drop": [
+  "chars/heads/p0235_2_4.jpg",
+  "chars/heads/p0205_1_1.jpg",
+  "chars/heads/p0170_2_5.jpg",
+  "chars/heads/p0169_2_3.jpg",
+  "chars/heads/p0018_3_5.jpg",
+  "chars/heads/p0067_1_1.jpg"
+ ]
+}

@@ -29,6 +29,24 @@ def main():
                 k = (h['page'], h['panel'])
                 if k not in hits or h['votes'] > hits[k]['votes']:
                     hits[k] = h
+        # 人工拆簇后单独归入的头（extra_members）
+        UNP0 = os.path.join(ROOT, 'data', 'user_names.json')
+        if os.path.exists(UNP0):
+            un0 = json.load(open(UNP0, encoding='utf-8'))
+            extra = un0.get(name, {}).get('extra_members') or []
+            if extra:
+                hp = {}
+                for line in open(os.path.join(ROOT, 'data', 'heads.jsonl'), encoding='utf-8'):
+                    rr = json.loads(line)
+                    for hh in rr['heads']:
+                        hp[hh['file']] = rr['page']
+                for f in extra:
+                    pg = hp.get(f)
+                    if pg:
+                        hits.setdefault((pg, 'x'), {'page': pg, 'panel': 'x', 'file': f,
+                                                    'votes': 1, 'basis': 'manual_split'})
+                pages = sorted({k[0] for k in hits})
+
         # 兜底：直接把人工指认的 pid 的页并进来（郑先生这类没有扫描产物的）
         UNP = os.path.join(ROOT, 'data', 'user_names.json')
         if os.path.exists(UNP):
@@ -50,7 +68,25 @@ def main():
                 k = (h['page'], h['panel'])
                 hits.setdefault(k, {'page': h['page'], 'panel': h['panel'],
                                     'file': h['file'], 'votes': 2, 'basis': 'desc_rule'})
-            # 兜底：直接把人工指认的 pid 的页并进来（郑先生这类没有扫描产物的）
+            # 人工拆簇后单独归入的头（extra_members）
+        UNP0 = os.path.join(ROOT, 'data', 'user_names.json')
+        if os.path.exists(UNP0):
+            un0 = json.load(open(UNP0, encoding='utf-8'))
+            extra = un0.get(name, {}).get('extra_members') or []
+            if extra:
+                hp = {}
+                for line in open(os.path.join(ROOT, 'data', 'heads.jsonl'), encoding='utf-8'):
+                    rr = json.loads(line)
+                    for hh in rr['heads']:
+                        hp[hh['file']] = rr['page']
+                for f in extra:
+                    pg = hp.get(f)
+                    if pg:
+                        hits.setdefault((pg, 'x'), {'page': pg, 'panel': 'x', 'file': f,
+                                                    'votes': 1, 'basis': 'manual_split'})
+                pages = sorted({k[0] for k in hits})
+
+        # 兜底：直接把人工指认的 pid 的页并进来（郑先生这类没有扫描产物的）
         UNP = os.path.join(ROOT, 'data', 'user_names.json')
         if os.path.exists(UNP):
             un = json.load(open(UNP, encoding='utf-8'))
