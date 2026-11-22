@@ -111,12 +111,24 @@ def main():
     ap.add_argument('--chapter')
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--pages', help='只处理这些页，逗号分隔，如 15,23,43')
+    ap.add_argument('--heads-dir', help='裁图输出目录（默认 chars/heads）')
+    ap.add_argument('--out', help='jsonl 输出（默认 data/heads.jsonl）')
     a = ap.parse_args()
+
+    global HEADS, OUT
+    if a.heads_dir:
+        HEADS = os.path.join(ROOT, a.heads_dir)
+    if a.out:
+        OUT = os.path.join(ROOT, a.out)
 
     os.makedirs(HEADS, exist_ok=True)
     rows = [json.loads(l) for l in open(PANELS, encoding='utf-8')]
     if a.chapter:
         rows = [r for r in rows if a.chapter in r['chapter']]
+    if a.pages:
+        want = {int(x) for x in a.pages.split(',') if x.strip()}
+        rows = [r for r in rows if int(r['page']) in want]
 
     done = set()
     if os.path.exists(OUT):
