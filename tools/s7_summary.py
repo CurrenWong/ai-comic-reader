@@ -39,7 +39,7 @@ PROMPT = """你在整理一部中文漫画的逐页记录。下面是机器识�
 【硬规则】
 1. 只用上面给出的事实，禁止补背景、禁止解释人物关系。
 2. 台词引用必须逐字照抄，不要改写或用同义词替换。
-3. 人物一律用 unknown_N 原样引用，不要起名字。
+3. 人物一律用原样标签引用：有「人物编号:Q01」就用 Q01（同一编号跨页是同一人），只有 unknown_N 时才用 unknown_N；不要为任何编号编造姓名。
 4. 不要输出思考过程。"""
 
 
@@ -100,8 +100,15 @@ def main():
                 if t not in seen:
                     seen.add(t)
                     uniq.append(t)
-            facts.append('p%d [格%s %s] 人物=%s | 动作=%s | 台词=%s' % (
-                r['page'], pn.get('id'), pn.get('shot') or '',
+            ids = pn.get('persons') or []
+            wids = [x for x in (pn.get('persons_weak') or []) if x not in ids]
+            tag = ''
+            if ids:
+                tag = ' [人物编号:%s]' % ','.join(ids)
+            elif wids:
+                tag = ' [疑%s]' % ','.join(wids)
+            facts.append('p%d [格%s %s]%s 人物=%s | 动作=%s | 台词=%s' % (
+                r['page'], pn.get('id'), pn.get('shot') or '', tag,
                 '; '.join(uniq[:5]) or '无',
                 pn.get('action') or 'unknown',
                 pn.get('dialogue') or ''))
