@@ -22,8 +22,20 @@
   "clusters": [
    "K09",
    "K10",
+   "K12",
    "K17",
    "K20"
+  ],
+  "exclude": []
+ },
+ "无限": {
+  "clusters": [],
+  "files": [
+   "chars/temp/heads_v4/0227_4_1.jpg",
+   "chars/temp/heads_v4/0228_1_1.jpg",
+   "chars/temp/heads_v4/0230_4_1.jpg",
+   "chars/temp/heads_v4/0542_2_1.jpg",
+   "chars/temp/heads_v4/0541_5_2.jpg"
   ],
   "exclude": []
  }
