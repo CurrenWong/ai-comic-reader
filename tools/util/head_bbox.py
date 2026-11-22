@@ -53,7 +53,7 @@ if __name__ == '__main__':
     graph = json.load(open('data/person_graph3.json', encoding='utf-8'))
     files = []
     for c in graph['persons']:
-        files += c.get('members', [])[:80]
+        files += c.get('members', [])
         if c.get('rep'):
             files.append(c['rep'])
     main(files)

@@ -1,25 +1,57 @@
 # -*- coding: utf-8 -*-
 """生成 chars/人物核对.html —— 本地交互式核对页（单文件、无依赖、离线可用）。
 
-数据来源（只读）：data/person_graph3.json、data/user_names.json、
-data/final_persons.json、data/person_desc_edits.json（若有）
+图片处理：构建时把人头裁图去掉黑边、缩到 400px，存到 chars/temp/thumbs/，
+页面里只引用这些缩略图（避免 CSS 变换在不同图上失效）。
 
 用法：
   python tools/util/build_viewer.py
 然后双击 chars/人物核对.html
 """
+import hashlib
 import io
 import json
 import os
+
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
 
 OUT = os.path.join('chars', '人物核对.html')
+THUMBS = os.path.join('chars', 'temp', 'thumbs')
+MAXN = 420
 
 
 def load(p, default):
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else default
+
+
+def content_box(im, thr=16):
+    g = im.convert('L')
+    m = g.point(lambda v: 255 if v > thr else 0)
+    bb = m.getbbox()
+    if not bb:
+        return (0, 0, im.size[0], im.size[1])
+    pad = 3
+    return (max(0, bb[0] - pad), max(0, bb[1] - pad),
+            min(im.size[0], bb[2] + pad), min(im.size[1], bb[3] + pad))
+
+
+def thumb(rel):
+    """返回相对 chars/ 的缩略图路径；不存在则生成。"""
+    src = os.path.join(ROOT, rel)
+    if not os.path.exists(src):
+        return None
+    os.makedirs(THUMBS, exist_ok=True)
+    name = hashlib.md5(rel.encode()).hexdigest()[:16] + '.jpg'
+    dst = os.path.join(THUMBS, name)
+    if not os.path.exists(dst):
+        im = Image.open(src).convert('RGB')
+        im = im.crop(content_box(im))
+        im.thumbnail((MAXN, MAXN), Image.LANCZOS)
+        im.save(dst, quality=88)
+    return 'temp/thumbs/' + name
 
 
 def main():
@@ -34,25 +66,32 @@ def main():
             pid_to_name[p] = name
 
     persons = []
+    n_img = 0
     for c in graph['persons']:
         pid = c['id']
-        name = pid_to_name.get(pid, '')
+        rep = thumb(c['rep']) if c.get('rep') else None
+        mem = []
+        for m in c.get('members', []):
+            t = thumb(m)
+            if t:
+                mem.append(t)
+                n_img += 1
+        if rep:
+            n_img += 1
         persons.append({
             'id': pid,
-            'name': name,
+            'name': pid_to_name.get(pid, ''),
             'hair': c.get('hair', ''),
             'style': c.get('style', ''),
-            'desc': (edits.get('clusters', {}) or {}).get(pid)
-                    or c.get('rep_desc', ''),
-            'rep': c.get('rep', ''),
-            'members': c.get('members', []),
+            'desc': (edits.get('clusters', {}) or {}).get(pid) or c.get('rep_desc', ''),
+            'rep': rep or '',
+            'members': mem,
             'pages': c.get('pages', []),
             'chapters': c.get('chapters', []),
         })
 
     payload = {
         'persons': persons,
-        'bbox': load('data/head_bbox.json', {}),
         'names': {k: {'pids': v.get('pids', []),
                       'exclude': v.get('exclude', []),
                       'extra': v.get('extra_members', []),
@@ -65,12 +104,9 @@ def main():
     }
 
     html = TEMPLATE.replace('__DATA__', json.dumps(payload, ensure_ascii=False))
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     io.open(OUT, 'w', encoding='utf-8').write(html)
-    print('生成 %s（%.1f KB，%d 个簇，%d 个已命名人物）' % (
-        OUT, os.path.getsize(OUT) / 1024, len(persons), len(names)))
-
-
+    print('生成 %s（%.1f KB，%d 簇，%d 已命名，缩略图 %d 张 -> chars/temp/thumbs）' % (
+        OUT, os.path.getsize(OUT) / 1024, len(persons), len(names), n_img))
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
@@ -171,7 +207,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 const DATA = __DATA__;
 const KEY = 'chars-review-v1';
 let state = JSON.parse(localStorage.getItem(KEY) || '{"desc":{},"personDesc":{},"exclude":{},"rename":{}}');
-let filter = 'all', query = '';
+let filter = 'all', query = '', selected = null;
 
 const byName = {};
 DATA.persons.forEach(p => { if (p.name) (byName[p.name] = byName[p.name] || []).push(p); });
@@ -218,7 +254,7 @@ function renderNav() {
   }
   if (un.length) {
     h += '<div class="sec">未命名 ' + un.length + '（按页数）</div>';
-    un.slice(0, 60).forEach(p => {
+    un.forEach(p => {
       h += '<a href="#' + p.id + '" data-pid="' + p.id + '">' + p.id +
            ' <span>' + p.pages.length + ' 页</span></a>';
     });
@@ -228,14 +264,42 @@ function renderNav() {
 
 function render() {
   renderNav();
-  const list = DATA.persons.filter(match);
-  const named = list.filter(p => p.name);
-  document.getElementById('panel').innerHTML = named.map(card).join('')
-    || '<p class="hint" style="padding:20px">当前筛选下没有人物，切到「全部」试试。</p>';
-  document.getElementById('panel').innerHTML +=
-    '<p class="hint" style="padding:0 4px">未命名簇在左侧列表里点选后同样可以改描述、改名。</p>';
+  const panel = document.getElementById('panel');
+  if (selected) {
+    const p = DATA.persons.find(x => x.id === selected);
+    panel.innerHTML = '<p class="hint" style="padding:0 4px 10px">' +
+      '<a href="#" id="back">← 返回列表</a></p>' + (p ? card(p, 200) : '找不到该簇');
+    const back = document.getElementById('back');
+    if (back) back.onclick = e => { e.preventDefault(); selected = null; render(); };
+  } else {
+    const list = DATA.persons.filter(match);
+    let html = '';
+    if (filter !== 'unnamed') {
+      html += list.filter(p => p.name).map(p => card(p, 60)).join('');
+    }
+    if (filter !== 'named') {
+      const un = list.filter(p => !p.name)
+                     .sort((a, b) => b.pages.length - a.pages.length).slice(0, 40);
+      if (un.length) {
+        html += '<h3 style="font-size:14px;color:#6b7280;margin:20px 4px 8px">' +
+                '未命名簇 ' + un.length + ' 个（点左侧可单独查看/改名/改描述）</h3>' +
+                un.map(p => card(p, 30)).join('');
+      }
+    }
+    panel.innerHTML = html ||
+      '<p class="hint" style="padding:20px">当前筛选下没有内容，切到「全部」试试。</p>';
+  }
   renderStat();
   bind();
+  document.querySelectorAll('nav a[data-pid]').forEach(a => {
+    a.classList.toggle('active', a.dataset.pid === selected);
+    a.onclick = e => {
+      e.preventDefault();
+      selected = a.dataset.pid;
+      render();
+      window.scrollTo(0, 0);
+    };
+  });
 }
 
 function trimAttr(img) {
@@ -248,9 +312,9 @@ function trimAttr(img) {
          (1 / h).toFixed(2) + ');transform-origin:0 0"';
 }
 
-function card(p) {
+function card(p, maxN) {
   const members = p.members || [];
-  const shown = members.slice(0, 60);
+  const shown = members.slice(0, maxN || 60);
   const outN = (state.exclude[p.id] || []).length;
   const nameVal = state.rename[p.id] !== undefined ? state.rename[p.id] : p.name;
   return `<section class="card" id="${p.id}">
@@ -262,7 +326,7 @@ function card(p) {
     <div class="meta">${p.pages.length} 页 · ${p.chapters.length} 章 ·
       ${members.length} 张头图${p.chapters.length ? ' · ' + p.chapters.slice(0, 6).join('、') : ''}</div>
     <div class="row">
-      ${p.rep ? '<div class="repw"><img src="../' + p.rep + '" loading="lazy" alt="" ' + trimAttr(p.rep) + '></div>' : ''}
+      ${p.rep ? '<div class="repw"><img src="' + p.rep + '" loading="lazy" alt="" ' + trimAttr(p.rep) + '></div>' : ''}
       <div style="flex:1;min-width:260px">
         <div class="hint">人物名（可直接改，留空=未命名）</div>
         <input data-rename="${p.id}" value="${nameVal || ''}"
@@ -273,10 +337,10 @@ function card(p) {
     </div>
     <div class="grid">${shown.map(img =>
       `<div class="thumb ${isOut(p, img) ? 'out' : ''}">
-         <img src="../${img}" loading="lazy" alt="" ${trimAttr(img)}>
+         <img src="${img}" loading="lazy" alt="">
          <button class="x" data-out="${p.id}" data-img="${img}" title="不是此人">✕</button>
        </div>`).join('')}</div>
-    ${members.length > 60 ? '<p class="hint">仅显示前 60 张（共 ' + members.length + ' 张）</p>' : ''}
+    ${members.length > (maxN || 60) ? '<p class="hint">仅显示前 ' + (maxN || 60) + ' 张（共 ' + members.length + ' 张）</p>' : ''}
   </section>`;
 }
 
@@ -342,6 +406,7 @@ render();
 </script>
 </body></html>
 """
+
 
 if __name__ == '__main__':
     main()
