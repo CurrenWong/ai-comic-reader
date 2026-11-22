@@ -78,6 +78,7 @@
 | `show_facts.py` | 打印某页喂给模型的「事实行」 |
 | `next_targets.py` | 列出还没命名的头部簇 |
 | `repo_stats.py` / `tidy.py` / `fix_depth.py` / `fix_refs.py` / `final_renumber.py` | 仓库自检与重构辅助 |
+| `build_profiles.py` / `check_profiles.py` | 合成并校验 `chars/人物档案.md`：外观、代表图、页表、证据一处看全 |
 
 ### `tools/scratch/` — 归档（不再维护）
 
@@ -103,6 +104,7 @@
 | `final_persons.json` / `named_persons.md` | 最终人物页表 | util/merge_final / final_report |
 | `rule_<名>.json` | 外观规则筛出的人 | step10 |
 | `named_<名>.json` | 全书扫描命中 | step20 |
+| `chars/人物档案.md` | 已确认人物的档案例（外观/图/页表/证据），自动合成勿手改 | util/build_profiles |
 
 ## 四、执行顺序（详见 PIPELINE.md）
 
