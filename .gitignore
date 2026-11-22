@@ -49,3 +49,5 @@ data/_superseded/*.jsonl
 
 # 一次性脚本的中间产物
 tools/__pycache__/
+.venv-cv/ 
+models/*.onnx 
