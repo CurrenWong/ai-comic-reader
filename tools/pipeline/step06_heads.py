@@ -26,7 +26,7 @@ HEADS = os.path.join(ROOT, 'chars', 'heads')
 TMP = os.path.join(ROOT, 'data', 'tmp')
 LOCK = threading.Lock()
 
-PROMPT = """这是一格漫画。请给出画面中**每个可见人物的头部**外接框（含头发，不含身体）。
+PROMPT = """这是一格漫画。请给出画面中**每个可见人物的头部**外接框（含头发，**不含肩膀和身体**）。
 
 坐标用 0-1000 归一化，相对这张图：[左, 上, 宽, 高]。
 
@@ -34,9 +34,12 @@ PROMPT = """这是一格漫画。请给出画面中**每个可见人物的头部
 {"heads":[{"bbox":[x,y,w,h],"desc":"发型+发色+瞳色+显著配饰，用于辨认","conf":0.0}]}
 
 规则：
-1. 只框头，不要框台词气泡、不要框整格。
-2. 侧脸、背影也照框；远景里过小的人物可跳过。
-3. 只输出 JSON。"""
+1. 只框头部：下边界到下巴/颈部为止，**不要包含肩膀、胸部和手臂**。
+2. 头部是竖长的：**宽应小于高**（宽 ≤ 高度的 1.2 倍）。框得太宽说明框进了身体。
+3. 远景里的小人物、群像里的每个头都要框，不要因为小就跳过。
+4. 不要框台词气泡、不要框整格。
+5. 侧脸、背影也照框。
+6. 只输出 JSON。"""
 
 
 def ask_heads(img_path):
@@ -80,27 +83,33 @@ def work(job):
         bb = hd.get('bbox') or []
         if len(bb) != 4 or bb[2] < 20 or bb[3] < 20:
             continue
-        # 模型返回的是 big 的像素坐标；若数值像归一化（≤1000 且不越界）则按归一化
+        # 实测：模型返回的是 [x0, y0, x1, y1] 四个角点（不是 x,y,w,h）。
+        # 数值 ≤1000 按归一化，>1000 按 big 像素。
         bw_, bh_ = big.size
-        if bb[0] + bb[2] <= 1000.5 and bb[1] + bb[3] <= 1000.5 and bb[2] < bw_ * 0.9:
-            x0 = bb[0] / 1000 * bw_
-            y0 = bb[1] / 1000 * bh_
-            x1 = (bb[0] + bb[2]) / 1000 * bw_
-            y1 = (bb[1] + bb[3]) / 1000 * bh_
+        if max(bb) <= 1000.5:
+            x0, y0 = bb[0] / 1000 * bw_, bb[1] / 1000 * bh_
+            x1, y1 = bb[2] / 1000 * bw_, bb[3] / 1000 * bh_
         else:
-            x0, y0 = bb[0], bb[1]
-            x1, y1 = bb[0] + bb[2], bb[1] + bb[3]
+            x0, y0, x1, y1 = bb[0], bb[1], bb[2], bb[3]
+        x0, x1 = sorted((x0, x1))
+        y0, y1 = sorted((y0, y1))
         x0, y0 = max(0, x0), max(0, y0)
         x1, y1 = min(bw_, x1), min(bh_, y1)
         if x1 - x0 < 8 or y1 - y0 < 8:
             continue
         hc = big.crop((int(x0), int(y0), int(x1), int(y1)))
+        hw, hh2 = hc.size
+        ratio = max(hw, hh2) / max(1.0, min(hw, hh2))
+        area = (hw * hh2) / float(bw_ * bh_)
+        kind = 'head'
+        if ratio > 1.35 or area > 0.40:
+            kind = 'body'
         fn = 'p%04d_%s_%d.jpg' % (r['page'], pn.get('id'), i)
         fp = os.path.join(HEADS, fn)
         hc.save(fp, quality=93)
         rec['heads'].append({
             'i': i, 'bbox_in_panel': bb,
-            'desc': hd.get('desc'), 'conf': hd.get('conf'),
+            'desc': hd.get('desc'), 'conf': hd.get('conf'), 'kind': kind,
             'file': os.path.relpath(fp, ROOT).replace('\\', '/'),
             'size': list(hc.size)})
     return rec
