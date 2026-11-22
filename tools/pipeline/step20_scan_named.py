@@ -76,6 +76,9 @@ def main():
             raise SystemExit('这些 pid 没有成员')
         seeds = sorted(set(members), key=lambda f: -quality(os.path.join(ROOT, f)))[:3]
     print('%s：来源 %s，成员 %d，取 3 张种子' % (a.name, ','.join(pids), len(members)))
+    if len(seeds) < 3:
+        print('注意：只有 %d 张种子，判定要求全部同意（2 票制），会明显偏严；'
+              '建议给 3 张以上、且尽量同一年龄段的头图' % len(seeds))
     for s in seeds:
         print('   ', s)
 
