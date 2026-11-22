@@ -1,131 +1,968 @@
 {
-  "_meta": {
-    "book": "蓝溪镇",
-    "seed_source": "src/cast_luoxiaohei.png（罗小黑 TV 版人物关系大盘点，粉丝图）",
-    "note": "conf<0.8 表示外观锚点仅凭关系图推断，必须用正文高清格校正后再升级；in_book=null 表示尚未在《蓝溪镇》正文中出现。",
-    "updated": "2026-11-21"
+ "_meta": {
+  "book": "蓝溪镇",
+  "seed_source": "src/cast_luoxiaohei.png（罗小黑 TV 版人物关系大盘点，粉丝图）",
+  "note": "conf<0.8 表示外观锚点仅凭关系图推断，必须用正文高清格校正后再升级；in_book=null 表示尚未在《蓝溪镇》正文中出现。",
+  "updated": "2026-11-21"
+ },
+ "chars": [
+  {
+   "id": "luoxiaohei",
+   "name": "罗小黑",
+   "alias": [
+    "小黑"
+   ],
+   "species": "猫妖",
+   "anchor": {
+    "hair": "全身黑毛",
+    "eyes": "大圆眼",
+    "marks": [
+     "圆头",
+     "小体型"
+    ],
+    "palette": [
+     "#1b1b1b",
+     "#f2f2f2"
+    ],
+    "build": "猫形/幼体"
+   },
+   "desc": "师从无限，不识字。盗老君天明珠被谛听打回原形，躲进纸箱避雨被小白捡回家。",
+   "rel": [
+    {
+     "to": "wuxian",
+     "type": "师徒"
+    },
+    {
+     "to": "luoxiaobai",
+     "type": "好友"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.85,
+   "in_book": null
   },
-  "chars": [
-    {"id": "luoxiaohei", "name": "罗小黑", "alias": ["小黑"], "species": "猫妖",
-     "anchor": {"hair": "全身黑毛", "eyes": "大圆眼", "marks": ["圆头", "小体型"], "palette": ["#1b1b1b", "#f2f2f2"], "build": "猫形/幼体"},
-     "desc": "师从无限，不识字。盗老君天明珠被谛听打回原形，躲进纸箱避雨被小白捡回家。",
-     "rel": [{"to": "wuxian", "type": "师徒"}, {"to": "luoxiaobai", "type": "好友"}],
-     "source": "cast_image", "conf": 0.85, "in_book": null},
-    {"id": "luoxiaobai", "name": "罗小白", "alias": ["小白"], "species": "人类",
-     "anchor": {"hair": "粉色短发", "eyes": "大圆眼", "marks": ["黑色猫形挂包", "浅色连衣裙"], "palette": ["#f2a9b8", "#f6f2e2"], "build": "小女孩"},
-     "desc": "单纯可爱、天然活泼的人类小孩；危险时处变不惊，踩雷惹人方面很有一手。",
-     "rel": [{"to": "luoxiaohei", "type": "收养"}, {"to": "agen", "type": "堂兄妹"}],
-     "source": "cast_image", "conf": 0.85, "in_book": null},
-    {"id": "agen", "name": "阿根", "alias": [], "species": "人类（被认作玄离）",
-     "anchor": {"hair": "绿色蓬松短发", "eyes": "圆框眼镜", "marks": ["白衬衫", "棕色马甲/背带"], "palette": ["#7aa93f", "#8a6a4a"], "build": "少年"},
-     "desc": "小白的乡下堂哥，却被众妖认作上古神兽玄离；与玄离关系尚不明确。",
-     "rel": [{"to": "luoxiaobai", "type": "堂兄妹"}, {"to": "xuanli", "type": "疑似同一/关联"}],
-     "source": "cast_image", "conf": 0.82, "in_book": null},
-    {"id": "shanxin", "name": "山新", "alias": [], "species": "人类",
-     "anchor": {"hair": "橙红色长双马尾", "eyes": "细眼", "marks": ["粉红上衣/围裙"], "palette": ["#e8794a", "#f2938f"], "build": "少女"},
-     "desc": "双马尾冷脸萌，行动力惊人，频繁出入小白家与乡下老家；睡相惊人。",
-     "rel": [{"to": "luoxiaobai", "type": "好友"}],
-     "source": "cast_image", "conf": 0.85, "in_book": null},
-    {"id": "laojun", "name": "老君", "alias": [], "species": "妖精（成神）",
-     "anchor": {"hair": "白色长须/白发", "eyes": "细长眼", "marks": ["灰绿道袍", "头顶发髻", "手持拂尘或书"], "palette": ["#8a9a7a", "#e8e4d8"], "build": "老者"},
-     "desc": "成神妖精，TV 中以节能模式登场；天明珠的原主。",
-     "rel": [{"to": "wuxian", "type": "旧识"}, {"to": "diting", "type": "主从"}],
-     "source": "cast_image", "conf": 0.9, "in_book": true},
-    {"id": "wuxian", "name": "无限", "alias": [], "species": "妖精/人类形态",
-     "anchor": {"hair": "黑色长发束起", "eyes": "细长眼", "marks": ["灰绿长道袍", "身材高瘦"], "palette": ["#6f7f6a", "#2a2a2a"], "build": "高瘦成年男性"},
-     "desc": "会馆最强执行者；让小黑去老君山盗天明珠，与老君是旧相识。",
-     "rel": [{"to": "luoxiaohei", "type": "师徒"}, {"to": "laojun", "type": "旧识"}],
-     "source": "cast_image", "conf": 0.88, "in_book": true},
-    {"id": "diting", "name": "谛听", "alias": [], "species": "上古神兽",
-     "anchor": {"hair": "绿色短发", "eyes": "竖瞳", "marks": ["白绿袍", "绿色皮肤", "尖耳"], "palette": ["#8fae8a", "#eef0e6"], "build": "瘦高"},
-     "desc": "上古神兽，面冷心热，听令于老君。",
-     "rel": [{"to": "laojun", "type": "主从"}],
-     "source": "cast_image", "conf": 0.8, "in_book": true},
-    {"id": "qingning", "name": "清凝", "alias": ["小清凝"], "species": "人类（待确认）",
-     "anchor": {"hair": null, "eyes": null, "marks": [], "palette": [], "build": null},
-     "desc": "《蓝溪镇》卷一第一章即登场，书中核心视角人物。外观锚点待正文首格补录。",
-     "rel": [], "source": "chapter_title", "conf": 0.3, "in_book": true, "need_anchor": true},
-    {"id": "xuanli", "name": "玄离", "alias": [], "species": "上古神兽",
-     "anchor": {"hair": null, "eyes": null, "marks": [], "palette": [], "build": null},
-     "desc": "上古神兽，与阿根存在疑似同一/附身关系；卷一第四章登场。外观锚点待补。",
-     "rel": [{"to": "agen", "type": "疑似同一/关联"}], "source": "chapter_title", "conf": 0.3, "in_book": true, "need_anchor": true},
-    {"id": "qingqiu", "name": "青丘", "alias": [], "species": "妖精",
-     "anchor": {"hair": "白色长发", "eyes": null, "marks": ["白色长袍", "身形消瘦"], "palette": ["#e9e6dd", "#cfd8d2"], "build": "瘦高"},
-     "desc": "关系图中位于府先生一侧的妖精。", "rel": [], "source": "cast_image", "conf": 0.6, "in_book": null},
-    {"id": "qianzhen", "name": "千针", "alias": [], "species": "妖精",
-     "anchor": {"hair": "粉白色", "eyes": null, "marks": ["小个子", "蓝白色衣"], "palette": ["#f0c9c9", "#9fc0d8"], "build": "小个子"},
-     "desc": "关系图中与青丘/破老相邻的小个子妖精。", "rel": [], "source": "cast_image", "conf": 0.55, "in_book": null},
-    {"id": "fuxiansheng", "name": "府先生", "alias": [], "species": "妖精",
-     "anchor": {"hair": "黑色", "eyes": null, "marks": ["黑衣壮汉", "肩部纹样"], "palette": ["#2c2c2c", "#6b6b5a"], "build": "魁梧"},
-     "desc": "关系图左上方的壮硕妖精。", "rel": [], "source": "cast_image", "conf": 0.55, "in_book": null},
-    {"id": "polao", "name": "破老", "alias": [], "species": "妖精",
-     "anchor": {"hair": "白色长须", "eyes": null, "marks": ["盘坐", "深色衣"], "palette": ["#d9d4c6", "#7a6a5a"], "build": "老者"},
-     "desc": "关系图中盘坐的白须老者。", "rel": [], "source": "cast_image", "conf": 0.55, "in_book": null},
-    {"id": "axian", "name": "阿先", "alias": [], "species": "妖精（兽形）",
-     "anchor": {"hair": "黄褐色毛", "eyes": null, "marks": ["四足兽形", "体型大"], "palette": ["#c9a15e", "#8a6a3a"], "build": "兽形"},
-     "desc": "关系图左上的兽形妖精，与慕斯相邻。", "rel": [{"to": "musi", "type": "同框"}], "source": "cast_image", "conf": 0.5, "in_book": null},
-    {"id": "musi", "name": "慕斯", "alias": [], "species": "妖精",
-     "anchor": {"hair": "白色短毛", "eyes": null, "marks": ["浅色衣", "圆脸"], "palette": ["#f0ede2", "#cfc7b4"], "build": "中等"},
-     "desc": "关系图左上的浅色角色。", "rel": [{"to": "axian", "type": "同框"}], "source": "cast_image", "conf": 0.5, "in_book": null},
-    {"id": "jiuxian", "name": "酒仙", "alias": [], "species": "妖精",
-     "anchor": {"hair": "白发", "eyes": null, "marks": ["持葫芦", "盘坐", "破旧袍"], "palette": ["#d8d2c0", "#8a7a5a"], "build": "老者"},
-     "desc": "为救友人而抢夺天明珠者之一（关系图注明）。", "rel": [], "source": "cast_image", "conf": 0.6, "in_book": null},
-    {"id": "fajiu", "name": "法九", "alias": [], "species": "妖精",
-     "anchor": {"hair": "白色", "eyes": null, "marks": ["三妖之一"], "palette": ["#e8e2d0"], "build": null},
-     "desc": "三妖曾一度为了修炼企图偷袭并夺取天明珠。", "rel": [{"to": "jiuxian", "type": "同伙"}], "source": "cast_image", "conf": 0.45, "in_book": null},
-    {"id": "shipa", "name": "湿帕", "alias": [], "species": "食人妖",
-     "anchor": {"hair": "深色", "eyes": null, "marks": ["蓝灰衣", "瘦高"], "palette": ["#5f6f7a", "#a8b6bd"], "build": "瘦高"},
-     "desc": "食人妖，加入会馆前与无限有过摩擦。", "rel": [{"to": "wuxian", "type": "旧怨"}], "source": "cast_image", "conf": 0.6, "in_book": null},
-    {"id": "helao", "name": "鹤老", "alias": [], "species": "妖精",
-     "anchor": {"hair": "黑发", "eyes": null, "marks": ["长脸", "黑红服饰", "尖帽"], "palette": ["#2b2b2b", "#b8402f"], "build": "瘦高"},
-     "desc": "关系图右侧的妖族长老。", "rel": [], "source": "cast_image", "conf": 0.55, "in_book": null},
-    {"id": "dazhi", "name": "大志", "alias": [], "species": "人类（游戏角色）",
-     "anchor": {"hair": "黄绿色短发", "eyes": null, "marks": ["绿外套"], "palette": ["#b9c86a", "#6f8a4a"], "build": "少年"},
-     "desc": "游戏《众生之门》中表现出色的人类，后拜鹤老为师。", "rel": [{"to": "helao", "type": "师徒"}], "source": "cast_image", "conf": 0.6, "in_book": null},
-    {"id": "tubei", "name": "秃贝", "alias": [], "species": "妖精",
-     "anchor": {"hair": "无（白色圆头）", "eyes": null, "marks": ["白色圆润身体", "西装"], "palette": ["#f4f2ec", "#3a3a3a"], "build": "圆胖"},
-     "desc": "会馆助理，为人谦和优雅，负责会馆接待。", "rel": [{"to": "kali", "type": "下属"}], "source": "cast_image", "conf": 0.65, "in_book": null},
-    {"id": "kali", "name": "卡里", "alias": [], "species": "妖精",
-     "anchor": {"hair": "黑色", "eyes": null, "marks": ["墨镜", "西装", "戴耳机"], "palette": ["#1f1f1f", "#4a5a6a"], "build": "中等"},
-     "desc": "灵溪妖灵会馆馆长，管理的会馆以经商为主。", "rel": [{"to": "tubei", "type": "上级"}], "source": "cast_image", "conf": 0.65, "in_book": null},
-    {"id": "yunfei", "name": "云飞", "alias": [], "species": "人类",
-     "anchor": {"hair": "白色", "eyes": null, "marks": ["白须", "拄杖", "灰布衣"], "palette": ["#cfcabd", "#8a8578"], "build": "老者"},
-     "desc": "罗小白的爷爷，藏了不少私房钱，曾救助过玄离。", "rel": [{"to": "luoxiaobai", "type": "祖孙"}], "source": "cast_image", "conf": 0.7, "in_book": null},
-    {"id": "luo_father", "name": "小白父亲", "alias": [], "species": "人类",
-     "anchor": {"hair": "棕色", "eyes": null, "marks": ["眼镜"], "palette": ["#8a6a4a", "#e8e0d0"], "build": "成年男性"},
-     "desc": "给予女儿平等自由的成长环境的神秘家长。", "rel": [{"to": "luoxiaobai", "type": "父女"}], "source": "cast_image", "conf": 0.6, "in_book": null},
-    {"id": "luo_mother", "name": "小白母亲", "alias": [], "species": "人类",
-     "anchor": {"hair": "黑色", "eyes": null, "marks": [], "palette": ["#2a2a2a", "#d8cfc0"], "build": "成年女性"},
-     "desc": "小白的母亲。", "rel": [{"to": "luoxiaobai", "type": "母女"}], "source": "cast_image", "conf": 0.55, "in_book": null},
-    {"id": "bidiu", "name": "比丢", "alias": [], "species": "团鼠",
-     "anchor": {"hair": "橙黄色毛", "eyes": "小黑点眼", "marks": ["圆球状", "爱吃木头"], "palette": ["#f0b45e", "#e08a3a"], "build": "团状小兽"},
-     "desc": "爱吃木头的团鼠。", "rel": [], "source": "cast_image", "conf": 0.8, "in_book": null},
-    {"id": "huangshou", "name": "皇受", "alias": [], "species": "猫",
-     "anchor": {"hair": "灰色虎斑", "eyes": null, "marks": ["小公猫", "被捡回家"], "palette": ["#8f8f8f", "#5a5a5a"], "build": "猫"},
-     "desc": "被山新捡回家的灰色虎斑小公猫，对小黑穷追猛打。", "rel": [{"to": "shanxin", "type": "收养"}, {"to": "luoxiaohei", "type": "敌对"}], "source": "cast_image", "conf": 0.75, "in_book": null},
-    {"id": "ruoshui", "name": "若水", "alias": [], "species": "妖精",
-     "anchor": {"hair": "橙红色卷发", "eyes": null, "marks": ["坐姿", "浅色衣"], "palette": ["#e8a06a", "#f0e8d8"], "build": "少女"},
-     "desc": "关系图右上角角色。", "rel": [], "source": "cast_image", "conf": 0.45, "in_book": null},
-    {"id": "qiguo", "name": "七果", "alias": [], "species": "妖精",
-     "anchor": {"hair": "白色长发（遮脸）", "eyes": null, "marks": ["白衣"], "palette": ["#f2efe6", "#d8d2c2"], "build": "瘦长"},
-     "desc": "关系图底部「其它」栏的长发角色。", "rel": [], "source": "cast_image", "conf": 0.4, "in_book": null},
-    {"id": "abo", "name": "阿伯", "alias": [], "species": "人类",
-     "anchor": {"hair": "光头", "eyes": null, "marks": ["拄杖", "灰衣"], "palette": ["#cfc9ba", "#7a7466"], "build": "老者"},
-     "desc": "「村子里的大家」成员。", "rel": [], "source": "cast_image", "conf": 0.5, "in_book": null},
-    {"id": "sanshu", "name": "三叔", "alias": [], "species": "人类",
-     "anchor": {"hair": "短发", "eyes": null, "marks": ["持铁铲", "背心"], "palette": ["#a8a08a", "#5a5a4a"], "build": "中年男性"},
-     "desc": "「村子里的大家」成员。", "rel": [], "source": "cast_image", "conf": 0.5, "in_book": null},
-    {"id": "daji", "name": "大吉", "alias": [], "species": "人类",
-     "anchor": {"hair": "短发", "eyes": null, "marks": ["赤膊", "体型壮"], "palette": ["#d8b48a", "#8a6a4a"], "build": "壮硕"},
-     "desc": "「村子里的大家」成员。", "rel": [], "source": "cast_image", "conf": 0.45, "in_book": null},
-    {"id": "yumaoxia", "name": "羽毛侠", "alias": [], "species": "人类",
-     "anchor": {"hair": "光头", "eyes": null, "marks": ["持羽毛状道具"], "palette": ["#d8c8a8", "#8a7a5a"], "build": "中等"},
-     "desc": "「村子里的大家」成员。", "rel": [], "source": "cast_image", "conf": 0.45, "in_book": null},
-    {"id": "fenmo", "name": "粉末", "alias": [], "species": "妖精",
-     "anchor": {"hair": "白色长发", "eyes": null, "marks": ["浅色长衣"], "palette": ["#f2efe8", "#d0c8b8"], "build": "少女"},
-     "desc": "「其它」栏角色。", "rel": [], "source": "cast_image", "conf": 0.4, "in_book": null},
-    {"id": "xiaoji", "name": "小吉", "alias": [], "species": "人类",
-     "anchor": {"hair": "短发", "eyes": null, "marks": ["小孩", "与大吉同框"], "palette": ["#e0d0b8", "#8a7a6a"], "build": "小孩"},
-     "desc": "「村子里的大家」中的小孩。", "rel": [{"to": "daji", "type": "同框"}], "source": "cast_image", "conf": 0.4, "in_book": null}
-  ]
+  {
+   "id": "luoxiaobai",
+   "name": "罗小白",
+   "alias": [
+    "小白"
+   ],
+   "species": "人类",
+   "anchor": {
+    "hair": "粉色短发",
+    "eyes": "大圆眼",
+    "marks": [
+     "黑色猫形挂包",
+     "浅色连衣裙"
+    ],
+    "palette": [
+     "#f2a9b8",
+     "#f6f2e2"
+    ],
+    "build": "小女孩"
+   },
+   "desc": "单纯可爱、天然活泼的人类小孩；危险时处变不惊，踩雷惹人方面很有一手。",
+   "rel": [
+    {
+     "to": "luoxiaohei",
+     "type": "收养"
+    },
+    {
+     "to": "agen",
+     "type": "堂兄妹"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.85,
+   "in_book": null
+  },
+  {
+   "id": "agen",
+   "name": "阿根",
+   "alias": [],
+   "species": "人类（被认作玄离）",
+   "anchor": {
+    "hair": "绿色蓬松短发",
+    "eyes": "圆框眼镜",
+    "marks": [
+     "白衬衫",
+     "棕色马甲/背带"
+    ],
+    "palette": [
+     "#7aa93f",
+     "#8a6a4a"
+    ],
+    "build": "少年"
+   },
+   "desc": "小白的乡下堂哥，却被众妖认作上古神兽玄离；与玄离关系尚不明确。",
+   "rel": [
+    {
+     "to": "luoxiaobai",
+     "type": "堂兄妹"
+    },
+    {
+     "to": "xuanli",
+     "type": "疑似同一/关联"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.82,
+   "in_book": null
+  },
+  {
+   "id": "shanxin",
+   "name": "山新",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "橙红色长双马尾",
+    "eyes": "细眼",
+    "marks": [
+     "粉红上衣/围裙"
+    ],
+    "palette": [
+     "#e8794a",
+     "#f2938f"
+    ],
+    "build": "少女"
+   },
+   "desc": "双马尾冷脸萌，行动力惊人，频繁出入小白家与乡下老家；睡相惊人。",
+   "rel": [
+    {
+     "to": "luoxiaobai",
+     "type": "好友"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.85,
+   "in_book": null
+  },
+  {
+   "id": "laojun",
+   "name": "老君",
+   "alias": [],
+   "species": "妖精（成神）",
+   "anchor": {
+    "hair": "白色长须/白发",
+    "eyes": "细长眼",
+    "marks": [
+     "灰绿道袍",
+     "头顶发髻",
+     "手持拂尘或书"
+    ],
+    "palette": [
+     "#8a9a7a",
+     "#e8e4d8"
+    ],
+    "build": "老者"
+   },
+   "desc": "成神妖精，TV 中以节能模式登场；天明珠的原主。",
+   "rel": [
+    {
+     "to": "wuxian",
+     "type": "旧识"
+    },
+    {
+     "to": "diting",
+     "type": "主从"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.9,
+   "in_book": true
+  },
+  {
+   "id": "wuxian",
+   "name": "无限",
+   "alias": [],
+   "species": "妖精/人类形态",
+   "anchor": {
+    "hair": "黑色长发束起",
+    "eyes": "细长眼",
+    "marks": [
+     "灰绿长道袍",
+     "身材高瘦"
+    ],
+    "palette": [
+     "#6f7f6a",
+     "#2a2a2a"
+    ],
+    "build": "高瘦成年男性"
+   },
+   "desc": "会馆最强执行者；让小黑去老君山盗天明珠，与老君是旧相识。",
+   "rel": [
+    {
+     "to": "luoxiaohei",
+     "type": "师徒"
+    },
+    {
+     "to": "laojun",
+     "type": "旧识"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.88,
+   "in_book": true
+  },
+  {
+   "id": "diting",
+   "name": "谛听",
+   "alias": [],
+   "species": "上古神兽",
+   "anchor": {
+    "hair": "绿色短发",
+    "eyes": "竖瞳",
+    "marks": [
+     "白绿袍",
+     "绿色皮肤",
+     "尖耳"
+    ],
+    "palette": [
+     "#8fae8a",
+     "#eef0e6"
+    ],
+    "build": "瘦高"
+   },
+   "desc": "上古神兽，面冷心热，听令于老君。",
+   "rel": [
+    {
+     "to": "laojun",
+     "type": "主从"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.8,
+   "in_book": true
+  },
+  {
+   "id": "qingning",
+   "name": "清凝",
+   "alias": [
+    "小清凝"
+   ],
+   "species": "人类（待确认）",
+   "anchor": {
+    "hair": null,
+    "eyes": null,
+    "marks": [],
+    "palette": [],
+    "build": null
+   },
+   "desc": "《蓝溪镇》卷一第一章即登场，书中核心视角人物。外观锚点待正文首格补录。",
+   "rel": [],
+   "source": "chapter_title",
+   "conf": 0.3,
+   "in_book": true,
+   "need_anchor": true,
+   "refs": [
+    "chars/gallery/v1c02-24/p0019_2.jpg"
+   ]
+  },
+  {
+   "id": "xuanli",
+   "name": "玄离",
+   "alias": [],
+   "species": "上古神兽",
+   "anchor": {
+    "hair": null,
+    "eyes": null,
+    "marks": [],
+    "palette": [],
+    "build": null
+   },
+   "desc": "上古神兽，与阿根存在疑似同一/附身关系；卷一第四章登场。外观锚点待补。",
+   "rel": [
+    {
+     "to": "agen",
+     "type": "疑似同一/关联"
+    }
+   ],
+   "source": "chapter_title",
+   "conf": 0.3,
+   "in_book": true,
+   "need_anchor": true
+  },
+  {
+   "id": "qingqiu",
+   "name": "青丘",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "白色长发",
+    "eyes": null,
+    "marks": [
+     "白色长袍",
+     "身形消瘦"
+    ],
+    "palette": [
+     "#e9e6dd",
+     "#cfd8d2"
+    ],
+    "build": "瘦高"
+   },
+   "desc": "关系图中位于府先生一侧的妖精。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.6,
+   "in_book": null
+  },
+  {
+   "id": "qianzhen",
+   "name": "千针",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "粉白色",
+    "eyes": null,
+    "marks": [
+     "小个子",
+     "蓝白色衣"
+    ],
+    "palette": [
+     "#f0c9c9",
+     "#9fc0d8"
+    ],
+    "build": "小个子"
+   },
+   "desc": "关系图中与青丘/破老相邻的小个子妖精。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.55,
+   "in_book": null
+  },
+  {
+   "id": "fuxiansheng",
+   "name": "府先生",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "黑色",
+    "eyes": null,
+    "marks": [
+     "黑衣壮汉",
+     "肩部纹样"
+    ],
+    "palette": [
+     "#2c2c2c",
+     "#6b6b5a"
+    ],
+    "build": "魁梧"
+   },
+   "desc": "关系图左上方的壮硕妖精。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.55,
+   "in_book": null
+  },
+  {
+   "id": "polao",
+   "name": "破老",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "白色长须",
+    "eyes": null,
+    "marks": [
+     "盘坐",
+     "深色衣"
+    ],
+    "palette": [
+     "#d9d4c6",
+     "#7a6a5a"
+    ],
+    "build": "老者"
+   },
+   "desc": "关系图中盘坐的白须老者。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.55,
+   "in_book": null
+  },
+  {
+   "id": "axian",
+   "name": "阿先",
+   "alias": [],
+   "species": "妖精（兽形）",
+   "anchor": {
+    "hair": "黄褐色毛",
+    "eyes": null,
+    "marks": [
+     "四足兽形",
+     "体型大"
+    ],
+    "palette": [
+     "#c9a15e",
+     "#8a6a3a"
+    ],
+    "build": "兽形"
+   },
+   "desc": "关系图左上的兽形妖精，与慕斯相邻。",
+   "rel": [
+    {
+     "to": "musi",
+     "type": "同框"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.5,
+   "in_book": null
+  },
+  {
+   "id": "musi",
+   "name": "慕斯",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "白色短毛",
+    "eyes": null,
+    "marks": [
+     "浅色衣",
+     "圆脸"
+    ],
+    "palette": [
+     "#f0ede2",
+     "#cfc7b4"
+    ],
+    "build": "中等"
+   },
+   "desc": "关系图左上的浅色角色。",
+   "rel": [
+    {
+     "to": "axian",
+     "type": "同框"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.5,
+   "in_book": null
+  },
+  {
+   "id": "jiuxian",
+   "name": "酒仙",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "白发",
+    "eyes": null,
+    "marks": [
+     "持葫芦",
+     "盘坐",
+     "破旧袍"
+    ],
+    "palette": [
+     "#d8d2c0",
+     "#8a7a5a"
+    ],
+    "build": "老者"
+   },
+   "desc": "为救友人而抢夺天明珠者之一（关系图注明）。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.6,
+   "in_book": null
+  },
+  {
+   "id": "fajiu",
+   "name": "法九",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "白色",
+    "eyes": null,
+    "marks": [
+     "三妖之一"
+    ],
+    "palette": [
+     "#e8e2d0"
+    ],
+    "build": null
+   },
+   "desc": "三妖曾一度为了修炼企图偷袭并夺取天明珠。",
+   "rel": [
+    {
+     "to": "jiuxian",
+     "type": "同伙"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.45,
+   "in_book": null
+  },
+  {
+   "id": "shipa",
+   "name": "湿帕",
+   "alias": [],
+   "species": "食人妖",
+   "anchor": {
+    "hair": "深色",
+    "eyes": null,
+    "marks": [
+     "蓝灰衣",
+     "瘦高"
+    ],
+    "palette": [
+     "#5f6f7a",
+     "#a8b6bd"
+    ],
+    "build": "瘦高"
+   },
+   "desc": "食人妖，加入会馆前与无限有过摩擦。",
+   "rel": [
+    {
+     "to": "wuxian",
+     "type": "旧怨"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.6,
+   "in_book": null
+  },
+  {
+   "id": "helao",
+   "name": "鹤老",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "黑发",
+    "eyes": null,
+    "marks": [
+     "长脸",
+     "黑红服饰",
+     "尖帽"
+    ],
+    "palette": [
+     "#2b2b2b",
+     "#b8402f"
+    ],
+    "build": "瘦高"
+   },
+   "desc": "关系图右侧的妖族长老。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.55,
+   "in_book": null
+  },
+  {
+   "id": "dazhi",
+   "name": "大志",
+   "alias": [],
+   "species": "人类（游戏角色）",
+   "anchor": {
+    "hair": "黄绿色短发",
+    "eyes": null,
+    "marks": [
+     "绿外套"
+    ],
+    "palette": [
+     "#b9c86a",
+     "#6f8a4a"
+    ],
+    "build": "少年"
+   },
+   "desc": "游戏《众生之门》中表现出色的人类，后拜鹤老为师。",
+   "rel": [
+    {
+     "to": "helao",
+     "type": "师徒"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.6,
+   "in_book": null
+  },
+  {
+   "id": "tubei",
+   "name": "秃贝",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "无（白色圆头）",
+    "eyes": null,
+    "marks": [
+     "白色圆润身体",
+     "西装"
+    ],
+    "palette": [
+     "#f4f2ec",
+     "#3a3a3a"
+    ],
+    "build": "圆胖"
+   },
+   "desc": "会馆助理，为人谦和优雅，负责会馆接待。",
+   "rel": [
+    {
+     "to": "kali",
+     "type": "下属"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.65,
+   "in_book": null
+  },
+  {
+   "id": "kali",
+   "name": "卡里",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "黑色",
+    "eyes": null,
+    "marks": [
+     "墨镜",
+     "西装",
+     "戴耳机"
+    ],
+    "palette": [
+     "#1f1f1f",
+     "#4a5a6a"
+    ],
+    "build": "中等"
+   },
+   "desc": "灵溪妖灵会馆馆长，管理的会馆以经商为主。",
+   "rel": [
+    {
+     "to": "tubei",
+     "type": "上级"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.65,
+   "in_book": null
+  },
+  {
+   "id": "yunfei",
+   "name": "云飞",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "白色",
+    "eyes": null,
+    "marks": [
+     "白须",
+     "拄杖",
+     "灰布衣"
+    ],
+    "palette": [
+     "#cfcabd",
+     "#8a8578"
+    ],
+    "build": "老者"
+   },
+   "desc": "罗小白的爷爷，藏了不少私房钱，曾救助过玄离。",
+   "rel": [
+    {
+     "to": "luoxiaobai",
+     "type": "祖孙"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.7,
+   "in_book": null
+  },
+  {
+   "id": "luo_father",
+   "name": "小白父亲",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "棕色",
+    "eyes": null,
+    "marks": [
+     "眼镜"
+    ],
+    "palette": [
+     "#8a6a4a",
+     "#e8e0d0"
+    ],
+    "build": "成年男性"
+   },
+   "desc": "给予女儿平等自由的成长环境的神秘家长。",
+   "rel": [
+    {
+     "to": "luoxiaobai",
+     "type": "父女"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.6,
+   "in_book": null
+  },
+  {
+   "id": "luo_mother",
+   "name": "小白母亲",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "黑色",
+    "eyes": null,
+    "marks": [],
+    "palette": [
+     "#2a2a2a",
+     "#d8cfc0"
+    ],
+    "build": "成年女性"
+   },
+   "desc": "小白的母亲。",
+   "rel": [
+    {
+     "to": "luoxiaobai",
+     "type": "母女"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.55,
+   "in_book": null
+  },
+  {
+   "id": "bidiu",
+   "name": "比丢",
+   "alias": [],
+   "species": "团鼠",
+   "anchor": {
+    "hair": "橙黄色毛",
+    "eyes": "小黑点眼",
+    "marks": [
+     "圆球状",
+     "爱吃木头"
+    ],
+    "palette": [
+     "#f0b45e",
+     "#e08a3a"
+    ],
+    "build": "团状小兽"
+   },
+   "desc": "爱吃木头的团鼠。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.8,
+   "in_book": null
+  },
+  {
+   "id": "huangshou",
+   "name": "皇受",
+   "alias": [],
+   "species": "猫",
+   "anchor": {
+    "hair": "灰色虎斑",
+    "eyes": null,
+    "marks": [
+     "小公猫",
+     "被捡回家"
+    ],
+    "palette": [
+     "#8f8f8f",
+     "#5a5a5a"
+    ],
+    "build": "猫"
+   },
+   "desc": "被山新捡回家的灰色虎斑小公猫，对小黑穷追猛打。",
+   "rel": [
+    {
+     "to": "shanxin",
+     "type": "收养"
+    },
+    {
+     "to": "luoxiaohei",
+     "type": "敌对"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.75,
+   "in_book": null
+  },
+  {
+   "id": "ruoshui",
+   "name": "若水",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "橙红色卷发",
+    "eyes": null,
+    "marks": [
+     "坐姿",
+     "浅色衣"
+    ],
+    "palette": [
+     "#e8a06a",
+     "#f0e8d8"
+    ],
+    "build": "少女"
+   },
+   "desc": "关系图右上角角色。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.45,
+   "in_book": null
+  },
+  {
+   "id": "qiguo",
+   "name": "七果",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "白色长发（遮脸）",
+    "eyes": null,
+    "marks": [
+     "白衣"
+    ],
+    "palette": [
+     "#f2efe6",
+     "#d8d2c2"
+    ],
+    "build": "瘦长"
+   },
+   "desc": "关系图底部「其它」栏的长发角色。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.4,
+   "in_book": null
+  },
+  {
+   "id": "abo",
+   "name": "阿伯",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "光头",
+    "eyes": null,
+    "marks": [
+     "拄杖",
+     "灰衣"
+    ],
+    "palette": [
+     "#cfc9ba",
+     "#7a7466"
+    ],
+    "build": "老者"
+   },
+   "desc": "「村子里的大家」成员。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.5,
+   "in_book": null
+  },
+  {
+   "id": "sanshu",
+   "name": "三叔",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "短发",
+    "eyes": null,
+    "marks": [
+     "持铁铲",
+     "背心"
+    ],
+    "palette": [
+     "#a8a08a",
+     "#5a5a4a"
+    ],
+    "build": "中年男性"
+   },
+   "desc": "「村子里的大家」成员。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.5,
+   "in_book": null
+  },
+  {
+   "id": "daji",
+   "name": "大吉",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "短发",
+    "eyes": null,
+    "marks": [
+     "赤膊",
+     "体型壮"
+    ],
+    "palette": [
+     "#d8b48a",
+     "#8a6a4a"
+    ],
+    "build": "壮硕"
+   },
+   "desc": "「村子里的大家」成员。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.45,
+   "in_book": null
+  },
+  {
+   "id": "yumaoxia",
+   "name": "羽毛侠",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "光头",
+    "eyes": null,
+    "marks": [
+     "持羽毛状道具"
+    ],
+    "palette": [
+     "#d8c8a8",
+     "#8a7a5a"
+    ],
+    "build": "中等"
+   },
+   "desc": "「村子里的大家」成员。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.45,
+   "in_book": null
+  },
+  {
+   "id": "fenmo",
+   "name": "粉末",
+   "alias": [],
+   "species": "妖精",
+   "anchor": {
+    "hair": "白色长发",
+    "eyes": null,
+    "marks": [
+     "浅色长衣"
+    ],
+    "palette": [
+     "#f2efe8",
+     "#d0c8b8"
+    ],
+    "build": "少女"
+   },
+   "desc": "「其它」栏角色。",
+   "rel": [],
+   "source": "cast_image",
+   "conf": 0.4,
+   "in_book": null
+  },
+  {
+   "id": "xiaoji",
+   "name": "小吉",
+   "alias": [],
+   "species": "人类",
+   "anchor": {
+    "hair": "短发",
+    "eyes": null,
+    "marks": [
+     "小孩",
+     "与大吉同框"
+    ],
+    "palette": [
+     "#e0d0b8",
+     "#8a7a6a"
+    ],
+    "build": "小孩"
+   },
+   "desc": "「村子里的大家」中的小孩。",
+   "rel": [
+    {
+     "to": "daji",
+     "type": "同框"
+    }
+   ],
+   "source": "cast_image",
+   "conf": 0.4,
+   "in_book": null
+  }
+ ]
 }
