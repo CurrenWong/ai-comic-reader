@@ -1,0 +1,3104 @@
+{
+ "calls": 204,
+ "persons": [
+  {
+   "id": "Q01",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0146_5_2.jpg",
+   "rep_desc": "深蓝色长发，覆盖额头，侧脸低头微笑，戴大圆形蓝色耳饰",
+   "members": [
+    "chars/heads/p0146_5_2.jpg",
+    "chars/heads/p0177_3_2.jpg",
+    "chars/heads/p0234_3_2.jpg",
+    "chars/heads/p0146_3_5.jpg",
+    "chars/heads/p0181_4_6.jpg",
+    "chars/heads/p0777_4_1.jpg",
+    "chars/heads/p0187_2_4.jpg",
+    "chars/heads/p0205_5_2.jpg",
+    "chars/heads/p0025_3_3.jpg",
+    "chars/heads/p0092_2_4.jpg",
+    "chars/heads/p0157_4_2.jpg",
+    "chars/heads/p0170_3_6.jpg",
+    "chars/heads/p0163_3_2.jpg"
+   ],
+   "chapters": [
+    "〇二 老君",
+    "一〇 罗城",
+    "一七 袭击",
+    "一九 问答",
+    "一八 小花",
+    "一六 登月",
+    "七七 要戒",
+    "二〇 刀下",
+    "二一 山林",
+    "二七 喜事",
+    "二二 治否",
+    "二四 读书"
+   ],
+   "pages": [
+    25,
+    27,
+    91,
+    92,
+    140,
+    143,
+    146,
+    157,
+    158,
+    163,
+    164,
+    169,
+    170,
+    177,
+    178,
+    179,
+    181,
+    187,
+    190,
+    205,
+    207,
+    208,
+    232,
+    234,
+    236,
+    239,
+    775,
+    777
+   ],
+   "n_chapters": 12,
+   "evidence": [
+    {
+     "chapter": "二〇 刀下",
+     "conf": 0.95,
+     "basis": "发型结构一致：深蓝长发、左侧分缝、额前有斜刘海遮右眼；第1张中人物A的侧影可见相同发流走向与鬓角轮廓，第2张特写中发丝走向与分缝位置完全匹配。发色均为深蓝，且第2张为暗光下偏紫调，属合理光照偏差。无冲突配饰。",
+     "d": 0.256
+    },
+    {
+     "chapter": "二七 喜事",
+     "conf": 0.95,
+     "basis": "发型结构一致：左侧分缝、额前短刘海覆盖右眼、右侧长发垂落；固定配饰相同：左耳佩戴大圆形蓝色耳环；发色均为深蓝色，光照差异导致第二张更暗但结构未变。",
+     "d": 0.065
+    },
+    {
+     "chapter": "二一 山林",
+     "conf": 0.95,
+     "basis": "发型结构一致（左侧分缝、额前短刘海、右侧鬓角遮耳）、发色同为深蓝、佩戴相同大型蓝色圆形耳环；第二张为仰视+闭眼微笑，属同一角色不同角度与表情。",
+     "d": 0.244
+    },
+    {
+     "chapter": "二二 治否",
+     "conf": 0.95,
+     "basis": "发型结构一致（左侧分缝、中长发及鬓角走向）、发色均为深蓝色、均佩戴同款大圆形蓝色耳环；第二张为闭眼微笑正面视角，第一张为侧脸半睁眼，属同一角色不同表情与角度。",
+     "d": 0.316
+    },
+    {
+     "chapter": "一〇 罗城",
+     "conf": 0.95,
+     "basis": "两张图均为深蓝色长发，左侧视角下鬓角与耳后发丝走向一致；第二张虽为特写，但发际线弧度、耳廓暴露程度及发束分层结构与第一张中人物A的侧脸完全吻合。无矛盾配饰或发型结构差异。",
+     "d": 0.185
+    }
+   ]
+  },
+  {
+   "id": "Q02",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0235_2_4.jpg",
+   "rep_desc": "侧脸尖耳，灰黑短发，眯眼笑，咬红色食物",
+   "members": [
+    "chars/heads/p0235_2_4.jpg",
+    "chars/heads/p0205_1_1.jpg",
+    "chars/heads/p0170_2_5.jpg",
+    "chars/heads/p0169_2_3.jpg",
+    "chars/heads/p0018_3_5.jpg",
+    "chars/heads/p0067_1_1.jpg"
+   ],
+   "chapters": [
+    "〇一 清凝",
+    "〇七 画家",
+    "一九 问答",
+    "二七 喜事",
+    "二四 读书"
+   ],
+   "pages": [
+    16,
+    18,
+    64,
+    67,
+    167,
+    169,
+    170,
+    205,
+    206,
+    207,
+    235,
+    236,
+    237
+   ],
+   "n_chapters": 5,
+   "evidence": [
+    {
+     "chapter": "二四 读书",
+     "conf": 0.95,
+     "basis": "发型结构一致：齐刘海+两侧自然垂落的短发，鬓角弧度与发尾卷曲方向相同；瞳色均为浅蓝绿色；面部轮廓与鼻嘴比例一致。第二张为侧前方视角，光照更暖，但核心发型特征未变。",
+     "d": 0.246
+    },
+    {
+     "chapter": "一九 问答",
+     "conf": 0.95,
+     "basis": "发型结构一致：左侧黑发、齐刘海、右侧低马尾+发绳固定，鬓角弧度与发髻位置相同；面部轮廓与侧脸比例一致；仅表情从托腮沉思变为平静侧视，属同一角色不同神态。",
+     "d": 0.105
+    }
+   ]
+  },
+  {
+   "id": "Q03",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0033_2_7.jpg",
+   "rep_desc": "远景小人，黑发高髻，戴黑色冠饰，面部模糊",
+   "members": [
+    "chars/heads/p0033_2_7.jpg",
+    "chars/heads/p0048_1_7.jpg",
+    "chars/heads/p0173_1_3.jpg",
+    "chars/heads/p0131_1_1.jpg",
+    "chars/heads/p0130_3_2.jpg",
+    "chars/heads/p0137_2_1.jpg"
+   ],
+   "chapters": [
+    "〇三 暂别",
+    "〇五 约定",
+    "一五 谈心",
+    "二〇 刀下"
+   ],
+   "pages": [
+    29,
+    32,
+    33,
+    48,
+    49,
+    51,
+    130,
+    131,
+    133,
+    135,
+    137,
+    173,
+    174,
+    178
+   ],
+   "n_chapters": 4,
+   "evidence": [
+    {
+     "chapter": "一五 谈心",
+     "conf": 0.95,
+     "basis": "发型结构一致：中分刘海+两侧垂落卷发+左鬓角有小发髻；瞳色均为亮蓝色；面部轮廓与鼻嘴比例相同。第二张为仰视角度，光影更暗，但核心发型特征完全匹配。",
+     "d": 0.319
+    },
+    {
+     "chapter": "一五 谈心",
+     "conf": 0.95,
+     "basis": "发型结构一致：均为中分刘海+两侧卷曲长发+左侧低马尾/发髻；瞳色均为亮蓝色；面部轮廓与五官比例相同。第二张为仰视角度且表情惊讶，导致部分细节变形，但核心发型特征匹配。",
+     "d": 0.318
+    }
+   ]
+  },
+  {
+   "id": "Q04",
+   "hair": "蓝",
+   "style": "short",
+   "rep": "chars/heads/p0077_2_1.jpg",
+   "rep_desc": "蓝短发，蓝色瞳孔，戴黑色头带（中间有银色矩形装饰）和大型圆形蓝色耳环",
+   "members": [
+    "chars/heads/p0077_2_1.jpg",
+    "chars/heads/p0110_3_3.jpg",
+    "chars/heads/p0208_3_7.jpg",
+    "chars/heads/p0127_3_5.jpg"
+   ],
+   "chapters": [
+    "〇八 拜师",
+    "一二 医者",
+    "一四 上天",
+    "二四 读书"
+   ],
+   "pages": [
+    75,
+    77,
+    103,
+    110,
+    125,
+    127,
+    207,
+    208
+   ],
+   "n_chapters": 4,
+   "evidence": [
+    {
+     "chapter": "一二 医者",
+     "conf": 0.98,
+     "basis": "发型结构一致（左分缝、额前短刘海、右侧鬓角垂落）、发色同为深蓝、额饰为同款黑带白条、左耳佩戴同款大圆片蓝耳环；仅表情与角度不同（侧脸vs正脸微侧），符合同一角色在不同分镜的表现。",
+     "d": 0.224
+    }
+   ]
+  },
+  {
+   "id": "Q05",
+   "hair": "-",
+   "style": "bun",
+   "rep": "chars/heads/p0023_3_2.jpg",
+   "rep_desc": "深棕色齐刘海短发，扎双小髻（发髻处有浅色发饰），侧脸，睁大眼睛，无明显耳饰",
+   "members": [
+    "chars/heads/p0023_3_2.jpg",
+    "chars/heads/p0048_4_7.jpg",
+    "chars/heads/p0162_6_3.jpg",
+    "chars/heads/p0223_1_2.jpg"
+   ],
+   "chapters": [
+    "〇二 老君",
+    "〇五 约定",
+    "一八 小花",
+    "二六 无限"
+   ],
+   "pages": [
+    21,
+    23,
+    47,
+    48,
+    162,
+    223,
+    227
+   ],
+   "n_chapters": 4,
+   "evidence": [
+    {
+     "chapter": "〇五 约定",
+     "conf": 0.95,
+     "basis": "发型结构一致：均为深色短发，左侧分缝+右侧一束低马尾/辫子用浅色发绳固定，鬓角长度与走向相同；面部轮廓与耳廓位置匹配。第1张为正面略侧视角，第2张为纯侧面，表情差异（惊讶vs平静）属合理动态变化。",
+     "d": 0.234
+    },
+    {
+     "chapter": "一八 小花",
+     "conf": 0.95,
+     "basis": "发型结构一致：均为深色短发，左侧分缝+右侧低马尾/辫子扎法，发绳位置与鬓角轮廓相同；面部轮廓与耳型匹配。第1张为远景局部，第2张为侧脸特写，角度与表情差异合理。",
+     "d": 0.163
+    }
+   ]
+  },
+  {
+   "id": "Q06",
+   "hair": "蓝",
+   "style": "twin",
+   "rep": "chars/heads/p0074_1_1.jpg",
+   "rep_desc": "黑色短卷发，扎双马尾（左侧可见蓝色发带），蓝瞳，张嘴大笑，左耳可见",
+   "members": [
+    "chars/heads/p0074_1_1.jpg",
+    "chars/heads/p0072_3_1.jpg",
+    "chars/heads/p0091_3_1.jpg",
+    "chars/heads/p0108_3_1.jpg",
+    "chars/heads/p0105_2_1.jpg"
+   ],
+   "chapters": [
+    "〇八 拜师",
+    "一〇 罗城",
+    "一二 医者"
+   ],
+   "pages": [
+    72,
+    74,
+    77,
+    78,
+    89,
+    91,
+    103,
+    104,
+    105,
+    108
+   ],
+   "n_chapters": 3,
+   "evidence": [
+    {
+     "chapter": "〇八 拜师",
+     "conf": 0.95,
+     "basis": "发型结构一致：左侧双马尾+蓝色发绳、右侧自然垂落卷发、额前刘海分缝与鬓角弧度相同；瞳色均为亮蓝，且均有高光点；左耳轮廓与耳垂形状一致。仅视角微调（图2更仰视）导致部分发丝遮挡差异。",
+     "d": 0.315
+    },
+    {
+     "chapter": "一〇 罗城",
+     "conf": 0.95,
+     "basis": "发型结构一致：均为左侧分缝、齐刘海、右侧有卷曲鬓角+小发髻（第一张可见发髻轮廓与发绳阴影，第二张清晰显示同位置发髻与蓝色发绳）；瞳色均为浅蓝；面部比例与五官布局相同。第二张为仰视角度+夸张表情，但关键发型特征完全匹配。",
+     "d": 0.21
+    },
+    {
+     "chapter": "一二 医者",
+     "conf": 0.95,
+     "basis": "发型结构一致：均为中分刘海+两侧蓬松卷曲鬓角+后侧束发（可见蓝色发绳）；瞳色均为亮蓝；面部轮廓与耳形匹配。第二张为动态夸张表情，但基础发型特征未变。",
+     "d": 0.28
+    },
+    {
+     "chapter": "一二 医者",
+     "conf": 0.95,
+     "basis": "发型结构一致：均为中分刘海+两侧自然垂落卷发，左侧鬓角有相同弧度的发束；瞳色均为浅蓝带深蓝瞳孔；第二张图可见左耳后有蓝色发绳，与第一张中隐约可见的浅蓝衣领/发饰风格统一。表情差异（惊讶vs大笑）属合理动态变化。",
+     "d": 0.278
+    }
+   ]
+  },
+  {
+   "id": "Q07",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0145_4_1.jpg",
+   "rep_desc": "齐肩短发，深灰褐色微卷，蓝瞳，无明显配饰",
+   "members": [
+    "chars/heads/p0145_4_1.jpg",
+    "chars/heads/p0146_4_2.jpg",
+    "chars/heads/p0128_2_2.jpg",
+    "chars/heads/p0010_2_9.jpg"
+   ],
+   "chapters": [
+    "〇一 清凝",
+    "一六 登月",
+    "一四 上天"
+   ],
+   "pages": [
+    10,
+    14,
+    128,
+    140,
+    144,
+    145,
+    146
+   ],
+   "n_chapters": 3,
+   "evidence": [
+    {
+     "chapter": "一六 登月",
+     "conf": 0.95,
+     "basis": "发型结构一致：中分刘海+两侧垂落卷曲长发+左侧鬓角有小束发丝；发色均为深灰黑（光照差异导致第一张偏暗）；均佩戴同款浅蓝围巾/领饰；第二张瞳色为蓝是正常上色差异，第一张闭眼无法判断但无矛盾。",
+     "d": 0.208
+    },
+    {
+     "chapter": "一四 上天",
+     "conf": 0.95,
+     "basis": "发型结构完全一致：中分刘海+两侧对称卷曲鬓角+后侧低扎发髻；瞳色均为浅蓝，面部轮廓与耳形匹配；第二张为稍远视角但关键结构未变。",
+     "d": 0.299
+    }
+   ]
+  },
+  {
+   "id": "Q08",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0022_4_2.jpg",
+   "rep_desc": "黑色齐刘海短发，浅蓝绿色大眼睛，张嘴惊讶表情，无配饰",
+   "members": [
+    "chars/heads/p0022_4_2.jpg",
+    "chars/heads/p0042_1_2.jpg",
+    "chars/heads/p0152_4_1.jpg"
+   ],
+   "chapters": [
+    "〇二 老君",
+    "〇四 玄离",
+    "一七 袭击"
+   ],
+   "pages": [
+    21,
+    22,
+    37,
+    42,
+    152,
+    154
+   ],
+   "n_chapters": 3,
+   "evidence": []
+  },
+  {
+   "id": "Q09",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0006_4_1.jpg",
+   "rep_desc": "黑色短发，略凌乱；浅灰绿色瞳孔；左脸颊有小污渍；右耳戴单颗水滴形耳坠；表情委屈含泪",
+   "members": [
+    "chars/heads/p0006_4_1.jpg",
+    "chars/heads/p0007_2_3.jpg",
+    "chars/heads/p0060_1_6.jpg"
+   ],
+   "chapters": [
+    "〇〇 序章",
+    "〇六 日常"
+   ],
+   "pages": [
+    5,
+    6,
+    7,
+    55,
+    56,
+    60
+   ],
+   "n_chapters": 2,
+   "evidence": [
+    {
+     "chapter": "〇〇 序章",
+     "conf": 0.95,
+     "basis": "发型结构完全一致：中分短发，左侧刘海覆盖左眼、右侧略短露出右眼，鬓角长度与弧度相同；发色均为深灰黑；第二张图中可见左耳有小圆环耳钉，第一张因角度未显但无冲突；面部轮廓、鼻型、嘴角疤痕位置一致。表情差异（紧张 vs 哭泣）属合理变化。",
+     "d": 0.147
+    }
+   ]
+  },
+  {
+   "id": "Q10",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0018_1_6.jpg",
+   "rep_desc": "侧脸女性/少年，黑发垂髻，遮面，仅露半脸轮廓与一只眼",
+   "members": [
+    "chars/heads/p0018_1_6.jpg",
+    "chars/heads/p0034_1_6.jpg"
+   ],
+   "chapters": [
+    "〇一 清凝",
+    "〇三 暂别"
+   ],
+   "pages": [
+    12,
+    13,
+    18,
+    31,
+    32,
+    34
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q11",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0012_3_10.jpg",
+   "rep_desc": "男性，侧脸，长黑发披肩，留短须，面部半遮，右眼可见",
+   "members": [
+    "chars/heads/p0012_3_10.jpg",
+    "chars/heads/p0012_4_5.jpg",
+    "chars/heads/p0032_3_3.jpg"
+   ],
+   "chapters": [
+    "〇一 清凝",
+    "〇三 暂别"
+   ],
+   "pages": [
+    10,
+    12,
+    13,
+    31,
+    32
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q12",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0066_5_1.jpg",
+   "rep_desc": "黑色中长发，额前有碎发，左脸颊有污渍与划痕，闭眼，肤色偏白，无明显配饰",
+   "members": [
+    "chars/heads/p0066_5_1.jpg",
+    "chars/heads/p0066_2_1.jpg",
+    "chars/heads/p0082_3_2.jpg"
+   ],
+   "chapters": [
+    "〇七 画家",
+    "〇九 前行"
+   ],
+   "pages": [
+    62,
+    65,
+    66,
+    81,
+    82
+   ],
+   "n_chapters": 2,
+   "evidence": [
+    {
+     "chapter": "〇七 画家",
+     "conf": 0.98,
+     "basis": "发型结构一致（左分缝、右侧刘海垂落遮额、鬓角碎发位置相同），面部伤疤位置与形态完全吻合（左眉上、左颊、右颊三处划痕）；瞳色均为橄榄绿，且第二张闭眼时眼型轮廓与第一张睁眼时一致。",
+     "d": 0.232
+    }
+   ]
+  },
+  {
+   "id": "Q13",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0798_4_6.jpg",
+   "rep_desc": "绿皮肤蛙类头，戴黑帽，小眼，无发",
+   "members": [
+    "chars/heads/p0798_4_6.jpg",
+    "chars/heads/p0021_1_4.jpg"
+   ],
+   "chapters": [
+    "〇二 老君",
+    "七九 与会"
+   ],
+   "pages": [
+    21,
+    24,
+    798,
+    799,
+    803
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q14",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0037_3_15.jpg",
+   "rep_desc": "黑色高髻，插簪，女性，侧脸，略带忧伤表情",
+   "members": [
+    "chars/heads/p0037_3_15.jpg",
+    "chars/heads/p0042_3_2.jpg",
+    "chars/heads/p0148_2_5.jpg"
+   ],
+   "chapters": [
+    "〇四 玄离",
+    "一七 袭击"
+   ],
+   "pages": [
+    37,
+    38,
+    42,
+    148,
+    152
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q15",
+   "hair": "绿",
+   "style": "short",
+   "rep": "chars/heads/p0222_4_1.jpg",
+   "rep_desc": "深蓝绿色短发，束起部分发尾；浅绿色瞳孔；无显著配饰",
+   "members": [
+    "chars/heads/p0222_4_1.jpg",
+    "chars/heads/p0220_1_1.jpg"
+   ],
+   "chapters": [
+    "二五 北河",
+    "二六 无限"
+   ],
+   "pages": [
+    219,
+    220,
+    222,
+    228,
+    229
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q16",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0029_1_14.jpg",
+   "rep_desc": "短发蓬松，黑发，黑瞳，张嘴，远景较模糊",
+   "members": [
+    "chars/heads/p0029_1_14.jpg",
+    "chars/heads/p0083_3_3.jpg",
+    "chars/heads/p0083_4_3.jpg"
+   ],
+   "chapters": [
+    "〇三 暂别",
+    "〇九 前行"
+   ],
+   "pages": [
+    29,
+    30,
+    81,
+    83
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q17",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0541_3_1.jpg",
+   "rep_desc": "黑长发，齐刘海，蓝色大眼睛，头戴青绿色蝴蝶结发饰",
+   "members": [
+    "chars/heads/p0541_3_1.jpg",
+    "chars/heads/p0516_3_3.jpg"
+   ],
+   "chapters": [
+    "五七 何从",
+    "五五 闲聊"
+   ],
+   "pages": [
+    512,
+    516,
+    541,
+    542
+   ],
+   "n_chapters": 2,
+   "evidence": [
+    {
+     "chapter": "五五 闲聊",
+     "conf": 0.95,
+     "basis": "发型结构一致：均为齐刘海+两侧长发+左侧高马尾并系青色蝴蝶结；发色、瞳色（蓝）、配饰（同款青色带白边蝴蝶结）完全匹配。第二张为正面惊愕表情，第一张为侧后方低头视角，角度与表情差异符合同一角色不同分镜表现。",
+     "d": 0.196
+    }
+   ]
+  },
+  {
+   "id": "Q18",
+   "hair": "-",
+   "style": "bun",
+   "rep": "chars/heads/p0112_2_2.jpg",
+   "rep_desc": "束发髻，深色，闭眼，远景略模糊",
+   "members": [
+    "chars/heads/p0112_2_2.jpg",
+    "chars/heads/p0246_4_2.jpg"
+   ],
+   "chapters": [
+    "一三 伤者",
+    "二八 改朝"
+   ],
+   "pages": [
+    112,
+    116,
+    245,
+    246
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q19",
+   "hair": "棕",
+   "style": "long",
+   "rep": "chars/heads/p0004_3_2.jpg",
+   "rep_desc": "深棕色长发，部分垂落遮眼；浅灰绿色瞳孔；双眼睁开，眼神锐利，眉间有细纹；无明显配饰",
+   "members": [
+    "chars/heads/p0004_3_2.jpg",
+    "chars/heads/p0004_2_1.jpg",
+    "chars/heads/p0066_3_2.jpg"
+   ],
+   "chapters": [
+    "〇〇 序章",
+    "〇七 画家"
+   ],
+   "pages": [
+    4,
+    8,
+    66
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q20",
+   "hair": "棕",
+   "style": "short",
+   "rep": "chars/heads/p0029_2_7.jpg",
+   "rep_desc": "深棕短发，扎小髻，侧脸，可见耳饰轮廓",
+   "members": [
+    "chars/heads/p0029_2_7.jpg",
+    "chars/heads/p0162_5_1.jpg"
+   ],
+   "chapters": [
+    "〇三 暂别",
+    "一八 小花"
+   ],
+   "pages": [
+    29,
+    32,
+    162
+   ],
+   "n_chapters": 2,
+   "evidence": []
+  },
+  {
+   "id": "Q21",
+   "hair": "白",
+   "style": "-",
+   "rep": "chars/heads/p0795_3_3.jpg",
+   "rep_desc": "仅见部分头顶与白发后脑勺，无面部特征，疑似同一老者背影",
+   "members": [
+    "chars/heads/p0795_3_3.jpg",
+    "chars/heads/p0798_8_1.jpg"
+   ],
+   "chapters": [
+    "七九 与会"
+   ],
+   "pages": [
+    795,
+    798,
+    799,
+    803
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q22",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0535_1_1.jpg",
+   "rep_desc": "黑色长发，额前有金色头带/刘海覆盖部分额头，双眼细长锐利（瞳色深），双耳戴银色大圆环耳环，嘴角微扬露尖牙，面部有胡茬；为正面近景特写",
+   "members": [
+    "chars/heads/p0535_1_1.jpg"
+   ],
+   "chapters": [
+    "五七 何从"
+   ],
+   "pages": [
+    535,
+    536,
+    537
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q23",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0104_3_5.jpg",
+   "rep_desc": "黑色长发背影（仅后脑与部分发丝可见），无配饰",
+   "members": [
+    "chars/heads/p0104_3_5.jpg"
+   ],
+   "chapters": [
+    "一二 医者"
+   ],
+   "pages": [
+    103,
+    104,
+    108
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q24",
+   "hair": "白",
+   "style": "short",
+   "rep": "chars/heads/p0047_3_6.jpg",
+   "rep_desc": "灰白短发，鬓角斑白；戴棕褐色官帽（带红边与方形金属饰片）；浓密八字胡；闭眼微笑；浅色瞳孔",
+   "members": [
+    "chars/heads/p0047_3_6.jpg"
+   ],
+   "chapters": [
+    "〇五 约定"
+   ],
+   "pages": [
+    47,
+    49,
+    50
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q25",
+   "hair": "白",
+   "style": "short",
+   "rep": "chars/heads/p0175_1_1.jpg",
+   "rep_desc": "灰白短发束顶髻，无胡须，瞳色深，表情惊恐张口",
+   "members": [
+    "chars/heads/p0175_1_1.jpg"
+   ],
+   "chapters": [
+    "二〇 刀下"
+   ],
+   "pages": [
+    173,
+    175,
+    177
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q26",
+   "hair": "-",
+   "style": "bun",
+   "rep": "chars/heads/p0173_2_2.jpg",
+   "rep_desc": "短发束髻，发色深褐，面带笑容，额前有细碎刘海",
+   "members": [
+    "chars/heads/p0173_2_2.jpg"
+   ],
+   "chapters": [
+    "二〇 刀下"
+   ],
+   "pages": [
+    173,
+    174,
+    175
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q27",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0047_1_12.jpg",
+   "rep_desc": "黑色短发，远景，极小，仅头部剪影",
+   "members": [
+    "chars/heads/p0047_1_12.jpg"
+   ],
+   "chapters": [
+    "〇五 约定"
+   ],
+   "pages": [
+    47,
+    48
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q28",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0073_1_8.jpg",
+   "rep_desc": "黑色短发，仅部分可见，侧脸轮廓",
+   "members": [
+    "chars/heads/p0073_1_8.jpg"
+   ],
+   "chapters": [
+    "〇八 拜师"
+   ],
+   "pages": [
+    73,
+    78
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q29",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0073_1_7.jpg",
+   "rep_desc": "黑色短发，孩童脸型，大眼睛，咧嘴笑，无配饰",
+   "members": [
+    "chars/heads/p0073_1_7.jpg"
+   ],
+   "chapters": [
+    "〇八 拜师"
+   ],
+   "pages": [
+    72,
+    73
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q30",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0060_1_2.jpg",
+   "rep_desc": "黑色短发蓬松，圆脸，睁大双眼张嘴大笑，无配饰",
+   "members": [
+    "chars/heads/p0060_1_2.jpg"
+   ],
+   "chapters": [
+    "〇六 日常"
+   ],
+   "pages": [
+    56,
+    60
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q31",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0056_2_2.jpg",
+   "rep_desc": "黑短发，浓眉，八字胡，络腮胡短须，正脸略侧，神情严肃",
+   "members": [
+    "chars/heads/p0056_2_2.jpg"
+   ],
+   "chapters": [
+    "〇六 日常"
+   ],
+   "pages": [
+    55,
+    56
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q32",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0087_3_7.jpg",
+   "rep_desc": "黑短发双髻（或双丸子），红晕脸颊，眯眼笑",
+   "members": [
+    "chars/heads/p0087_3_7.jpg"
+   ],
+   "chapters": [
+    "一〇 罗城"
+   ],
+   "pages": [
+    87,
+    91
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q33",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0097_2_7.jpg",
+   "rep_desc": "黑短发，侧脸，仅部分可见，远景",
+   "members": [
+    "chars/heads/p0097_2_7.jpg"
+   ],
+   "chapters": [
+    "一一 强人"
+   ],
+   "pages": [
+    96,
+    97
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q34",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0153_2_4.jpg",
+   "rep_desc": "深灰/黑短发凌乱，侧脸，戴黑色眼罩覆盖双眼，额前有碎发；无其他配饰",
+   "members": [
+    "chars/heads/p0153_2_4.jpg"
+   ],
+   "chapters": [
+    "一七 袭击"
+   ],
+   "pages": [
+    152,
+    153
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q35",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0107_2_3.jpg",
+   "rep_desc": "卷曲黑短发（及肩），蓝色眼睛，无明显配饰，略带惊愕表情",
+   "members": [
+    "chars/heads/p0107_2_3.jpg"
+   ],
+   "chapters": [
+    "一二 医者"
+   ],
+   "pages": [
+    107,
+    109
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q36",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0131_2_3.jpg",
+   "rep_desc": "黑色短发（部分遮脸），仅露右半脸与一只眼睛，头顶有问号符号（非身体部分，但属头部区域标注）",
+   "members": [
+    "chars/heads/p0131_2_3.jpg"
+   ],
+   "chapters": [
+    "一五 谈心"
+   ],
+   "pages": [
+    130,
+    131
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q37",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0263_4_2.jpg",
+   "rep_desc": "黑色短发束起，侧脸，戴简单发簪，表情惊讶",
+   "members": [
+    "chars/heads/p0263_4_2.jpg"
+   ],
+   "chapters": [
+    "三〇 刺客"
+   ],
+   "pages": [
+    263,
+    265
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q38",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0191_2_3.jpg",
+   "rep_desc": "黑色短发，束起或戴发冠（顶部轮廓较整齐），侧脸，有深色头饰/发带痕迹",
+   "members": [
+    "chars/heads/p0191_2_3.jpg"
+   ],
+   "chapters": [
+    "二二 治否"
+   ],
+   "pages": [
+    191,
+    193
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q39",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0193_5_3.jpg",
+   "rep_desc": "深蓝/黑短发微翘，戴圆形眼镜，侧脸微笑，有小辫或发饰细节",
+   "members": [
+    "chars/heads/p0193_5_3.jpg"
+   ],
+   "chapters": [
+    "二二 治否"
+   ],
+   "pages": [
+    191,
+    193
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q40",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0191_6_1.jpg",
+   "rep_desc": "黑色短发，蓬松凌乱，戴圆形眼镜，瞳色深；头微低，侧脸可见",
+   "members": [
+    "chars/heads/p0191_6_1.jpg"
+   ],
+   "chapters": [
+    "二二 治否"
+   ],
+   "pages": [
+    189,
+    191
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q41",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0249_2_1.jpg",
+   "rep_desc": "黑色短发束成小髻，浓眉怒目，瞳色深黑，无配饰",
+   "members": [
+    "chars/heads/p0249_2_1.jpg"
+   ],
+   "chapters": [
+    "二八 改朝"
+   ],
+   "pages": [
+    243,
+    249
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q42",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0209_3_6.jpg",
+   "rep_desc": "黑短发，侧后方视角，仅见后脑与部分侧脸，无明显特征",
+   "members": [
+    "chars/heads/p0209_3_6.jpg"
+   ],
+   "chapters": [
+    "二四 读书"
+   ],
+   "pages": [
+    207,
+    209
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q43",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0544_4_3.jpg",
+   "rep_desc": "黑色短发凌乱，戴黄色头带，睁眼怒视，面部有胡茬，仅露上半脸",
+   "members": [
+    "chars/heads/p0544_4_3.jpg"
+   ],
+   "chapters": [
+    "五七 何从"
+   ],
+   "pages": [
+    543,
+    544
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q44",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0512_3_1.jpg",
+   "rep_desc": "黑短发，齐刘海，蓝色大眼睛，左侧发间系青色蝴蝶结",
+   "members": [
+    "chars/heads/p0512_3_1.jpg"
+   ],
+   "chapters": [
+    "五五 闲聊"
+   ],
+   "pages": [
+    512,
+    516
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q45",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0033_2_6.jpg",
+   "rep_desc": "远景小人，黑发束顶髻，戴黑色头巾/冠饰，面部模糊",
+   "members": [
+    "chars/heads/p0033_2_6.jpg"
+   ],
+   "chapters": [
+    "〇三 暂别"
+   ],
+   "pages": [
+    31,
+    33
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q46",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0055_3_5.jpg",
+   "rep_desc": "黑发高髻（丸子头），黑瞳，面带惊愕表情，脸颊有红晕",
+   "members": [
+    "chars/heads/p0055_3_5.jpg"
+   ],
+   "chapters": [
+    "〇六 日常"
+   ],
+   "pages": [
+    55,
+    57
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q47",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0059_2_1.jpg",
+   "rep_desc": "双髻黑发，蓝绿色丝带束发，蓝瞳，张嘴笑，侧脸朝右",
+   "members": [
+    "chars/heads/p0059_2_1.jpg"
+   ],
+   "chapters": [
+    "〇六 日常"
+   ],
+   "pages": [
+    57,
+    59
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q48",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0102_2_2.jpg",
+   "rep_desc": "中长蓝发，额前有黑色发带，蓝瞳，戴蓝色大耳环",
+   "members": [
+    "chars/heads/p0102_2_2.jpg"
+   ],
+   "chapters": [
+    "一一 强人"
+   ],
+   "pages": [
+    98,
+    102
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q49",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0097_2_3.jpg",
+   "rep_desc": "黑卷发及肩，尖耳，紫瞳，戴红绳项链，微笑",
+   "members": [
+    "chars/heads/p0097_2_3.jpg"
+   ],
+   "chapters": [
+    "一一 强人"
+   ],
+   "pages": [
+    96,
+    97
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q50",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0116_3_1.jpg",
+   "rep_desc": "短黑发，戴浅色头巾，侧脸，左耳有黑色纹身状装饰，瞳色深",
+   "members": [
+    "chars/heads/p0116_3_1.jpg"
+   ],
+   "chapters": [
+    "一三 伤者"
+   ],
+   "pages": [
+    115,
+    116
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q51",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0267_2_4.jpg",
+   "rep_desc": "仰视视角，短黑发，张嘴惊叫，戴红色围巾，面部夸张变形",
+   "members": [
+    "chars/heads/p0267_2_4.jpg"
+   ],
+   "chapters": [
+    "三〇 刺客"
+   ],
+   "pages": [
+    267,
+    269
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q52",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0267_3_2.jpg",
+   "rep_desc": "圆脸少年，短黑发，张嘴惊呼，无明显配饰",
+   "members": [
+    "chars/heads/p0267_3_2.jpg"
+   ],
+   "chapters": [
+    "三〇 刺客"
+   ],
+   "pages": [
+    266,
+    267
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q53",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0263_1_3.jpg",
+   "rep_desc": "黑发束起，戴红色头巾/发带，仅露后脑与部分侧脸轮廓",
+   "members": [
+    "chars/heads/p0263_1_3.jpg"
+   ],
+   "chapters": [
+    "三〇 刺客"
+   ],
+   "pages": [
+    263,
+    269
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q54",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0173_1_6.jpg",
+   "rep_desc": "正面，短黑发，张嘴似喊叫，眉目清晰",
+   "members": [
+    "chars/heads/p0173_1_6.jpg"
+   ],
+   "chapters": [
+    "二〇 刀下"
+   ],
+   "pages": [
+    173,
+    174
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q55",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0235_2_9.jpg",
+   "rep_desc": "远景小人头，黑卷发，绿衣，面部简化",
+   "members": [
+    "chars/heads/p0235_2_9.jpg"
+   ],
+   "chapters": [
+    "二七 喜事"
+   ],
+   "pages": [
+    235,
+    238
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q56",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0237_1_6.jpg",
+   "rep_desc": "女性头，黑发高盘髻，插红花，戴金色大耳环，浓眉大眼，咧嘴笑",
+   "members": [
+    "chars/heads/p0237_1_6.jpg"
+   ],
+   "chapters": [
+    "二七 喜事"
+   ],
+   "pages": [
+    236,
+    237
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q57",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0196_3_9.jpg",
+   "rep_desc": "远景小人头，黑发，极小，仅大致轮廓",
+   "members": [
+    "chars/heads/p0196_3_9.jpg"
+   ],
+   "chapters": [
+    "二三 归镇"
+   ],
+   "pages": [
+    196,
+    197
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q58",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0245_2_13.jpg",
+   "rep_desc": "远景儿童/少年，黑发短，小脸，黑瞳",
+   "members": [
+    "chars/heads/p0245_2_13.jpg"
+   ],
+   "chapters": [
+    "二八 改朝"
+   ],
+   "pages": [
+    245,
+    246
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q59",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0245_2_10.jpg",
+   "rep_desc": "远景女性，黑发低髻，小脸，黑瞳，模糊但可辨",
+   "members": [
+    "chars/heads/p0245_2_10.jpg"
+   ],
+   "chapters": [
+    "二八 改朝"
+   ],
+   "pages": [
+    244,
+    245
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q60",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0248_1_3.jpg",
+   "rep_desc": "仅露右侧半脸轮廓，短黑发，闭眼微笑，无明显配饰（远景局部）",
+   "members": [
+    "chars/heads/p0248_1_3.jpg"
+   ],
+   "chapters": [
+    "二八 改朝"
+   ],
+   "pages": [
+    247,
+    248
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q61",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0228_2_2.jpg",
+   "rep_desc": "同上人物，黑发高髻配深色发簪，垂发；浅绿色瞳孔；左眼微眯、右眼睁大，嘴角上扬呈说话状",
+   "members": [
+    "chars/heads/p0228_2_2.jpg"
+   ],
+   "chapters": [
+    "二六 无限"
+   ],
+   "pages": [
+    222,
+    228
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q62",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0157_7_1.jpg",
+   "rep_desc": "深灰蓝色长发，尖耳，紫色瞳孔，戴金色耳环与红色颈饰",
+   "members": [
+    "chars/heads/p0157_7_1.jpg"
+   ],
+   "chapters": [
+    "一七 袭击"
+   ],
+   "pages": [
+    156,
+    157
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q63",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0796_7_2.jpg",
+   "rep_desc": "深蓝长发双垂髻，额前齐刘海，黄绿色瞳，尖耳，右耳戴小环",
+   "members": [
+    "chars/heads/p0796_7_2.jpg"
+   ],
+   "chapters": [
+    "七九 与会"
+   ],
+   "pages": [
+    796,
+    797
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q64",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0181_3_4.jpg",
+   "rep_desc": "深蓝长发束起，闭眼，无配饰",
+   "members": [
+    "chars/heads/p0181_3_4.jpg"
+   ],
+   "chapters": [
+    "二一 山林"
+   ],
+   "pages": [
+    181,
+    185
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q65",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0233_2_3.jpg",
+   "rep_desc": "深蓝色长发（部分遮脸），金色环形耳饰，仅后脑与侧脸轮廓可见",
+   "members": [
+    "chars/heads/p0233_2_3.jpg"
+   ],
+   "chapters": [
+    "二七 喜事"
+   ],
+   "pages": [
+    232,
+    233
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q66",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0221_1_2.jpg",
+   "rep_desc": "深蓝色长发披散，侧躺闭眼，黑瞳（闭合），无配饰",
+   "members": [
+    "chars/heads/p0221_1_2.jpg"
+   ],
+   "chapters": [
+    "二五 北河"
+   ],
+   "pages": [
+    214,
+    221
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q67",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0223_3_1.jpg",
+   "rep_desc": "蓝长发，额前缠白色绷带，浅蓝瞳色，侧脸仰卧",
+   "members": [
+    "chars/heads/p0223_3_1.jpg"
+   ],
+   "chapters": [
+    "二六 无限"
+   ],
+   "pages": [
+    223,
+    228
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q68",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0228_3_2.jpg",
+   "rep_desc": "深蓝色长发披肩，侧脸轮廓清晰；仅见鼻、唇与下颌线，无可见眼睛或瞳色；无配饰",
+   "members": [
+    "chars/heads/p0228_3_2.jpg"
+   ],
+   "chapters": [
+    "二六 无限"
+   ],
+   "pages": [
+    227,
+    228
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q69",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0539_1_1.jpg",
+   "rep_desc": "深蓝长发束起，部分发丝垂落，背影视角，无可见瞳色或配饰",
+   "members": [
+    "chars/heads/p0539_1_1.jpg"
+   ],
+   "chapters": [
+    "五七 何从"
+   ],
+   "pages": [
+    538,
+    539
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q70",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0512_3_2.jpg",
+   "rep_desc": "蓝长发，中分，细长眉眼，闭目，无明显配饰",
+   "members": [
+    "chars/heads/p0512_3_2.jpg"
+   ],
+   "chapters": [
+    "五五 闲聊"
+   ],
+   "pages": [
+    512,
+    514
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q71",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0515_3_3.jpg",
+   "rep_desc": "蓝中长发垂肩，闭眼微笑，侧脸，无配饰",
+   "members": [
+    "chars/heads/p0515_3_3.jpg"
+   ],
+   "chapters": [
+    "五五 闲聊"
+   ],
+   "pages": [
+    512,
+    515
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q72",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0515_3_1.jpg",
+   "rep_desc": "蓝长发束起，浅蓝色瞳孔，侧脸，无配饰",
+   "members": [
+    "chars/heads/p0515_3_1.jpg"
+   ],
+   "chapters": [
+    "五五 闲聊"
+   ],
+   "pages": [
+    513,
+    515
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q73",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0062_3_3.jpg",
+   "rep_desc": "黑色长发背影/侧后方，仅见部分发丝轮廓，无面部特征",
+   "members": [
+    "chars/heads/p0062_3_3.jpg"
+   ],
+   "chapters": [
+    "〇七 画家"
+   ],
+   "pages": [
+    62,
+    64
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q74",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0052_1_4.jpg",
+   "rep_desc": "侧脸，黑长发盘起，戴绿色环形耳饰，浅色瞳孔（可见部分）",
+   "members": [
+    "chars/heads/p0052_1_4.jpg"
+   ],
+   "chapters": [
+    "〇五 约定"
+   ],
+   "pages": [
+    48,
+    52
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q75",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0079_1_3.jpg",
+   "rep_desc": "黑色长发背影/侧后方，仅见后脑与部分发丝，无面部特征",
+   "members": [
+    "chars/heads/p0079_1_3.jpg"
+   ],
+   "chapters": [
+    "〇八 拜师"
+   ],
+   "pages": [
+    78,
+    79
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q76",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0097_2_6.jpg",
+   "rep_desc": "黑长发编辫，侧脸，戴耳饰，远景较小",
+   "members": [
+    "chars/heads/p0097_2_6.jpg"
+   ],
+   "chapters": [
+    "一一 强人"
+   ],
+   "pages": [
+    97,
+    98
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q77",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0125_3_4.jpg",
+   "rep_desc": "深蓝/黑长发及肩，额前有白色束发带，侧脸可见，瞳色浅（可能浅蓝或灰），衣领有白纹饰",
+   "members": [
+    "chars/heads/p0125_3_4.jpg"
+   ],
+   "chapters": [
+    "一四 上天"
+   ],
+   "pages": [
+    124,
+    125
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q78",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0265_3_1.jpg",
+   "rep_desc": "蓝长发束于脑后，额前有黑色发带，蓝色瞳孔，侧脸望向右方",
+   "members": [
+    "chars/heads/p0265_3_1.jpg"
+   ],
+   "chapters": [
+    "三〇 刺客"
+   ],
+   "pages": [
+    262,
+    265
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q79",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0215_1_1.jpg",
+   "rep_desc": "深蓝黑色中长发，略蓬松，尖耳（精灵耳），双眼睁大呈白色无瞳孔状，表情惊恐",
+   "members": [
+    "chars/heads/p0215_1_1.jpg"
+   ],
+   "chapters": [
+    "二五 北河"
+   ],
+   "pages": [
+    214,
+    215
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q80",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0212_2_1.jpg",
+   "rep_desc": "黑色长发及肩，略蓬松，侧脸，浅色瞳孔，无明显配饰",
+   "members": [
+    "chars/heads/p0212_2_1.jpg"
+   ],
+   "chapters": [
+    "二四 读书"
+   ],
+   "pages": [
+    211,
+    212
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q81",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0536_4_1.jpg",
+   "rep_desc": "黑色长发，额前有金色头带，左耳戴银色大圆环耳饰，侧脸，黑瞳",
+   "members": [
+    "chars/heads/p0536_4_1.jpg"
+   ],
+   "chapters": [
+    "五七 何从"
+   ],
+   "pages": [
+    536,
+    542
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q82",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0516_6_1.jpg",
+   "rep_desc": "黑色长发，侧脸，发间系青蓝色蝴蝶结（带白边），浅色皮肤，可见一只眼睛",
+   "members": [
+    "chars/heads/p0516_6_1.jpg"
+   ],
+   "chapters": [
+    "五五 闲聊"
+   ],
+   "pages": [
+    516,
+    517
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q83",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0010_2_14.jpg",
+   "rep_desc": "短发，深色，戴头盔/护额，金属反光",
+   "members": [
+    "chars/heads/p0010_2_14.jpg"
+   ],
+   "chapters": [
+    "〇一 清凝"
+   ],
+   "pages": [
+    10,
+    18
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q84",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0122_1_1.jpg",
+   "rep_desc": "浅色短发，头顶有蝴蝶结状装饰，无明显瞳色（侧脸/背影视角）",
+   "members": [
+    "chars/heads/p0122_1_1.jpg"
+   ],
+   "chapters": [
+    "一三 伤者"
+   ],
+   "pages": [
+    115,
+    122
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q85",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0264_1_1.jpg",
+   "rep_desc": "深色短发，侧脸，可见耳廓与下颌线，无明显配饰",
+   "members": [
+    "chars/heads/p0264_1_1.jpg"
+   ],
+   "chapters": [
+    "三〇 刺客"
+   ],
+   "pages": [
+    262,
+    264
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q86",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0189_3_2.jpg",
+   "rep_desc": "黑色齐肩短发+刘海，蓝色大眼睛",
+   "members": [
+    "chars/heads/p0189_3_2.jpg",
+    "chars/heads/p0188_4_1.jpg"
+   ],
+   "chapters": [
+    "二二 治否"
+   ],
+   "pages": [
+    188,
+    189
+   ],
+   "n_chapters": 1,
+   "evidence": [
+    {
+     "chapter": "二二 治否",
+     "conf": 0.95,
+     "basis": "发型结构一致：均为中分刘海+两侧垂落长发，左侧鬓角有相同弧度的碎发；瞳色均为浅蓝；面部轮廓与耳廓形状匹配。第二张为正面视角，第一张为侧俯视角，光照导致阴影差异，但关键发型特征完全对应。",
+     "d": 0.286
+    }
+   ]
+  },
+  {
+   "id": "Q87",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0246_1_7.jpg",
+   "rep_desc": "背影头部，深色短发，仅后脑勺与颈部上部可见",
+   "members": [
+    "chars/heads/p0246_1_7.jpg"
+   ],
+   "chapters": [
+    "二八 改朝"
+   ],
+   "pages": [
+    243,
+    246
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q88",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0028_1_1.jpg",
+   "rep_desc": "浅绿色蓬松圆形发型（类似云朵/菜花），白色简笔画眼睛（两点为瞳），无明显配饰",
+   "members": [
+    "chars/heads/p0028_1_1.jpg"
+   ],
+   "chapters": [
+    "〇二 老君"
+   ],
+   "pages": [
+    22,
+    28
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q89",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0120_3_1.jpg",
+   "rep_desc": "齐刘海短卷发，深棕色；大而圆的青绿色瞳孔；左耳戴浅蓝环形耳饰",
+   "members": [
+    "chars/heads/p0120_3_1.jpg"
+   ],
+   "chapters": [
+    "一三 伤者"
+   ],
+   "pages": [
+    119,
+    120
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q90",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0116_1_2.jpg",
+   "rep_desc": "深棕色头发盘成双髻（或丸子头），大眼睛，手捂嘴，表情惊讶",
+   "members": [
+    "chars/heads/p0116_1_2.jpg"
+   ],
+   "chapters": [
+    "一三 伤者"
+   ],
+   "pages": [
+    115,
+    116
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q91",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0130_3_6.jpg",
+   "rep_desc": "深棕短卷发，黑色小眼（Q版），无配饰",
+   "members": [
+    "chars/heads/p0130_3_6.jpg"
+   ],
+   "chapters": [
+    "一五 谈心"
+   ],
+   "pages": [
+    130,
+    133
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q92",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0166_1_1.jpg",
+   "rep_desc": "无可见头部细节；仅对话气泡‘小花儿……’，无头像或人物轮廓",
+   "members": [
+    "chars/heads/p0166_1_1.jpg"
+   ],
+   "chapters": [
+    "一八 小花"
+   ],
+   "pages": [
+    162,
+    166
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q93",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0774_4_1.jpg",
+   "rep_desc": "黑长直+齐刘海+蓝瞳+粉色蝴蝶结领饰",
+   "members": [
+    "chars/heads/p0774_4_1.jpg"
+   ],
+   "chapters": [
+    "七七 要戒"
+   ],
+   "pages": [
+    774,
+    776
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q94",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0798_4_4.jpg",
+   "rep_desc": "绿色蛙脸，戴黑色高帽，黄色耳廓状装饰，单眼眯笑，无发",
+   "members": [
+    "chars/heads/p0798_4_4.jpg"
+   ],
+   "chapters": [
+    "七九 与会"
+   ],
+   "pages": [
+    794,
+    798
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q95",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0211_3_2.jpg",
+   "rep_desc": "深棕色低髻发型（侧后视角），可见部分蓝瞳，无配饰",
+   "members": [
+    "chars/heads/p0211_3_2.jpg"
+   ],
+   "chapters": [
+    "二四 读书"
+   ],
+   "pages": [
+    209,
+    211
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q96",
+   "hair": "白",
+   "style": "short",
+   "rep": "chars/heads/p0047_4_1.jpg",
+   "rep_desc": "灰白短发，戴棕色官帽（帽顶平、前有深色带与方形饰片），八字胡，眯眼笑，侧脸朝左",
+   "members": [
+    "chars/heads/p0047_4_1.jpg"
+   ],
+   "chapters": [
+    "〇五 约定"
+   ],
+   "pages": [
+    47,
+    49
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q97",
+   "hair": "白",
+   "style": "short",
+   "rep": "chars/heads/p0037_3_11.jpg",
+   "rep_desc": "灰白短发，老年男性，侧脸，轮廓模糊",
+   "members": [
+    "chars/heads/p0037_3_11.jpg"
+   ],
+   "chapters": [
+    "〇四 玄离"
+   ],
+   "pages": [
+    37,
+    45
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q98",
+   "hair": "黑",
+   "style": "bun",
+   "rep": "chars/heads/p0107_1_5.jpg",
+   "rep_desc": "黑色长发垂至肩下，右侧发髻用青蓝色布带束起，侧脸轮廓清晰，耳垂可见，无耳饰",
+   "members": [
+    "chars/heads/p0107_1_5.jpg"
+   ],
+   "chapters": [
+    "一二 医者"
+   ],
+   "pages": [
+    103,
+    107
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q99",
+   "hair": "黑",
+   "style": "bun",
+   "rep": "chars/heads/p0236_5_6.jpg",
+   "rep_desc": "黑色短发，发髻插红花，侧脸，浅色瞳孔",
+   "members": [
+    "chars/heads/p0236_5_6.jpg"
+   ],
+   "chapters": [
+    "二七 喜事"
+   ],
+   "pages": [
+    236,
+    237
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q100",
+   "hair": "黑",
+   "style": "bun",
+   "rep": "chars/heads/p0196_4_6.jpg",
+   "rep_desc": "黑发束髻，远景小人，仅头部轮廓可见",
+   "members": [
+    "chars/heads/p0196_4_6.jpg"
+   ],
+   "chapters": [
+    "二三 归镇"
+   ],
+   "pages": [
+    195,
+    196
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q101",
+   "hair": "-",
+   "style": "bun",
+   "rep": "chars/heads/p0059_1_3.jpg",
+   "rep_desc": "黑色盘发髻，插有细簪（隐约可见），侧脸望向左下方，黑瞳，手掩口部",
+   "members": [
+    "chars/heads/p0059_1_3.jpg"
+   ],
+   "chapters": [
+    "〇六 日常"
+   ],
+   "pages": [
+    58,
+    59
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q102",
+   "hair": "蓝",
+   "style": "short",
+   "rep": "chars/heads/p0130_3_8.jpg",
+   "rep_desc": "深蓝短发侧影（Q版），仅见后脑与部分侧脸轮廓",
+   "members": [
+    "chars/heads/p0130_3_8.jpg"
+   ],
+   "chapters": [
+    "一五 谈心"
+   ],
+   "pages": [
+    130,
+    138
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q103",
+   "hair": "-",
+   "style": "twin",
+   "rep": "chars/heads/p0091_6_2.jpg",
+   "rep_desc": "黑色短卷发，双马尾（右侧可见小蓝蝴蝶结），大圆眼，张嘴笑，无明显配饰",
+   "members": [
+    "chars/heads/p0091_6_2.jpg"
+   ],
+   "chapters": [
+    "一〇 罗城"
+   ],
+   "pages": [
+    90,
+    91
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q104",
+   "hair": "棕",
+   "style": "-",
+   "rep": "chars/heads/p0800_2_1.jpg",
+   "rep_desc": "浅棕卷发，中分，右侧耳垂戴黑色小圆环耳饰；闭眼笑，露出尖牙（吸血鬼特征）；肤色苍白",
+   "members": [
+    "chars/heads/p0800_2_1.jpg"
+   ],
+   "chapters": [
+    "七九 与会"
+   ],
+   "pages": [
+    800,
+    801
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q105",
+   "hair": "褐",
+   "style": "bun",
+   "rep": "chars/heads/p0172_2_1.jpg",
+   "rep_desc": "束发髻，深灰褐色短发，睁大双眼，瞳色浅灰，面部惊恐扭曲",
+   "members": [
+    "chars/heads/p0172_2_1.jpg"
+   ],
+   "chapters": [
+    "二〇 刀下"
+   ],
+   "pages": [
+    172,
+    174
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q106",
+   "hair": "灰",
+   "style": "long",
+   "rep": "chars/heads/p0224_1_1.jpg",
+   "rep_desc": "深青灰色中长发，束成小髻（顶髻），额前有碎发；浅绿色瞳孔；左脸颊有一滴汗珠；无明显配饰",
+   "members": [
+    "chars/heads/p0224_1_1.jpg"
+   ],
+   "chapters": [
+    "二六 无限"
+   ],
+   "pages": [
+    224,
+    225
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q107",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0081_3_8.jpg",
+   "rep_desc": "黑色短发，远景小头像，侧脸，黑瞳模糊",
+   "members": [
+    "chars/heads/p0081_3_8.jpg"
+   ],
+   "chapters": [
+    "〇九 前行"
+   ],
+   "pages": [
+    81
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q108",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0151_3_7.jpg",
+   "rep_desc": "黑色短发，圆脸，睁大双眼，表情紧张，无配饰",
+   "members": [
+    "chars/heads/p0151_3_7.jpg"
+   ],
+   "chapters": [
+    "一七 袭击"
+   ],
+   "pages": [
+    151
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q109",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0117_3_8.jpg",
+   "rep_desc": "远景背影，黑短发，戴黑色兜帽或头巾，仅见后脑轮廓",
+   "members": [
+    "chars/heads/p0117_3_8.jpg"
+   ],
+   "chapters": [
+    "一三 伤者"
+   ],
+   "pages": [
+    117
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q110",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0170_3_4.jpg",
+   "rep_desc": "黑色短发带尖耳，红瞳，戴红色颈饰（同左上角色，为同一人）",
+   "members": [
+    "chars/heads/p0170_3_4.jpg"
+   ],
+   "chapters": [
+    "一九 问答"
+   ],
+   "pages": [
+    170
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q111",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0161_3_2.jpg",
+   "rep_desc": "深蓝色中短发，额前有黑色发带，蓝瞳，面带温和微笑",
+   "members": [
+    "chars/heads/p0161_3_2.jpg"
+   ],
+   "chapters": [
+    "一八 小花"
+   ],
+   "pages": [
+    161
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q112",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0771_4_9.jpg",
+   "rep_desc": "幼童黑短发，圆脸，大眼笑，无配饰",
+   "members": [
+    "chars/heads/p0771_4_9.jpg"
+   ],
+   "chapters": [
+    "七七 要戒"
+   ],
+   "pages": [
+    771
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q113",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0197_3_2.jpg",
+   "rep_desc": "黑短发，浓黑粗眉，八字胡，闭眼大笑侧脸，无明显配饰",
+   "members": [
+    "chars/heads/p0197_3_2.jpg"
+   ],
+   "chapters": [
+    "二三 归镇"
+   ],
+   "pages": [
+    197
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q114",
+   "hair": "黑",
+   "style": "short",
+   "rep": "chars/heads/p0215_4_4.jpg",
+   "rep_desc": "黑色短发双髻，发尾系浅青色丝带；侧脸微怒，眯眼，黑瞳",
+   "members": [
+    "chars/heads/p0215_4_4.jpg"
+   ],
+   "chapters": [
+    "二五 北河"
+   ],
+   "pages": [
+    215
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q115",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0037_4_5.jpg",
+   "rep_desc": "远景人物，黑发，模糊，无法辨识细节",
+   "members": [
+    "chars/heads/p0037_4_5.jpg"
+   ],
+   "chapters": [
+    "〇四 玄离"
+   ],
+   "pages": [
+    37
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q116",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0087_5_6.jpg",
+   "rep_desc": "远景小童头，黑发齐刘海，圆脸笑眼，细节模糊",
+   "members": [
+    "chars/heads/p0087_5_6.jpg"
+   ],
+   "chapters": [
+    "一〇 罗城"
+   ],
+   "pages": [
+    87
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q117",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0087_5_3.jpg",
+   "rep_desc": "侧脸黑发，部分遮面，仅见一只眼睛，发型简洁",
+   "members": [
+    "chars/heads/p0087_5_3.jpg"
+   ],
+   "chapters": [
+    "一〇 罗城"
+   ],
+   "pages": [
+    87
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q118",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0124_3_5.jpg",
+   "rep_desc": "黑发，闭眼熟睡，面部朝上，有Zzz睡眠符号覆盖",
+   "members": [
+    "chars/heads/p0124_3_5.jpg"
+   ],
+   "chapters": [
+    "一四 上天"
+   ],
+   "pages": [
+    124
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q119",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0778_3_4.jpg",
+   "rep_desc": "仰卧，短黑发，面部苍白，闭眼，无明显配饰",
+   "members": [
+    "chars/heads/p0778_3_4.jpg"
+   ],
+   "chapters": [
+    "七七 要戒"
+   ],
+   "pages": [
+    778
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q120",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0196_4_3.jpg",
+   "rep_desc": "黑发束起，仅露后脑与部分侧脸，远景模糊",
+   "members": [
+    "chars/heads/p0196_4_3.jpg"
+   ],
+   "chapters": [
+    "二三 归镇"
+   ],
+   "pages": [
+    196
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q121",
+   "hair": "黑",
+   "style": "-",
+   "rep": "chars/heads/p0196_4_2.jpg",
+   "rep_desc": "齐刘海黑发，扎双髻，大眼睛，浅色瞳孔，穿绿衣",
+   "members": [
+    "chars/heads/p0196_4_2.jpg"
+   ],
+   "chapters": [
+    "二三 归镇"
+   ],
+   "pages": [
+    196
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q122",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0169_3_4.jpg",
+   "rep_desc": "深蓝色中长发，额前有白色束发带，紫灰色瞳（与上一格同人）",
+   "members": [
+    "chars/heads/p0169_3_4.jpg"
+   ],
+   "chapters": [
+    "一九 问答"
+   ],
+   "pages": [
+    169
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q123",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0169_4_2.jpg",
+   "rep_desc": "深蓝色中长发，额前有白色横带发饰，正面略侧，深蓝瞳孔",
+   "members": [
+    "chars/heads/p0169_4_2.jpg"
+   ],
+   "chapters": [
+    "一九 问答"
+   ],
+   "pages": [
+    169
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q124",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0143_2_3.jpg",
+   "rep_desc": "深蓝色中长发，低头侧脸，发尾微翘，无明显配饰",
+   "members": [
+    "chars/heads/p0143_2_3.jpg"
+   ],
+   "chapters": [
+    "一六 登月"
+   ],
+   "pages": [
+    143
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q125",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0141_3_2.jpg",
+   "rep_desc": "正面，深蓝色长发，蓝色瞳孔，额间有白点标记，戴黑色细头带",
+   "members": [
+    "chars/heads/p0141_3_2.jpg"
+   ],
+   "chapters": [
+    "一六 登月"
+   ],
+   "pages": [
+    141
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q126",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0126_3_5.jpg",
+   "rep_desc": "蓝紫色长发，侧脸，发量蓬松，戴大型蓝色圆环耳饰，与上一格蓝发角色为同一人（角度不同）",
+   "members": [
+    "chars/heads/p0126_3_5.jpg"
+   ],
+   "chapters": [
+    "一四 上天"
+   ],
+   "pages": [
+    126
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q127",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0776_1_2.jpg",
+   "rep_desc": "深蓝色中长发侧分，戴大圆形蓝色耳环，侧脸，浅色瞳（细节模糊）",
+   "members": [
+    "chars/heads/p0776_1_2.jpg"
+   ],
+   "chapters": [
+    "七七 要戒"
+   ],
+   "pages": [
+    776
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q128",
+   "hair": "蓝",
+   "style": "long",
+   "rep": "chars/heads/p0196_3_4.jpg",
+   "rep_desc": "深蓝色中长发，微卷，侧脸，黑瞳，无显著配饰",
+   "members": [
+    "chars/heads/p0196_3_4.jpg"
+   ],
+   "chapters": [
+    "二三 归镇"
+   ],
+   "pages": [
+    196
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q129",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0065_2_3.jpg",
+   "rep_desc": "远景坐姿人物，黑中长发，穿蓝袍，面部模糊但可见头部轮廓",
+   "members": [
+    "chars/heads/p0065_2_3.jpg"
+   ],
+   "chapters": [
+    "〇七 画家"
+   ],
+   "pages": [
+    65
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q130",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0125_3_1.jpg",
+   "rep_desc": "蓝黑色中长发，额前有白色束发带，浅蓝色瞳孔，侧脸略带惊讶表情",
+   "members": [
+    "chars/heads/p0125_3_1.jpg"
+   ],
+   "chapters": [
+    "一四 上天"
+   ],
+   "pages": [
+    125
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q131",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0778_4_4.jpg",
+   "rep_desc": "黑长发垂肩，侧后方视角，仅见后脑与部分侧脸轮廓，无明显特征",
+   "members": [
+    "chars/heads/p0778_4_4.jpg"
+   ],
+   "chapters": [
+    "七七 要戒"
+   ],
+   "pages": [
+    778
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q132",
+   "hair": "黑",
+   "style": "long",
+   "rep": "chars/heads/p0213_3_1.jpg",
+   "rep_desc": "黑色长发编成粗辫垂于背后，尖长精灵耳外露，背影视角无面部特征",
+   "members": [
+    "chars/heads/p0213_3_1.jpg"
+   ],
+   "chapters": [
+    "二五 北河"
+   ],
+   "pages": [
+    213
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q133",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0008_1_4.jpg",
+   "rep_desc": "深色短发，发型蓬松，面部瘦削，眼神惊惶，无配饰",
+   "members": [
+    "chars/heads/p0008_1_4.jpg"
+   ],
+   "chapters": [
+    "〇〇 序章"
+   ],
+   "pages": [
+    8
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q134",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0006_5_1.jpg",
+   "rep_desc": "齐肩短发，深灰黑色；双眼紧闭，泪水滑落；无明显配饰",
+   "members": [
+    "chars/heads/p0006_5_1.jpg"
+   ],
+   "chapters": [
+    "〇〇 序章"
+   ],
+   "pages": [
+    6
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q135",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0162_6_4.jpg",
+   "rep_desc": "深色短发，侧后方背影，仅见后脑轮廓，极小但勉强可辨",
+   "members": [
+    "chars/heads/p0162_6_4.jpg"
+   ],
+   "chapters": [
+    "一八 小花"
+   ],
+   "pages": [
+    162
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q136",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0184_2_8.jpg",
+   "rep_desc": "远景小人，深色短发，面部不可辨",
+   "members": [
+    "chars/heads/p0184_2_8.jpg"
+   ],
+   "chapters": [
+    "二一 山林"
+   ],
+   "pages": [
+    184
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q137",
+   "hair": "-",
+   "style": "short",
+   "rep": "chars/heads/p0185_2_3.jpg",
+   "rep_desc": "灰白稀疏短发，秃顶趋势，戴圆框眼镜，惊愕表情，正面",
+   "members": [
+    "chars/heads/p0185_2_3.jpg"
+   ],
+   "chapters": [
+    "二一 山林"
+   ],
+   "pages": [
+    185
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q138",
+   "hair": "-",
+   "style": "-",
+   "rep": "chars/heads/p0081_4_5.jpg",
+   "rep_desc": "粉色猪头（拟人化动物角色），无毛发，小黑眼珠，鼻孔明显；非人类但为‘头部’可见主体",
+   "members": [
+    "chars/heads/p0081_4_5.jpg"
+   ],
+   "chapters": [
+    "〇九 前行"
+   ],
+   "pages": [
+    81
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q139",
+   "hair": "白",
+   "style": "short",
+   "rep": "chars/heads/p0037_2_10.jpg",
+   "rep_desc": "灰白短发，老年男性，侧脸，无配饰",
+   "members": [
+    "chars/heads/p0037_2_10.jpg"
+   ],
+   "chapters": [
+    "〇四 玄离"
+   ],
+   "pages": [
+    37
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q140",
+   "hair": "白",
+   "style": "short",
+   "rep": "chars/heads/p0181_4_5.jpg",
+   "rep_desc": "灰白短发稀疏，山羊胡，闭眼微笑，无配饰",
+   "members": [
+    "chars/heads/p0181_4_5.jpg",
+    "chars/heads/p0181_3_5.jpg"
+   ],
+   "chapters": [
+    "二一 山林"
+   ],
+   "pages": [
+    181
+   ],
+   "n_chapters": 1,
+   "evidence": [
+    {
+     "chapter": "二一 山林",
+     "conf": 0.98,
+     "basis": "发型结构一致：头顶稀疏、前额发际线高、两侧鬓角灰白短发、分缝位置相同；面部特征如眉形、胡须（上唇小胡子+下颌短须）完全匹配；画风与线条风格一致。第二张为更完整头肩像，表情舒展（闭眼微笑），第一张为特写且可能因角度/阴影显得更严肃，但结构无矛盾。",
+     "d": 0.299
+    }
+   ]
+  },
+  {
+   "id": "Q141",
+   "hair": "黑",
+   "style": "bun",
+   "rep": "chars/heads/p0096_3_6.jpg",
+   "rep_desc": "男性正面，黑发束髻（发髻在头顶后），浓眉，深色瞳孔，表情凝重",
+   "members": [
+    "chars/heads/p0096_3_6.jpg"
+   ],
+   "chapters": [
+    "一一 强人"
+   ],
+   "pages": [
+    96
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q142",
+   "hair": "黑",
+   "style": "bun",
+   "rep": "chars/heads/p0096_3_10.jpg",
+   "rep_desc": "远景人物头部，黑发束髻，体型小，细节模糊，疑似男性",
+   "members": [
+    "chars/heads/p0096_3_10.jpg"
+   ],
+   "chapters": [
+    "一一 强人"
+   ],
+   "pages": [
+    96
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q143",
+   "hair": "-",
+   "style": "bald",
+   "rep": "chars/heads/p0083_3_1.jpg",
+   "rep_desc": "光头，左眼戴单片眼镜（镜片有螺旋纹），右眼睁大，浓黑八字胡，肤色偏粉",
+   "members": [
+    "chars/heads/p0083_3_1.jpg"
+   ],
+   "chapters": [
+    "〇九 前行"
+   ],
+   "pages": [
+    83
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q144",
+   "hair": "紫",
+   "style": "long",
+   "rep": "chars/heads/p0022_4_1.jpg",
+   "rep_desc": "蓝紫色中长发，戴黑色头带（带白色标志），蓝色瞳孔，侧脸略带微笑",
+   "members": [
+    "chars/heads/p0022_4_1.jpg"
+   ],
+   "chapters": [
+    "〇二 老君"
+   ],
+   "pages": [
+    22
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q145",
+   "hair": "-",
+   "style": "long",
+   "rep": "chars/heads/p0215_3_4.jpg",
+   "rep_desc": "深蓝蓬松中长发，尖耳，白瞳无虹膜，红绳项链（同右上角色）",
+   "members": [
+    "chars/heads/p0215_3_4.jpg"
+   ],
+   "chapters": [
+    "二五 北河"
+   ],
+   "pages": [
+    215
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  },
+  {
+   "id": "Q146",
+   "hair": "红",
+   "style": "bun",
+   "rep": "chars/heads/p0544_2_3.jpg",
+   "rep_desc": "红发高束髻（无蝴蝶结），闭眼，红唇，额间红痣，戴金色长耳坠（刻有‘今’字）",
+   "members": [
+    "chars/heads/p0544_2_3.jpg"
+   ],
+   "chapters": [
+    "五七 何从"
+   ],
+   "pages": [
+    544
+   ],
+   "n_chapters": 1,
+   "evidence": []
+  }
+ ]
+}
