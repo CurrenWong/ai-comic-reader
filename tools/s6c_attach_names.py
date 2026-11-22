@@ -26,6 +26,7 @@ def main():
     n = 0
     for r in rows:
         for pn in r['panels']:
+            pn['named'] = []          # 每次重建，避免旧标注残留
             got = by_panel.get((r['page'], str(pn.get('id'))))
             if got:
                 # 去重
