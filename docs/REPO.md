@@ -30,49 +30,59 @@
 
 ---
 
-## 二、tools/ 脚本清单
 
-### 核心管线（按步骤编号，编号即执行顺序）
+---
 
-| 脚本 | 作用 | 产物 |
+## 二、tools/ 三层
+
+### `tools/pipeline/` — 主线（20 步，编号即顺序）
+
+见 [`PIPELINE.md`](PIPELINE.md)。一句话：`run_all.py` 是编排器，`vlm.py` 是唯一模型客户端。
+
+| 步骤 | 作用 | 产物 |
 |---|---|---|
-| `s1_extract.py` | EPUB → 按卷/章/页重排页面 | `pages/`, `data/index.json` |
-| `s3_ocr.py` | 逐页 OCR（2× LANCZOS 放大，rapidocr 本地 CPU） | `data/ocr.jsonl` |
-| `s2c_heads.py` | 在**单格裁图**里让人工智能标头框，切出人头 | `chars/heads/`, `data/heads.jsonl` |
-| `s6_page.py` | 逐页视觉结构化：格、镜头、人物外观、动作 | `data/pages.vlm.jsonl` |
-| `s4_bubbles.py` | OCR 文本行聚成气泡，挂到格上；同格互斥约束 | `data/panels.jsonl` |
-| `s4b_nameguard.py` | 名字校验：与人物卡发色锚点冲突的人名降级 | 改写 `panels.jsonl` |
-| `s5_cluster.py` | 章内人物质聚类（属性词加权 Jaccard） | `data/clusters.json` |
-| `s5_anchor.py` | 从台词抽「我叫X / 我是X」做姓名锚点 | `data/anchors.jsonl` |
-| `s5_apply_anchors.py` | 锚点回灌到人物簇 | 簇的 `real` 字段 |
-| `s5j_name_by_single.py` | 「单头格 + 台词喊名」→ 给头命名 | `data/head_names.json` |
-| `s5e_person_clusters.py` | 全库人头本地聚类（发色+发型+头发直方图） | `data/person_clusters.json` |
-| `s5f2_chapter_cast.py` | 章节人物表 v2（按出现强度+锚点强制入选） | `data/casts2.json` |
-| `s5g_desc_rule.py` | 按外观描述规则筛人（人工给词，机器执行） | `data/rule_<名>.json` |
-| `s5i2_scan_vote.py` | 单人扫描 v2：三种子头投票 | `data/scan2_*.json` |
-| `s6b_attach_persons.py` | 把人物编号接回格子 | `panels.jsonl.persons` |
-| `s6c_attach_names.py` | 把有证据的姓名挂到格子 | `panels.jsonl.named` |
-| `s6d_name_panels.py` | 把姓名灌进每格（人名 + 编号 + 外观） | `panels.jsonl.char_names` |
-| `s7_summary.py` | 单章汇总 → Markdown | `chapters/v*.md` |
-| `s7_parallel.py` | 并发跑多章摘要（4 章约 34 秒） | 同上 |
-| `s8_gallery.py` | 建人物图鉴：参考图 + 索引 | `data/chars/gallery.json` |
-| `s9e_scan_named.py` | 已命名人物全书扫描 | `data/named_<名>.json` |
-| `m1_run.py` | **总编排**：OCR → 视觉 → 后处理 → 摘要，支持断点续跑 | 全流程 |
-| `vlm.py` | 模型调用封装（DashScope OpenAI 兼容端点） | — |
+| step01_unpack | EPUB → 按卷/章/页重排 | `pages/`, `index.json` |
+| step02_ocr | 逐页 OCR（2× 放大，本地） | `ocr.jsonl` |
+| step03_page_vlm | 逐页视觉结构化 | `pages.vlm.jsonl` |
+| step04_bubbles | 气泡聚类并挂到格（调 step05 校验名字） | `panels.jsonl` |
+| step05_name_guard | 人名与发色锚点冲突则降级 | 被 step04 调用 |
+| step06_heads | 单格裁图里切人头（3×） | `heads.jsonl` |
+| step07_head_clusters | 全库人头聚类 | `person_clusters.json` |
+| step08_chapter_clusters | 章内人物质聚类 | `clusters.json` |
+| step09_cast | 章节人物表（强度+锚点强制） | `casts2.json` |
+| step10_rules | 外观规则筛人（人工给词） | `rule_<名>.json` |
+| step11_anchors | 「我叫X」姓名锚点 | `anchors.jsonl` |
+| step12_apply_anchors | 锚点回灌到簇 | — |
+| step13_name_by_single | 单头格+喊名 → 给头命名 | `head_names.json` |
+| step14_attach_persons | 人物编号接回格 | `panels.jsonl.persons` |
+| step15_attach_names | 有证据姓名挂格 | `panels.jsonl.named` |
+| step16_attach_char_names | 姓名灌进每格 | `panels.jsonl.char_names` |
+| step17_summary | 章摘要 | `chapters/v*.md` |
+| step18_summary_parallel | 并发版摘要 | 同上 |
+| step19_gallery | 人物图鉴（参考图+索引） | `chars/gallery/`, `gallery.json` |
+| step20_scan_named | 已命名人物全书扫描 | `named_<名>.json` |
 
-### 辅助工具（看数据、出图、出报告）
+### `tools/util/` — 工具（看数据、出图、出报告）
 
-`overview.py`（章概览）、`stats.py`（进度与花费）、`merge_final.py`（合并扫描+规则+人工命名 → 人物页表）、`merge_map.py`（人物↔簇可视化）、`final_report.py`（人物页表 Markdown）、`name_person.py` / `export_to_name.py` / `import_names.py`（命名流程）、`gallery_find.py` / `gallery_sheet.py` / `person_table.py` / `sheets.py` / `cards_for.py` / `member_sheet.py` / `seed_picker.py` / `auto_seed.py` / `cand_sheet.py` / `cast_sheet.py`（各类出图）、`pair_check.py` / `assign_check.py` / `split_members.py`（人物比对与拆簇）、`show_facts.py` / `next_targets.py` / `repo_stats.py` / `tidy.py`（排查与整理）。
-
-### 已知失败的路线（别再走）
-
-| 尝试 | 结论 |
+| 脚本 | 作用 |
 |---|---|
-| 多模态 embedding 做人脸聚类 | 无关页面相似度 0.83–0.89，无区分度，**不可用** |
-| 整页问「人物框/头部框」 | 一律退化成整格，**不可用**；必须在单格裁图里问 |
-| OpenCV 人脸级联 | OpenCV 5 移除 CascadeClassifier，GitHub 又连不上，未成 |
-| 关系图当参照图双图比对 | 模型全部判「无匹配」，跨画风零样本比对不可行 |
-| 纯本地直方图聚类 | 3808 头 → 2479 簇，过分裂 |
+| `stats.py` | 进度、覆盖率、token 消耗 |
+| `overview.py` | 按卷出章概览 |
+| `merge_final.py` / `final_report.py` | 合并扫描+规则+人工命名 → 人物页表 |
+| `merge_map.py` | 人物 ↔ 簇 可视化（一眼看出是否混人） |
+| `name_person.py` / `export_to_name.py` / `import_names.py` | 命名流程（单条 / 批量 CSV） |
+| `cards_for.py` / `sheets.py` / `member_sheet.py` | 出证卡、代表图集合、簇成员大图 |
+| `seed_picker.py` / `auto_seed.py` | 标准像挑选 |
+| `gallery_find.py` / `gallery_sheet.py` / `person_table.py` | 图鉴查询与出图 |
+| `pair_check.py` / `assign_check.py` / `split_members.py` | 两两比对、归属判断、混合簇拆分 |
+| `show_facts.py` | 打印某页喂给模型的「事实行」 |
+| `next_targets.py` | 列出还没命名的头部簇 |
+| `repo_stats.py` / `tidy.py` / `fix_depth.py` / `fix_refs.py` / `final_renumber.py` | 仓库自检与重构辅助 |
+
+### `tools/scratch/` — 归档（不再维护）
+
+一次性补丁（`patch_*.py`）、探索脚本（`probe_*.py`）、被取代的 v1 实现。
+留着是为了查历史，**不要在新流程里引用**。
 
 ---
 
@@ -80,23 +90,21 @@
 
 | 文件 | 内容 | 谁写 |
 |---|---|---|
-| `index.json` | 全书页索引（卷/章/页/尺寸/sha1） | s1 |
-| `ocr.jsonl` | 逐页 OCR 文本行 + 坐标 | s3 |
-| `heads.jsonl` | 逐格人头（页/格/描述/文件） | s2c |
-| `pages.vlm.jsonl` | 逐页视觉结构化 | s6 |
-| `panels.jsonl` | **主记录**：格 + 气泡 + 人物编号 + 姓名 | s4/s6b/s6c/s6d |
-| `user_names.json` | **人工确认的人物映射**（唯一权威） | 人工 |
-| `head_names.json` | 台词推出的名字及证据 | s5j |
-| `anchors.jsonl` | 「我叫X」锚点 | s5 |
-| `person_graph3.json` | 当前版人物图（146 人） | s5e/s5f2/s5h |
-| `casts2.json` | 当前版章节人物表 | s5f2 |
-| `final_persons.json` / `named_persons.md` | 最终人物页表 | merge_final / final_report |
-| `rule_<名>.json` | 外观规则筛出的人 | s9g |
-| `named_<名>.json` | 扫描命中 | s9e |
+| `index.json` | 全书页索引（卷/章/页/尺寸/sha1） | step01 |
+| `ocr.jsonl` | 逐页 OCR 文本行 + 坐标 | step02 |
+| `heads.jsonl` | 逐格人头（页/格/描述/文件） | step06 |
+| `pages.vlm.jsonl` | 逐页视觉结构化 | step03 |
+| `panels.jsonl` | **主记录**：格 + 气泡 + 人物编号 + 姓名 | step04/14/15/16 |
+| `user_names.json` | **人工确认的人物映射（唯一权威）** | 人工 |
+| `head_names.json` | 台词推出的名字及证据 | step13 |
+| `anchors.jsonl` | 「我叫X」锚点 | step11 |
+| `person_graph3.json` | 当前人物图（146 人） | step07/09 |
+| `casts2.json` | 当前章节人物表 | step09 |
+| `final_persons.json` / `named_persons.md` | 最终人物页表 | util/merge_final / final_report |
+| `rule_<名>.json` | 外观规则筛出的人 | step10 |
+| `named_<名>.json` | 全书扫描命中 | step20 |
 
----
-
-## 四、执行顺序（重要）
+## 四、执行顺序（详见 PIPELINE.md）
 
 `s4_bubbles.py` 会**重建** `panels.jsonl`，因此挂人物/姓名的步骤必须在它之后：
 

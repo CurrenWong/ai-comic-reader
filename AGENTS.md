@@ -1,95 +1,36 @@
-# AGENTS.md — 本仓库的工作规则
+# 工作区
 
-> 项目：用大模型读懂漫画（《蓝溪镇》实验）。目录说明见 `docs/REPO.md`。
+这是 AI 漫画解读项目。先读这几份：
 
-## 一、这个仓库是干什么的
+- `docs/REPO.md` —— 目录结构、数据在哪、哪些别动
+- `docs/PIPELINE.md` —— 主线 20 步，每步输入输出与成本
+- `docs/FINDINGS.md` —— 踩过的坑（**动手前必读**）
+- `docs/OPERATIONS.md` —— 跑量、并发、成本、失败重试
+- `docs/ENV.md` —— Python 环境、依赖、API 怎么配
 
-把漫画页变成**可查证的结构化记录**：每句台词、每个动作、每个人物都能回指到具体页/格，
-最后产出人可读的逐章速读（`chapters/*.md`）。
+## 约定
 
-判断做得好不好的标准不是「像不像」，而是**能不能核对**：任何结论都要能点到原页。
+- **主线只有一条**：`tools/pipeline/stepNN_*.py`，编号即顺序，`run_all.py` 串起来。
+- 新脚本一律进 `tools/pipeline/`（主线步骤）或 `tools/util/`（看数据/出图/出报告）。
+- `tools/scratch/` 是归档，不再维护，新流程不要引用。
+- 脚本命名 `stepNN_动词.py`；报告/可视化用 `xx_report.py`。
+- 所有路径从 `ROOT` 推，不写绝对路径；`ROOT` 已经是三层 `dirname`。
+- 每个脚本顶部统一引导：
 
-## 二、硬规矩
+```python
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
+```
 
-1. **二进制不入库**。`.gitignore` 已排除 `pages/`、`src/`、`chars/*.jpg`、`data/tmp/`、`plan/png/`。
-   生成物 `data/*.jsonl` 也不入库，只保留 `data/samples/`。
-2. **不手改生成物**。`data/*.jsonl`、`data/panels.jsonl` 一律由脚本重生成；
-   要改逻辑就改 `tools/` 里的脚本再重跑。
-3. **人工确认只写一处**：人物映射写 `data/user_names.json`，那是唯一权威来源。
-   其他文件都是它的下游。
-4. **改动管线必须能续跑**。所有步骤按 sha1 / file 判重，重跑不产生重复数据。
-5. **不编造**。识别不确定就写 `unknown_N` + 外观描述；宁可无名字，不可错名字。
+## 数据
 
-## 三、脚本规范
+- 人工确认过的名字只写 `data/user_names.json`，不要改 `head_names.json`（那是机器推断）。
+- `panels.jsonl` 是主记录，但凡是 `step04` 之后新增的字段，重跑 `step04` 会被清空。
+- 生成物（`pages/`、`chars/`、`chapters/`、`ocr.jsonl` 等）不进 git。
 
-| 类型 | 命名 | 位置 |
-|---|---|---|
-| 管线步骤 | `s<步骤号>_<动词>.py`（s1–s9） | `tools/` |
-| 编排 | `m1_run.py` | `tools/` |
-| 辅助 | 见 `docs/REPO.md` 辅助工具表 | `tools/` |
-| 一次性（改代码用完即弃） | `patch_*.py`、`probe_*.py` | `tools/scratch/`，**用完移进去** |
+## 别动
 
-- 新脚本先想清楚是不是一次性；一次性就别放 `tools/` 根目录。
-- 依赖的模块（`vlm.py`、`s5e_person_clusters.py` 等被 import 的）必须留在 `tools/` 根目录。
-
-## 四、模型与接口
-
-- 视觉模型：**`qwen3-vl-plus`**（本账号实测唯一可用；`qwen-vl-max` 系列 403 / not_found）
-- 文本模型：`qwen-plus`
-- Key 从环境变量 `DASHSCOPE_API_KEY` 读，**不写进代码、不打印**
-- 统一走 `tools/vlm.py`（OpenAI 兼容端点），换模型改环境变量 `VLM_MODEL`
-
-## 五、已知坑（别再踩）
-
-1. **头部框必须在单格裁图里问**。整页问「人物框/头部框」一律退化成整格。
-   做法见 `s2c_heads.py`：先裁格 → 放大 3 倍 → 再问头。
-2. **种子图质量决定识别精度**。用暗图/侧脸当种子，已收录页都会被判成「不是同一人」。
-   取种子必须挑「面积大、正面、亮度足、接近方形」。
-3. **章节人物表不能按「出现页数」排序**。会场的士兵铺满页，挤掉只出现 1 页的主角。
-   用 `s5f2`：出现头数 + 3×页数 + 锚点加 20 分并强制入选。
-4. **老君与无限长得很像**。区分靠耳饰：老君=大圆环耳饰；无限=绷带/白布条/水滴耳饰。
-   写规则时必须互斥，否则两个角色互相捞。
-5. **`s4_bubbles.py` 会重建 `panels.jsonl`**，把挂上去的人物/姓名清空。
-   顺序固定：`s4 → s6b → s6c → s6d → s5 → s7`。
-6. **多模态 embedding 不可用**（无关页面相似度 0.83–0.89）。不要重新发明。
-7. **JSON 输出会被截断**。用 `json_repair` 兜底，失败页记 flag 待重跑，不要静默跳过。
-
-## 六、身份判定的证据优先级（从强到弱）
-
-1. **台词自报姓名**（「我叫X」）——最强
-2. **人工指认**（`data/user_names.json`）
-3. **外观规则**（发色/发型/耳饰/配饰的组合词，`s9g_desc_rule.py`）
-4. **图像投票**（三种子头两两比对）——最弱，只用来生成候选
-5. 描述文本聚类——只做粗分，不做归属判定
-
-**混合簇必须人工拆**：模型常把「男孩+女孩」聚成一簇
-（例：`Q02` 里只有 3 张头是清凝）。用 `member_sheet.py` 出大图，人眼点认，
-结果写进 `user_names.json` 的 `pids` / `extra_members`。
-
-## 七、跑批之前先算钱
-
-| 操作 | 调用量 | 备注 |
-|---|---|---|
-| 逐页视觉结构化 | 1/页 | 约 2.7k in / 1.3k out token |
-| OCR | 0（本地 CPU） | 5.5 s/页，全书约 94 分钟 |
-| 切人头 | 1/格 ≈ 4/页 | 全书约 2900 次 |
-| 章摘要 | 1/章 | 约 4k in / 1.5k out |
-
-大批量请用并发（`m1_run.py --workers 3`、`s7_parallel.py --workers 5`），
-并优先跑抽样章节验证，不要一上来就跑全书。
-
-## 八、收尾清单
-
-改完管线后逐条确认：
-
-1. `python tools/stats.py` 看覆盖率与 token 消耗
-2. `python tools/s7_parallel.py --chapters <章名>` 重出样章，人眼读一遍
-3. `python tools/overview.py 1` 重出概览
-4. 更新 `README.md` 的进度表与 `docs/REPO.md` 第五节
-5. `git add -A && git commit`，提交信息写清「做了什么 + 数字 + 踩了什么坑」
-
-## 九、当前状态（2026-11-22）
-
-- 已处理 300/1028 页；卷一 28 章摘要全部带人名
-- 已命名：老君 清凝 玄离 无限 郑先生（模型自认：罗小黑 罗小白 阿根 谛听）
-- 待办：剩余 728 页未切头；卷二/三/四未处理；多数配角仍无姓名
+- `data/user_names.json`（人工结论，没有备份就没了）
+- `epub/`、`pages/`（原始素材）
+- `data/anchors.jsonl` 里手写的那几行
