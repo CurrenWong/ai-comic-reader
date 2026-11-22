@@ -33,6 +33,7 @@ SIZE = 640
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
 LOCK = threading.Lock()
+SKIP_DONE = set()
 SCALE = [3]
 
 _sess = None
@@ -180,6 +181,20 @@ def work(job):
         return {'key': key, 'page': row['page'], 'panel': pn['id'],
                 'n_cand': 0, 'heads': [], 'rejected': [], 'note': 'no_candidate'}
 
+    # 省时：只有 1 个候选且置信度高时，跳过 VLM 校验
+    if len(cand) == 1 and cand[0][4] >= 0.5:
+        a, b, c, d, sc = cand[0]
+        crop = big.crop((a, b, c, d))
+        os.makedirs(os.path.join(ROOT, OUTDIR), exist_ok=True)
+        fn = '%04d_%s_1.jpg' % (row['page'], pn['id'])
+        crop.save(os.path.join(ROOT, OUTDIR, fn), quality=93)
+        return {'key': key, 'page': row['page'], 'panel': pn['id'],
+                'n_cand': 1, 'heads': [{'i': 1, 'bbox': [a, b, c, d],
+                                        'score': round(sc, 3), 'desc': '',
+                                        'file': '%s/%s' % (OUTDIR, fn),
+                                        'size': list(crop.size)}],
+                'rejected': [], 'note': 'auto'}
+
     crops = [big.crop((a, b, c, d)) for a, b, c, d, _s in cand]
     gp = os.path.join(TMP, 'grid_%s.jpg' % key)
     grid_image(crops).save(gp, quality=90)
@@ -251,6 +266,13 @@ def main():
             if pn.get('bbox'):
                 jobs.append((r, pn, a.conf))
     SCALE[0] = a.scale
+    if os.path.exists(a.out):
+        for line in io.open(a.out, encoding='utf-8'):
+            try:
+                SKIP_DONE.add(json.loads(line)['key'])
+            except Exception:
+                pass
+        print('已完成跳过 %d 格' % len(SKIP_DONE))
     print('页 %d–%d，格 %d 个，conf=%.2f，放大 %d×'
           % (lo, hi, len(jobs), a.conf, a.scale), flush=True)
 
@@ -261,6 +283,8 @@ def main():
     mode = 'a' if a.append else 'w'
     with io.open(a.out, mode, encoding='utf-8') as f, cf.ThreadPoolExecutor(a.workers) as ex:
         for rec in ex.map(work, jobs):
+            if rec['key'] in SKIP_DONE:
+                continue
             with LOCK:
                 f.write(json.dumps(rec, ensure_ascii=False) + '\n')
                 f.flush()

@@ -113,7 +113,7 @@ def main():
                 b['box'] = [round(x0 / bx, 1), round(y0 / by, 1),
                             round(x1 / bx, 1), round(y1 / by, 1)]
         panels = []
-        if v:
+        if v and 'vlm' in v:
             panels = v['vlm'].get('panels') or []
             for pn in panels:                  # 模型给的是页面 ×3 像素 → 0-1000
                 if pn.get('bbox'):
