@@ -9,6 +9,8 @@
 """
 import argparse
 import json
+
+import coords
 import os
 import sys
 
@@ -79,7 +81,8 @@ def center(box):
 
 
 def in_panel(nbox, pbbox):
-    cx, cy = center([nbox[0], nbox[1], nbox[0] + nbox[2], nbox[1] + nbox[3]])
+    # 气泡框是 [x0, y0, x1, y1]
+    cx, cy = (nbox[0] + nbox[2]) / 2.0, (nbox[1] + nbox[3]) / 2.0
     px, py, pw, ph = pbbox
     return px <= cx <= px + pw and py <= cy <= py + ph
 
@@ -101,10 +104,20 @@ def main():
         v = vlm.get(e['file'])
         if not o and not v:
             continue
+        W, H = e['size']
         bubbles = cluster(o['lines']) if o else []
+        for b in bubbles:                      # OCR 是页面 1× 像素 → 0-1000
+            if b.get('box'):
+                bx, by = W / 1000.0, H / 1000.0
+                x0, y0, x1, y1 = b['box']
+                b['box'] = [round(x0 / bx, 1), round(y0 / by, 1),
+                            round(x1 / bx, 1), round(y1 / by, 1)]
         panels = []
         if v:
             panels = v['vlm'].get('panels') or []
+            for pn in panels:                  # 模型给的是页面 ×3 像素 → 0-1000
+                if pn.get('bbox'):
+                    pn['bbox'] = coords.px_to_1000(pn['bbox'], W, H, 3.0)
         for b in bubbles:
             b['panel'] = None
             for pn in panels:

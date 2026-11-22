@@ -80,9 +80,21 @@ def work(job):
         bb = hd.get('bbox') or []
         if len(bb) != 4 or bb[2] < 20 or bb[3] < 20:
             continue
-        hc = big.crop((int(bb[0] / 1000 * big.size[0]), int(bb[1] / 1000 * big.size[1]),
-                       int((bb[0] + bb[2]) / 1000 * big.size[0]),
-                       int((bb[1] + bb[3]) / 1000 * big.size[1])))
+        # 模型返回的是 big 的像素坐标；若数值像归一化（≤1000 且不越界）则按归一化
+        bw_, bh_ = big.size
+        if bb[0] + bb[2] <= 1000.5 and bb[1] + bb[3] <= 1000.5 and bb[2] < bw_ * 0.9:
+            x0 = bb[0] / 1000 * bw_
+            y0 = bb[1] / 1000 * bh_
+            x1 = (bb[0] + bb[2]) / 1000 * bw_
+            y1 = (bb[1] + bb[3]) / 1000 * bh_
+        else:
+            x0, y0 = bb[0], bb[1]
+            x1, y1 = bb[0] + bb[2], bb[1] + bb[3]
+        x0, y0 = max(0, x0), max(0, y0)
+        x1, y1 = min(bw_, x1), min(bh_, y1)
+        if x1 - x0 < 8 or y1 - y0 < 8:
+            continue
+        hc = big.crop((int(x0), int(y0), int(x1), int(y1)))
         fn = 'p%04d_%s_%d.jpg' % (r['page'], pn.get('id'), i)
         fp = os.path.join(HEADS, fn)
         hc.save(fp, quality=93)
