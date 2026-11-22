@@ -1,0 +1,30 @@
+{
+ "玄离": {
+  "clusters": [
+   "K06"
+  ],
+  "exclude": [
+   "chars/temp/heads_v4/0068_4_1.jpg",
+   "chars/temp/heads_v4/0081_4_1.jpg"
+  ]
+ },
+ "清凝": {
+  "clusters": [
+   "K02",
+   "K07"
+  ],
+  "include": [
+   "chars/temp/heads_v4/0068_4_1.jpg",
+   "chars/temp/heads_v4/0081_4_1.jpg"
+  ]
+ },
+ "老君": {
+  "clusters": [
+   "K09",
+   "K10",
+   "K17",
+   "K20"
+  ],
+  "exclude": []
+ }
+}
