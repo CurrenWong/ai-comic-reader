@@ -1,28 +1,28 @@
 # -*- coding: utf-8 -*-
-"""S2c 从格子切出人头，建立「脸级」图鉴基础。
+"""S2c 从格子切出人头（并发版）。
 
-为什么在单格里问头：整页问头会退化成整格；单格图小、目标单一，框基本可用（已实测）。
-
-产物：
-  chars/heads/p0019_3_1.jpg        头部裁图（3× 放大）
-  data/heads.jsonl                 索引：page / panel / i / bbox(页坐标) / desc / 文件
+单格裁图后让模型给头框：整页问会退化成整格，单格问才准（已实测）。
+产物：chars/heads/*.jpg + data/heads.jsonl（按 key 幂等）
 """
 import argparse
+import concurrent.futures as cf
 import json
 import os
 import re
 import sys
+import threading
 
 from PIL import Image
 
-sys.path.insert(0, os.path.join(ROOT_DIR := os.path.dirname(
-    os.path.dirname(os.path.abspath(__file__))), 'tools'))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import vlm  # noqa: E402
 
-ROOT = ROOT_DIR
 PANELS = os.path.join(ROOT, 'data', 'panels.jsonl')
 OUT = os.path.join(ROOT, 'data', 'heads.jsonl')
 HEADS = os.path.join(ROOT, 'chars', 'heads')
+TMP = os.path.join(ROOT, 'data', 'tmp')
+LOCK = threading.Lock()
 
 PROMPT = """这是一格漫画。请给出画面中**每个可见人物的头部**外接框（含头发，不含身体）。
 
@@ -53,10 +53,48 @@ def ask_heads(img_path):
             return {'heads': []}, u
 
 
+def work(job):
+    r, pn = job
+    key = '%d_%s' % (r['page'], pn.get('id'))
+    im = Image.open(os.path.join(ROOT, r['file'])).convert('RGB')
+    W, H = im.size
+    x, y, w, h = pn['bbox']
+    box = (int(x / 1000 * W), int(y / 1000 * H),
+           int((x + w) / 1000 * W), int((y + h) / 1000 * H))
+    if box[2] - box[0] < 40 or box[3] - box[1] < 40:
+        return None
+    crop = im.crop(box)
+    big = crop.resize((crop.size[0] * 3, crop.size[1] * 3), Image.LANCZOS)
+    os.makedirs(TMP, exist_ok=True)
+    tmp = os.path.join(TMP, 'pc_%s.jpg' % key)
+    big.save(tmp, quality=94)
+
+    data, _ = ask_heads(tmp)
+    heads = data.get('heads') or []
+    rec = {'key': key, 'page': r['page'], 'panel': pn.get('id'),
+           'chapter': r['chapter'], 'heads': []}
+    for i, hd in enumerate(heads, 1):
+        bb = hd.get('bbox') or []
+        if len(bb) != 4 or bb[2] < 20 or bb[3] < 20:
+            continue
+        hc = big.crop((int(bb[0] / 1000 * big.size[0]), int(bb[1] / 1000 * big.size[1]),
+                       int((bb[0] + bb[2]) / 1000 * big.size[0]),
+                       int((bb[1] + bb[3]) / 1000 * big.size[1])))
+        fn = 'p%04d_%s_%d.jpg' % (r['page'], pn.get('id'), i)
+        fp = os.path.join(HEADS, fn)
+        hc.save(fp, quality=93)
+        rec['heads'].append({
+            'i': i, 'bbox_in_panel': bb,
+            'desc': hd.get('desc'), 'conf': hd.get('conf'),
+            'file': os.path.relpath(fp, ROOT).replace('\\', '/'),
+            'size': list(hc.size)})
+    return rec
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--chapter')
-    ap.add_argument('--page', type=int, action='append')
+    ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--limit', type=int, default=0)
     a = ap.parse_args()
 
@@ -64,10 +102,6 @@ def main():
     rows = [json.loads(l) for l in open(PANELS, encoding='utf-8')]
     if a.chapter:
         rows = [r for r in rows if a.chapter in r['chapter']]
-    if a.page:
-        rows = [r for r in rows if r['page'] in set(a.page)]
-    if a.limit:
-        rows = rows[:a.limit]
 
     done = set()
     if os.path.exists(OUT):
@@ -77,57 +111,36 @@ def main():
             except Exception:
                 pass
 
-    n_head = 0
-    with open(OUT, 'a', encoding='utf-8') as f:
-        for r in rows:
-            im = Image.open(os.path.join(ROOT, r['file'])).convert('RGB')
-            W, H = im.size
-            for pn in r['panels']:
-                key = '%d_%s' % (r['page'], pn.get('id'))
-                if key in done or not pn.get('bbox'):
-                    continue
-                x, y, w, h = pn['bbox']
-                box = (int(x / 1000 * W), int(y / 1000 * H),
-                       int((x + w) / 1000 * W), int((y + h) / 1000 * H))
-                if box[2] - box[0] < 40 or box[3] - box[1] < 40:
-                    continue
-                crop = im.crop(box)
-                big = crop.resize((crop.size[0] * 3, crop.size[1] * 3), Image.LANCZOS)
-                tmp = os.path.join(ROOT, 'data', 'tmp', 'p%d_%s.jpg' % (r['page'], pn.get('id')))
-                os.makedirs(os.path.dirname(tmp), exist_ok=True)
-                big.save(tmp, quality=94)
+    jobs = []
+    for r in rows:
+        for pn in r['panels']:
+            if not pn.get('bbox'):
+                continue
+            if '%d_%s' % (r['page'], pn.get('id')) in done:
+                continue
+            jobs.append((r, pn))
+    if a.limit:
+        jobs = jobs[:a.limit]
+    print('待切格 %d（已完成 %d）' % (len(jobs), len(done)), flush=True)
 
-                data, u = ask_heads(tmp)
-                heads = data.get('heads') or []
-                rec = {'key': key, 'page': r['page'], 'panel': pn.get('id'),
-                       'chapter': r['chapter'], 'heads': []}
-                for i, hd in enumerate(heads, 1):
-                    bb = hd.get('bbox') or []
-                    if len(bb) != 4 or bb[2] < 20 or bb[3] < 20:
-                        continue
-                    # 格子坐标 → 放大图坐标
-                    hx0 = bb[0] / 1000 * big.size[0]
-                    hy0 = bb[1] / 1000 * big.size[1]
-                    hx1 = (bb[0] + bb[2]) / 1000 * big.size[0]
-                    hy1 = (bb[1] + bb[3]) / 1000 * big.size[1]
-                    hc = big.crop((int(hx0), int(hy0), int(hx1), int(hy1)))
-                    fn = 'p%04d_%s_%d.jpg' % (r['page'], pn.get('id'), i)
-                    fp = os.path.join(HEADS, fn)
-                    hc.save(fp, quality=93)
-                    # 折算回整页坐标，便于回溯
-                    px = x + bb[0] / 1000 * w
-                    py = y + bb[1] / 1000 * h
-                    rec['heads'].append({
-                        'i': i, 'bbox_in_panel': bb,
-                        'page_box': [round(px, 1), round(py, 1),
-                                     round(bb[2] / 1000 * w, 1), round(bb[3] / 1000 * h, 1)],
-                        'desc': hd.get('desc'), 'conf': hd.get('conf'),
-                        'file': os.path.relpath(fp, ROOT).replace('\\', '/'),
-                        'size': list(hc.size)})
-                    n_head += 1
+    n = 0
+    with open(OUT, 'a', encoding='utf-8') as f, cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
+        futs = {ex.submit(work, j): j for j in jobs}
+        for i, fut in enumerate(cf.as_completed(futs), 1):
+            try:
+                rec = fut.result()
+            except Exception as ex_:
+                print('  ! 失败 %s' % str(ex_)[:80], flush=True)
+                continue
+            if not rec:
+                continue
+            with LOCK:
                 f.write(json.dumps(rec, ensure_ascii=False) + '\n')
-                print('p%d 格%-3s heads=%d' % (r['page'], pn.get('id'), len(heads)), flush=True)
-    print('完成，新增人头 %d 张' % n_head)
+                f.flush()
+            n += 1
+            if i % 20 == 0:
+                print('  %d/%d' % (i, len(jobs)), flush=True)
+    print('完成 %d 格' % n)
 
 
 if __name__ == '__main__':
