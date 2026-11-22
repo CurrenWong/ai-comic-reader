@@ -53,21 +53,25 @@ def quality(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--name', required=True)
-    ap.add_argument('--pids', required=True)
+    ap.add_argument('--pids', default='')
+    ap.add_argument('--seeds', default='', help='逗号分隔的头文件路径，优先于 --pids')
     ap.add_argument('--top', type=int, default=20)
     ap.add_argument('--thr', type=float, default=0.95)
     a = ap.parse_args()
 
     g = json.load(open(GRAPH, encoding='utf-8'))
-    pids = [x.strip() for x in a.pids.split(',')]
+    pids = [x.strip() for x in a.pids.split(',') if x.strip()]
     members = []
     for p in g['persons']:
         if p['id'] in pids:
             members += p['members']
-    if not members:
-        raise SystemExit('这些 pid 没有成员')
-
-    seeds = sorted(set(members), key=lambda f: -quality(os.path.join(ROOT, f)))[:3]
+    if a.seeds:
+        seeds = [x.strip().replace('\\', '/') for x in a.seeds.split(',') if x.strip()]
+        print('%s：手工指定种子 %d 张' % (a.name, len(seeds)))
+    else:
+        if not members:
+            raise SystemExit('这些 pid 没有成员')
+        seeds = sorted(set(members), key=lambda f: -quality(os.path.join(ROOT, f)))[:3]
     print('%s：来源 %s，成员 %d，取 3 张种子' % (a.name, ','.join(pids), len(members)))
     for s in seeds:
         print('   ', s)

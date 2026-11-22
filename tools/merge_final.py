@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAIRS = [('老君', ['named_老君.json', 'named_老君_b.json']),
-         ('清凝', ['named_清凝.json'])]
+         ('清凝', ['named_清凝.json']),
+         ('无限', ['named_无限.json'])]
 
 
 def main():
@@ -26,6 +27,16 @@ def main():
                 if k not in hits or h['votes'] > hits[k]['votes']:
                     hits[k] = h
         pages = sorted({k[0] for k in hits})
+        # 描述规则命中（s9g 产物）—— 必须在取页号之前并入
+        rp = os.path.join(ROOT, 'data', 'rule_%s.json' % name)
+        if os.path.exists(rp):
+            rd = json.load(open(rp, encoding='utf-8'))
+            for h in rd.get('hits') or []:
+                k = (h['page'], h['panel'])
+                hits.setdefault(k, {'page': h['page'], 'panel': h['panel'],
+                                    'file': h['file'], 'votes': 2, 'basis': 'desc_rule'})
+            pages = sorted({k[0] for k in hits})
+
         # 台词证据页
         hn = json.load(open(os.path.join(ROOT, 'data', 'head_names.json'), encoding='utf-8'))
         alias = {'李清凝': '清凝'}

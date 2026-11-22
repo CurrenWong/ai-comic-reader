@@ -1,0 +1,49 @@
+{
+ "name": "无限",
+ "pids": [],
+ "seeds": [
+  "chars/heads/p0223_3_1.jpg",
+  "chars/heads/p0225_4_1.jpg",
+  "chars/heads/p0228_1_1.jpg"
+ ],
+ "pages": [
+  219,
+  223,
+  225,
+  228
+ ],
+ "hits": [
+  {
+   "page": 223,
+   "panel": "3",
+   "key": "p0223_3_1",
+   "file": "chars/heads/p0223_3_1.jpg",
+   "votes": 3,
+   "basis": "发型结构完全一致：左侧分缝、额前无刘海、右侧长发自然垂落并遮"
+  },
+  {
+   "page": 225,
+   "panel": "4",
+   "key": "p0225_4_1",
+   "file": "chars/heads/p0225_4_1.jpg",
+   "votes": 2,
+   "basis": "发型结构一致：深蓝长发、右侧分缝、额前无刘海、发髻/垂发位置"
+  },
+  {
+   "page": 228,
+   "panel": "1",
+   "key": "p0228_1_1",
+   "file": "chars/heads/p0228_1_1.jpg",
+   "votes": 2,
+   "basis": "发型结构不同：图1为中分+长卷发披肩（可见右侧发缕绕过耳后）"
+  },
+  {
+   "page": 219,
+   "panel": "1",
+   "key": "p0219_1_1",
+   "file": "chars/heads/p0219_1_1.jpg",
+   "votes": 2,
+   "basis": "发型结构一致：左侧分缝、长发自然垂落覆盖左耳、右鬓角弧度与发"
+  }
+ ]
+}
