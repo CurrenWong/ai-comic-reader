@@ -5,8 +5,6 @@
 - `docs/REPO.md` —— 目录结构、数据在哪、哪些别动
 - `docs/PIPELINE.md` —— 主线 20 步，每步输入输出与成本
 - `docs/FINDINGS.md` —— 踩过的坑（**动手前必读**）
-- `docs/OPERATIONS.md` —— 跑量、并发、成本、失败重试
-- `docs/ENV.md` —— Python 环境、依赖、API 怎么配
 
 ## 约定
 
