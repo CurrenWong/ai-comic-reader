@@ -1,0 +1,68 @@
+{
+ "name": "老君",
+ "pids": [
+  "Q01",
+  "Q04"
+ ],
+ "seeds": [
+  "chars/heads/p0092_2_4.jpg",
+  "chars/heads/p0025_3_3.jpg",
+  "chars/heads/p0777_4_1.jpg"
+ ],
+ "pages": [
+  78,
+  92,
+  195,
+  802
+ ],
+ "hits": [
+  {
+   "page": 195,
+   "panel": "3",
+   "key": "p0195_3_2",
+   "file": "chars/heads/p0195_3_2.jpg",
+   "votes": 2,
+   "basis": "第1张为深蓝中长发、侧分刘海、无扎束；第2张为深蓝短发（及肩"
+  },
+  {
+   "page": 195,
+   "panel": "4",
+   "key": "p0195_4_3",
+   "file": "chars/heads/p0195_4_3.jpg",
+   "votes": 2,
+   "basis": "第1张是深蓝中长发、无明显分缝/扎法、侧脸可见完整耳垂与耳饰"
+  },
+  {
+   "page": 195,
+   "panel": "2",
+   "key": "p0195_2_2",
+   "file": "chars/heads/p0195_2_2.jpg",
+   "votes": 2,
+   "basis": "第1张为侧脸，发型是齐耳短发+后脑勺蓬松长发（类似不对称狼尾"
+  },
+  {
+   "page": 92,
+   "panel": "3",
+   "key": "p0092_3_1",
+   "file": "chars/heads/p0092_3_1.jpg",
+   "votes": 2,
+   "basis": "左侧人物A为深蓝长发、侧脸、无刘海、发尾蓬松自然下垂；右侧人"
+  },
+  {
+   "page": 78,
+   "panel": "3",
+   "key": "p0078_3_2",
+   "file": "chars/heads/p0078_3_2.jpg",
+   "votes": 3,
+   "basis": "发型结构一致：左侧分缝、额前短刘海、右侧鬓角垂落一缕；发色均"
+  },
+  {
+   "page": 802,
+   "panel": "4",
+   "key": "p0802_4_1",
+   "file": "chars/heads/p0802_4_1.jpg",
+   "votes": 2,
+   "basis": "发型结构一致：左侧分缝、右侧长发垂落遮右耳、左鬓角有短碎发；"
+  }
+ ]
+}
