@@ -48,6 +48,21 @@ def main():
     # 1) 改名：先把 pid 从所有名字里摘掉，再挂到新名字
     moves = []
     for pid, new in rename.items():
+        # 无簇人物（id = NOCLUSTER_名字）：改的是名字键本身
+        if pid.startswith('NOCLUSTER_'):
+            old_name = pid[len('NOCLUSTER_'):]
+            new_name = (new or '').strip()
+            if not new_name or new_name == old_name:
+                continue
+            if old_name in names:
+                v = names.pop(old_name)
+                tgt = names.setdefault(new_name, {'pids': [], 'extra_members': [],
+                                                  'note': ''})
+                tgt['extra_members'] = list(dict.fromkeys(
+                    tgt.get('extra_members', []) + v.get('extra_members', [])))
+                tgt['note'] = (tgt.get('note', '') + ' | ' + v.get('note', '')).strip(' |')
+                moves.append('%s -> %s（无簇改键）' % (old_name, new_name))
+            continue
         new = (new or '').strip()
         old = None
         for nm, v in names.items():

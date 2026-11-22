@@ -39,6 +39,24 @@ def rng(pages):
     return ', '.join(out)
 
 
+def collect_hits(name):
+    """无簇人物：从 rule_/named_ 取命中图、页与外观描述。"""
+    imgs, pages, desc = [], [], ''
+    for pat in ('data/rule_%s.json' % name, 'data/named_%s.json' % name):
+        d = load(pat, None)
+        if not d:
+            continue
+        for h in d.get('hits') or []:
+            if isinstance(h, dict):
+                f = h.get('file')
+                if f and f not in imgs:
+                    imgs.append(f)
+                if not desc and h.get('desc'):
+                    desc = h['desc']
+        pages += d.get('pages') or []
+    return imgs, sorted(set(pages)), desc
+
+
 def main():
     names = load('data/user_names.json', {})
     graph = load('data/person_graph3.json', {'persons': []})
@@ -73,21 +91,34 @@ def main():
         if name in final:
             evid += ['p%d（台词自报/他人称呼）' % p for p in final[name].get('evidence', [])]
 
-        rep = clusters[0].get('rep') if clusters else None
+        hit_imgs, hit_pages, hit_desc = ([], [], '')
+        if not clusters:
+            hit_imgs, hit_pages, hit_desc = collect_hits(name)
+            pages = pages or hit_pages
+        rep = clusters[0].get('rep') if clusters else (
+            (hit_imgs or extra or [None])[0])
         lines.append('## %s' % name)
         lines.append('')
         if rep:
             lines.append('![%s](%s)' % (name, rep))
             lines.append('')
+        if not clusters and hit_desc:
+            lines.append('- 外观：%s' % hit_desc)
         for c in clusters:
             lines.append('- **%s** 外观：%s（发色 %s，发型 %s）' % (
                 c['id'], c.get('rep_desc', '—'), c.get('hair', '?'), c.get('style', '?')))
         lines.append('- 出场页：**%d 页** —— %s' % (len(set(pages)), rng(pages)))
         exc = set(info.get('exclude', []))
         n_mem = sum(len([m for m in c.get('members', []) if m not in exc]) for c in clusters)
-        lines.append('- 簇成员：%d 张头图（`%s`）' % (
-            n_mem + len([e for e in extra if e not in exc]),
-            '、'.join(extra) if extra else '整簇归属'))
+        if not clusters:
+            lines.append('- 命中图：%d 张（规则筛人 / 台词锚点）' % len(hit_imgs))
+        if clusters:
+            lines.append('- 簇成员：%d 张头图（`%s`）' % (
+                n_mem + len([e for e in extra if e not in exc]),
+                '、'.join(extra) if extra else '整簇归属'))
+        elif extra:
+            lines.append('- 人工补录图：%d 张（`%s`）' % (
+                len(extra), '、'.join(extra)))
         if evid:
             lines.append('- 身份证据：%s' % '；'.join(evid[:6]))
         if info.get('note'):

@@ -1,8 +1,16 @@
 # -*- coding: utf-8 -*-
 """生成 chars/人物核对.html —— 本地交互式核对页（单文件、无依赖、离线可用）。
 
-图片处理：构建时把人头裁图去掉黑边、缩到 400px，存到 chars/temp/thumbs/，
+图片处理：构建时把人头裁图去掉黑边、缩到 420px，存到 chars/temp/thumbs/，
 页面里只引用这些缩略图（避免 CSS 变换在不同图上失效）。
+
+数据来源：
+  data/person_graph3.json   人物簇（有 pid 的人）
+  data/user_names.json      人工确认（pids / extra_members / exclude / note）
+  data/rule_<名>.json       规则筛人的命中（无簇的人物靠这个出图）
+  data/named_<名>.json      全书扫描命中
+  data/final_persons.json   页表与证据页
+  data/person_desc_edits.json  人工改写的描述
 
 用法：
   python tools/util/build_viewer.py
@@ -54,16 +62,37 @@ def thumb(rel):
     return 'temp/thumbs/' + name
 
 
+def collect_hits(name):
+    """无簇人物：从 rule_/named_ 里取命中图与页。"""
+    imgs, pages, desc = [], [], ''
+    for pat in ('data/rule_%s.json' % name, 'data/named_%s.json' % name):
+        d = load(pat, None)
+        if not d:
+            continue
+        for h in d.get('hits') or []:
+            f = h.get('file') if isinstance(h, dict) else None
+            if f and f not in imgs:
+                imgs.append(f)
+            if not desc and isinstance(h, dict) and h.get('desc'):
+                desc = h['desc']
+        pages += d.get('pages') or []
+    return imgs, sorted(set(pages)), desc
+
+
 def main():
     graph = load('data/person_graph3.json', {'persons': []})
     names = load('data/user_names.json', {})
     final = {x['name']: x for x in load('data/final_persons.json', [])}
     edits = load('data/person_desc_edits.json', {})
 
+    page_ch = {e['page']: e.get('chapter', '')
+               for e in load('data/index.json', {'entries': []}).get('entries', [])}
+
     pid_to_name = {}
     for name, v in names.items():
         for p in v.get('pids', []):
-            pid_to_name[p] = name
+            if not p.startswith('NOCLUSTER_'):
+                pid_to_name[p] = name
 
     persons = []
     n_img = 0
@@ -88,6 +117,35 @@ def main():
             'members': mem,
             'pages': c.get('pages', []),
             'chapters': c.get('chapters', []),
+            'source': 'cluster',
+        })
+
+    # 无簇人物（靠规则筛人 / 台词锚点认定，比如玄离、郑先生）
+    for name, v in names.items():
+        if [p for p in v.get('pids', []) if not p.startswith('NOCLUSTER_')]:
+            continue
+        imgs, pages, rdesc = collect_hits(name)
+        for e in v.get('extra_members', []):
+            if e not in imgs:
+                imgs.append(e)
+        mem = [t for t in (thumb(m) for m in imgs) if t]
+        n_img += len(mem)
+        if not pages and name in final:
+            pages = final[name].get('pages', [])
+        desc = (edits.get('persons', {}) or {}).get(name) or \
+            (edits.get('clusters', {}) or {}).get('NOCLUSTER_' + name) or rdesc or (v.get('note') or '')
+        persons.append({
+            'id': 'NOCLUSTER_' + name,
+            'name': name,
+            'hair': '',
+            'style': '',
+            'desc': desc,
+            'rep': mem[0] if mem else '',
+            'members': mem,
+            'pages': pages,
+            'chapters': [ch for ch in dict.fromkeys(page_ch.get(pg) for pg in
+                                                   sorted(set(pages))) if ch],
+            'source': 'nocluster',
         })
 
     payload = {
@@ -105,8 +163,12 @@ def main():
 
     html = TEMPLATE.replace('__DATA__', json.dumps(payload, ensure_ascii=False))
     io.open(OUT, 'w', encoding='utf-8').write(html)
-    print('生成 %s（%.1f KB，%d 簇，%d 已命名，缩略图 %d 张 -> chars/temp/thumbs）' % (
-        OUT, os.path.getsize(OUT) / 1024, len(persons), len(names), n_img))
+    n_nc = sum(1 for p in persons if p['source'] == 'nocluster')
+    print('生成 %s（%.1f KB，%d 簇 + %d 无簇人物，%d 已命名，缩略图 %d 张）' % (
+        OUT, os.path.getsize(OUT) / 1024, len(persons) - n_nc, n_nc,
+        len(names), n_img))
+
+
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
@@ -321,6 +383,7 @@ function card(p, maxN) {
     <h2>${nameVal || p.id} <span class="pill">${p.id}</span>
       ${p.hair ? '<span class="pill">发色 ' + p.hair + '</span>' : ''}
       ${p.style ? '<span class="pill">发型 ' + p.style + '</span>' : ''}
+      ${p.source === 'nocluster' ? '<span class="pill" style="background:#fef3c7;color:#92400e">无簇·规则筛人</span>' : ''}
       ${outN ? '<span class="pill" style="background:#fee2e2;color:#991b1b">已剔除 ' + outN + '</span>' : ''}
     </h2>
     <div class="meta">${p.pages.length} 页 · ${p.chapters.length} 章 ·
