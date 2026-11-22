@@ -7,17 +7,18 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = json.load(open(os.path.join(ROOT, 'data', 'chars', 'gallery.json'), encoding='utf-8'))
-OUT = os.path.join(ROOT, 'chars', 'gallery_sheet.jpg')
 
 MIN_PAGES = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 TOP = int(sys.argv[2]) if len(sys.argv) > 2 else 12
+OFF = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+OUT = os.path.join(ROOT, 'chars', 'gallery_sheet%s.jpg' % ('' if OFF == 0 else '_%d' % OFF))
 
 COLS, CELL_W, IMG_H, LAB_H = 2, 420, 240, 56
 THUMB_W = (CELL_W - 12) // 3
 
 ps = [p for p in G['persons'] if not p['name'] and len(p['pages']) >= MIN_PAGES]
 ps.sort(key=lambda p: (-len(p['pages']), -p['n']))
-ps = ps[:TOP]
+ps = ps[OFF:OFF + TOP]
 rows = (len(ps) + COLS - 1) // COLS
 sheet = Image.new('RGB', (COLS * CELL_W + 16, rows * (IMG_H + LAB_H) + 12), (252, 251, 248))
 d = ImageDraw.Draw(sheet)

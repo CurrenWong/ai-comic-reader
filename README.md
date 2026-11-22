@@ -56,6 +56,29 @@ chapters/v1-〇一清凝.md  …      逐章：一句话 / 逐页要点 / 存疑
 - 玄离带众人进蓝溪镇；清凝 12 岁、用 21 个月成为医馆最好的大夫
 - 卷末：清凝被称「大人」，确认将随老君远游
 
+### 人物图鉴（含 unknown，先存图后补名）
+
+```
+data/chars/gallery.json          索引：pid / 章节 / 页 / 外观 / 参考图 / 名字
+chars/gallery/<pid>/p0019_2.jpg  参考图（gitignore，不进库）
+data/chars/renames.json          pid → 名字（持久，重跑不会冲掉）
+```
+
+- `pid` = `v{卷}c{章号}-{序号}`，如 `v1c02-24`；`python tools/gallery_find.py page 19` 可反查某页有哪些条目。
+- 参考图是**格图**不是人物特写（模型给不了精确人物框），但足以辨认，且页/格坐标可回溯。
+- 已命名条目的图会自动回挂到 `roster.json` 人物卡的 `refs`（现 19 人 / 250 张）。
+
+命名流程：
+
+```
+python tools/export_to_name.py --min-pages 3 --limit 40   # 导出 to_name.csv
+# 对照 chars/gallery_sheet*.jpg 填 name 列
+python tools/import_names.py --apply                       # 导入：写 renames + 挂卡片参考图
+python tools/s8_gallery.py                                 # 重建图鉴，名字生效
+```
+
+单条命名：`python tools/name_person.py --pid v1c02-24 --name 清凝`
+
 ### 已知缺陷（下一步要还的债）
 
 | 缺陷 | 影响 | 计划 |

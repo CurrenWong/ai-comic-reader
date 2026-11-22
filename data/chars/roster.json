@@ -39,7 +39,33 @@
    ],
    "source": "cast_image",
    "conf": 0.85,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c05-08/p0044_2.jpg",
+    "chars/gallery/v1c11-04/p0087_1.jpg",
+    "chars/gallery/v1c11-04/p0088_1.jpg",
+    "chars/gallery/v1c11-11/p0093_5.jpg",
+    "chars/gallery/v1c12-25/p0102_2.jpg",
+    "chars/gallery/v1c18-04/p0151_1.jpg",
+    "chars/gallery/v1c18-04/p0154_2.jpg",
+    "chars/gallery/v1c18-04/p0156_5.jpg",
+    "chars/gallery/v1c14-18/p0115_2.jpg",
+    "chars/gallery/v1c19-08/p0165_2.jpg",
+    "chars/gallery/v1c17-14/p0147_1.jpg",
+    "chars/gallery/v1c22-05/p0180_4.jpg",
+    "chars/gallery/v1c22-05/p0184_1.jpg",
+    "chars/gallery/v1c28-01/p0233_3.jpg",
+    "chars/gallery/v1c28-01/p0234_3.jpg",
+    "chars/gallery/v1c28-01/p0235_3.jpg",
+    "chars/gallery/v1c23-06/p0188_2.jpg",
+    "chars/gallery/v1c23-06/p0191_1.jpg",
+    "chars/gallery/v1c26-07/p0213_2.jpg",
+    "chars/gallery/v1c25-14/p0207_1.jpg",
+    "chars/gallery/v3c03-19/p0546_4.jpg",
+    "chars/gallery/v3c03-21/p0547_4.jpg",
+    "chars/gallery/v3c01-16/p0514_5.jpg",
+    "chars/gallery/v4c03-23/p0803_1.jpg"
+   ]
   },
   {
    "id": "luoxiaobai",
@@ -74,7 +100,33 @@
    ],
    "source": "cast_image",
    "conf": 0.85,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c18-05/p0157_4.jpg",
+    "chars/gallery/v1c16-07/p0130_3.jpg",
+    "chars/gallery/v1c16-07/p0132_3.jpg",
+    "chars/gallery/v1c16-13/p0135_2.jpg",
+    "chars/gallery/v1c19-07/p0165_2.jpg",
+    "chars/gallery/v1c17-03/p0141_1.jpg",
+    "chars/gallery/v1c17-03/p0143_3.jpg",
+    "chars/gallery/v1c17-03/p0147_1.jpg",
+    "chars/gallery/v1c15-04/p0125_2.jpg",
+    "chars/gallery/v1c15-04/p0127_1.jpg",
+    "chars/gallery/v1c22-13/p0180_4.jpg",
+    "chars/gallery/v1c28-07/p0235_2.jpg",
+    "chars/gallery/v1c28-07/p0237_4.jpg",
+    "chars/gallery/v1c24-11/p0196_3.jpg",
+    "chars/gallery/v1c23-17/p0191_5.jpg",
+    "chars/gallery/v3c03-09/p0535_2.jpg",
+    "chars/gallery/v3c03-09/p0547_5.jpg",
+    "chars/gallery/v3c01-03/p0516_1.jpg",
+    "chars/gallery/v3c01-03/p0518_2.jpg",
+    "chars/gallery/v3c01-08/p0514_3.jpg",
+    "chars/gallery/v4c01-07/p0771_3.jpg",
+    "chars/gallery/v4c01-07/p0777_1.jpg",
+    "chars/gallery/v4c01-07/p0780_1.jpg",
+    "chars/gallery/v4c03-46/p0803_1.jpg"
+   ]
   },
   {
    "id": "agen",
@@ -107,7 +159,32 @@
    ],
    "source": "cast_image",
    "conf": 0.82,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c10-06/p0081_1.jpg",
+    "chars/gallery/v1c05-10/p0044_2.jpg",
+    "chars/gallery/v1c05-10/p0045_1.jpg",
+    "chars/gallery/v1c05-10/p0046_1.jpg",
+    "chars/gallery/v1c12-06/p0096_1.jpg",
+    "chars/gallery/v1c12-06/p0098_3.jpg",
+    "chars/gallery/v1c12-11/p0098_4.jpg",
+    "chars/gallery/v1c18-13/p0151_4.jpg",
+    "chars/gallery/v1c18-13/p0157_6.jpg",
+    "chars/gallery/v1c28-04/p0235_3.jpg",
+    "chars/gallery/v1c28-04/p0237_4.jpg",
+    "chars/gallery/v1c28-04/p0238_3.jpg",
+    "chars/gallery/v1c26-11/p0221_1.jpg",
+    "chars/gallery/v1c27-06/p0222_1.jpg",
+    "chars/gallery/v1c27-09/p0222_2.jpg",
+    "chars/gallery/v1c27-12/p0222_3.jpg",
+    "chars/gallery/v1c27-15/p0222_4.jpg",
+    "chars/gallery/v1c27-18/p0222_5.jpg",
+    "chars/gallery/v1c27-35/p0226_4.jpg",
+    "chars/gallery/v1c25-06/p0208_1.jpg",
+    "chars/gallery/v1c25-06/p0209_1.jpg",
+    "chars/gallery/v2c03-36/p0270_1.jpg",
+    "chars/gallery/v4c03-22/p0803_1.jpg"
+   ]
   },
   {
    "id": "shanxin",
@@ -135,7 +212,18 @@
    ],
    "source": "cast_image",
    "conf": 0.85,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c03-10/p0021_1.jpg",
+    "chars/gallery/v1c12-26/p0102_2.jpg",
+    "chars/gallery/v1c18-14/p0154_2.jpg",
+    "chars/gallery/v1c18-14/p0157_1.jpg",
+    "chars/gallery/v1c16-19/p0138_6.jpg",
+    "chars/gallery/v1c28-10/p0235_2.jpg",
+    "chars/gallery/v1c28-10/p0237_4.jpg",
+    "chars/gallery/v2c03-35/p0270_1.jpg",
+    "chars/gallery/v4c03-21/p0803_1.jpg"
+   ]
   },
   {
    "id": "laojun",
@@ -169,7 +257,32 @@
    ],
    "source": "cast_image",
    "conf": 0.9,
-   "in_book": true
+   "in_book": true,
+   "refs": [
+    "chars/gallery/v1c08-07/p0068_2.jpg",
+    "chars/gallery/v1c08-07/p0069_1.jpg",
+    "chars/gallery/v1c04-01/p0029_1.jpg",
+    "chars/gallery/v1c04-01/p0030_1.jpg",
+    "chars/gallery/v1c04-01/p0031_3.jpg",
+    "chars/gallery/v1c10-08/p0084_1.jpg",
+    "chars/gallery/v1c09-10/p0072_4.jpg",
+    "chars/gallery/v1c09-10/p0078_1.jpg",
+    "chars/gallery/v1c07-04/p0056_1.jpg",
+    "chars/gallery/v1c07-04/p0057_1.jpg",
+    "chars/gallery/v1c07-04/p0060_1.jpg",
+    "chars/gallery/v1c05-06/p0041_1.jpg",
+    "chars/gallery/v1c05-06/p0044_1.jpg",
+    "chars/gallery/v1c05-06/p0045_1.jpg",
+    "chars/gallery/v1c17-05/p0142_2.jpg",
+    "chars/gallery/v1c17-05/p0144_3.jpg",
+    "chars/gallery/v1c17-13/p0143_1.jpg",
+    "chars/gallery/v1c25-17/p0208_4.jpg",
+    "chars/gallery/v2c01-08/p0246_2.jpg",
+    "chars/gallery/v2c01-08/p0247_1.jpg",
+    "chars/gallery/v4c03-01/p0795_1.jpg",
+    "chars/gallery/v4c03-01/p0796_1.jpg",
+    "chars/gallery/v4c03-01/p0798_8.jpg"
+   ]
   },
   {
    "id": "wuxian",
@@ -202,7 +315,33 @@
    ],
    "source": "cast_image",
    "conf": 0.88,
-   "in_book": true
+   "in_book": true,
+   "refs": [
+    "chars/gallery/v1c22-04/p0180_4.jpg",
+    "chars/gallery/v1c22-04/p0182_1.jpg",
+    "chars/gallery/v1c28-31/p0238_4.jpg",
+    "chars/gallery/v1c24-07/p0195_2.jpg",
+    "chars/gallery/v1c24-07/p0201_3.jpg",
+    "chars/gallery/v1c23-05/p0187_2.jpg",
+    "chars/gallery/v1c23-05/p0188_2.jpg",
+    "chars/gallery/v1c26-01/p0213_4.jpg",
+    "chars/gallery/v1c26-01/p0214_1.jpg",
+    "chars/gallery/v1c26-01/p0215_1.jpg",
+    "chars/gallery/v2c03-04/p0263_1.jpg",
+    "chars/gallery/v2c03-04/p0265_3.jpg",
+    "chars/gallery/v2c03-04/p0269_3.jpg",
+    "chars/gallery/v2c01-29/p0248_7.jpg",
+    "chars/gallery/v3c03-01/p0537_1.jpg",
+    "chars/gallery/v3c03-01/p0538_1.jpg",
+    "chars/gallery/v3c03-01/p0539_1.jpg",
+    "chars/gallery/v3c01-01/p0512_1.jpg",
+    "chars/gallery/v3c01-01/p0513_1.jpg",
+    "chars/gallery/v3c01-01/p0514_2.jpg",
+    "chars/gallery/v4c01-01/p0771_2.jpg",
+    "chars/gallery/v4c01-01/p0775_1.jpg",
+    "chars/gallery/v4c01-01/p0778_2.jpg",
+    "chars/gallery/v4c03-15/p0796_7.jpg"
+   ]
   },
   {
    "id": "diting",
@@ -232,7 +371,17 @@
    ],
    "source": "cast_image",
    "conf": 0.8,
-   "in_book": true
+   "in_book": true,
+   "refs": [
+    "chars/gallery/v1c07-10/p0060_2.jpg",
+    "chars/gallery/v1c18-06/p0151_3.jpg",
+    "chars/gallery/v1c18-06/p0153_2.jpg",
+    "chars/gallery/v1c18-06/p0156_1.jpg",
+    "chars/gallery/v1c13-21/p0111_1.jpg",
+    "chars/gallery/v1c17-09/p0141_3.jpg",
+    "chars/gallery/v1c15-08/p0127_3.jpg",
+    "chars/gallery/v1c24-12/p0201_1.jpg"
+   ]
   },
   {
    "id": "qingning",
@@ -255,7 +404,21 @@
    "in_book": true,
    "need_anchor": true,
    "refs": [
-    "chars/gallery/v1c02-24/p0019_2.jpg"
+    "chars/gallery/v1c02-24/p0019_2.jpg",
+    "chars/gallery/v1c02-46/p0020_1.jpg",
+    "chars/gallery/v1c08-05/p0066_1.jpg",
+    "chars/gallery/v1c08-05/p0068_2.jpg",
+    "chars/gallery/v1c08-19/p0070_2.jpg",
+    "chars/gallery/v1c10-04/p0082_5.jpg",
+    "chars/gallery/v1c10-04/p0083_5.jpg",
+    "chars/gallery/v1c06-12/p0048_3.jpg",
+    "chars/gallery/v1c11-02/p0088_1.jpg",
+    "chars/gallery/v1c11-02/p0090_3.jpg",
+    "chars/gallery/v1c11-02/p0091_2.jpg",
+    "chars/gallery/v2c01-31/p0250_2.jpg",
+    "chars/gallery/v3c03-03/p0535_2.jpg",
+    "chars/gallery/v3c03-03/p0536_1.jpg",
+    "chars/gallery/v3c03-03/p0543_1.jpg"
    ]
   },
   {
@@ -280,7 +443,12 @@
    "source": "chapter_title",
    "conf": 0.3,
    "in_book": true,
-   "need_anchor": true
+   "need_anchor": true,
+   "refs": [
+    "chars/gallery/v1c08-04/p0064_1.jpg",
+    "chars/gallery/v1c08-04/p0069_1.jpg",
+    "chars/gallery/v1c05-20/p0043_1.jpg"
+   ]
   },
   {
    "id": "qingqiu",
@@ -352,7 +520,10 @@
    "rel": [],
    "source": "cast_image",
    "conf": 0.55,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c18-18/p0151_4.jpg"
+   ]
   },
   {
    "id": "polao",
@@ -376,7 +547,18 @@
    "rel": [],
    "source": "cast_image",
    "conf": 0.55,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c22-01/p0180_3.jpg",
+    "chars/gallery/v1c22-01/p0181_1.jpg",
+    "chars/gallery/v1c22-01/p0183_1.jpg",
+    "chars/gallery/v1c22-07/p0180_4.jpg",
+    "chars/gallery/v1c22-07/p0185_3.jpg",
+    "chars/gallery/v2c01-23/p0248_1.jpg",
+    "chars/gallery/v4c01-06/p0771_3.jpg",
+    "chars/gallery/v4c01-06/p0778_3.jpg",
+    "chars/gallery/v4c01-06/p0780_1.jpg"
+   ]
   },
   {
    "id": "axian",
@@ -405,7 +587,13 @@
    ],
    "source": "cast_image",
    "conf": 0.5,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c10-18/p0083_4.jpg",
+    "chars/gallery/v1c05-05/p0041_3.jpg",
+    "chars/gallery/v1c05-05/p0042_1.jpg",
+    "chars/gallery/v1c05-05/p0043_2.jpg"
+   ]
   },
   {
    "id": "musi",
@@ -434,7 +622,10 @@
    ],
    "source": "cast_image",
    "conf": 0.5,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c16-21/p0138_6.jpg"
+   ]
   },
   {
    "id": "jiuxian",
@@ -540,7 +731,12 @@
    "rel": [],
    "source": "cast_image",
    "conf": 0.55,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v4c03-02/p0798_7.jpg",
+    "chars/gallery/v4c03-02/p0800_3.jpg",
+    "chars/gallery/v4c03-02/p0801_5.jpg"
+   ]
   },
   {
    "id": "dazhi",
@@ -735,7 +931,15 @@
    "rel": [],
    "source": "cast_image",
    "conf": 0.8,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c18-02/p0152_1.jpg",
+    "chars/gallery/v1c18-02/p0153_4.jpg",
+    "chars/gallery/v1c18-02/p0154_4.jpg",
+    "chars/gallery/v1c16-14/p0138_6.jpg",
+    "chars/gallery/v1c15-09/p0125_3.jpg",
+    "chars/gallery/v1c22-14/p0183_4.jpg"
+   ]
   },
   {
    "id": "huangshou",
@@ -768,7 +972,18 @@
    ],
    "source": "cast_image",
    "conf": 0.75,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c16-20/p0138_6.jpg",
+    "chars/gallery/v1c27-03/p0224_4.jpg",
+    "chars/gallery/v1c27-03/p0225_2.jpg",
+    "chars/gallery/v1c27-03/p0226_3.jpg",
+    "chars/gallery/v1c27-07/p0222_1.jpg",
+    "chars/gallery/v1c27-10/p0222_2.jpg",
+    "chars/gallery/v1c27-13/p0222_3.jpg",
+    "chars/gallery/v1c27-16/p0222_4.jpg",
+    "chars/gallery/v1c27-17/p0222_5.jpg"
+   ]
   },
   {
    "id": "ruoshui",
@@ -792,7 +1007,10 @@
    "rel": [],
    "source": "cast_image",
    "conf": 0.45,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v4c03-24/p0803_1.jpg"
+   ]
   },
   {
    "id": "qiguo",
@@ -863,7 +1081,11 @@
    "rel": [],
    "source": "cast_image",
    "conf": 0.5,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c05-17/p0040_1.jpg",
+    "chars/gallery/v1c05-17/p0046_2.jpg"
+   ]
   },
   {
    "id": "daji",
@@ -887,7 +1109,12 @@
    "rel": [],
    "source": "cast_image",
    "conf": 0.45,
-   "in_book": null
+   "in_book": null,
+   "refs": [
+    "chars/gallery/v1c05-09/p0042_4.jpg",
+    "chars/gallery/v1c05-09/p0043_3.jpg",
+    "chars/gallery/v1c05-09/p0046_3.jpg"
+   ]
   },
   {
    "id": "yumaoxia",

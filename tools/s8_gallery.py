@@ -145,12 +145,30 @@ def main():
     json.dump({'updated': 'auto', 'count': len(persons), 'persons': persons},
               open(OUT_JSON, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
+    # —— 把已命名条目的参考图回挂到人物卡 ——
+    roster = json.load(open(ROSTER, encoding='utf-8'))
+    by_name = {c['name']: c for c in roster['chars']}
+    attached = 0
+    for p in persons:
+        if not p['name'] or p['name'] not in by_name:
+            continue
+        card = by_name[p['name']]
+        refs = card.setdefault('refs', [])
+        for s in p['samples']:
+            if s['file'] not in refs:
+                refs.append(s['file'])
+                attached += 1
+        card['refs'] = refs[-24:]
+    json.dump(roster, open(ROSTER, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
     named = sum(1 for p in persons if p['status'] == 'named')
     guess = sum(1 for p in persons if p['status'] == 'model_guess')
     unk = len(persons) - named - guess
     print('图鉴条目 %d ｜ 已命名 %d ｜ 模型猜测 %d ｜ 未命名 %d'
           % (len(persons), named, guess, unk))
     print('参考图张数', sum(len(p['samples']) for p in persons))
+    with_refs = sum(1 for c in roster['chars'] if c.get('refs'))
+    print('人物卡挂图：%d 人 / 新增 %d 张' % (with_refs, attached))
     print('->', OUT_JSON)
 
 
