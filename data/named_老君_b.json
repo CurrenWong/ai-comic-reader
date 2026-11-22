@@ -1,0 +1,140 @@
+{
+ "name": "老君_b",
+ "pids": [
+  "Q04"
+ ],
+ "seeds": [
+  "chars/heads/p0208_3_7.jpg",
+  "chars/heads/p0077_2_1.jpg",
+  "chars/heads/p0110_3_3.jpg"
+ ],
+ "pages": [
+  22,
+  35,
+  66,
+  75,
+  77,
+  104,
+  108,
+  110,
+  115,
+  184,
+  219,
+  232,
+  265
+ ],
+ "hits": [
+  {
+   "page": 108,
+   "panel": "4",
+   "key": "p0108_4_2",
+   "file": "chars/heads/p0108_4_2.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝长发、无头带、发型蓬松自然；第2张为深蓝"
+  },
+  {
+   "page": 232,
+   "panel": "1",
+   "key": "p0232_1_1",
+   "file": "chars/heads/p0232_1_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝短发（齐耳或及肩），有明显侧分刘海+鬓角"
+  },
+  {
+   "page": 35,
+   "panel": "2",
+   "key": "p0035_2_1",
+   "file": "chars/heads/p0035_2_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝短发+双髻/发包造型（左侧可见发髻与耳饰"
+  },
+  {
+   "page": 110,
+   "panel": "5",
+   "key": "p0110_5_1",
+   "file": "chars/heads/p0110_5_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝短发+额前刘海+双髻/发包（左侧可见发髻"
+  },
+  {
+   "page": 219,
+   "panel": "1",
+   "key": "p0219_1_1",
+   "file": "chars/heads/p0219_1_1.jpg",
+   "votes": 2,
+   "basis": "第1张中右侧人物（A）为深蓝长发、无分缝、自然垂落肩部；第2"
+  },
+  {
+   "page": 77,
+   "panel": "1",
+   "key": "p0077_1_1",
+   "file": "chars/heads/p0077_1_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为蓝发高马尾/发髻（可见后脑勺束发），有明显鬓"
+  },
+  {
+   "page": 184,
+   "panel": "3",
+   "key": "p0184_3_1",
+   "file": "chars/heads/p0184_3_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝长发、无头带、侧脸/背影（发型结构不可辨"
+  },
+  {
+   "page": 265,
+   "panel": "4",
+   "key": "p0265_4_1",
+   "file": "chars/heads/p0265_4_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝短发（齐耳或及肩），有明显侧分刘海+鬓角"
+  },
+  {
+   "page": 66,
+   "panel": "4",
+   "key": "p0066_4_1",
+   "file": "chars/heads/p0066_4_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝短发+双髻/发包造型（左侧可见发髻与耳饰"
+  },
+  {
+   "page": 22,
+   "panel": "4",
+   "key": "p0022_4_1",
+   "file": "chars/heads/p0022_4_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝长发、无头带、发型蓬松自然；第2张为深蓝"
+  },
+  {
+   "page": 115,
+   "panel": "4",
+   "key": "p0115_4_1",
+   "file": "chars/heads/p0115_4_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为短发齐耳、无头带、侧分刘海；第2张为中长发、"
+  },
+  {
+   "page": 265,
+   "panel": "3",
+   "key": "p0265_3_7",
+   "file": "chars/heads/p0265_3_7.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为深蓝短发（齐耳/及颈），有明显侧分刘海与鬓角"
+  },
+  {
+   "page": 104,
+   "panel": "1",
+   "key": "p0104_1_1",
+   "file": "chars/heads/p0104_1_1.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为短发+双髻（两侧各一发髻），第2张为长直发+"
+  },
+  {
+   "page": 75,
+   "panel": "3",
+   "key": "p0075_3_5",
+   "file": "chars/heads/p0075_3_5.jpg",
+   "votes": 2,
+   "basis": "第1张中人物A为蓝发高马尾+双髻（或双辫）+额前短刘海；第2"
+  }
+ ]
+}

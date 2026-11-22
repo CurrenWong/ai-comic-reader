@@ -1,0 +1,62 @@
+# -*- coding: utf-8 -*-
+"""合并两次扫描结果，出最终人物页表 + 拼图。"""
+import json
+import os
+import sys
+
+from PIL import Image, ImageDraw
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAIRS = [('老君', ['named_老君.json', 'named_老君_b.json']),
+         ('清凝', ['named_清凝.json'])]
+
+
+def main():
+    report = []
+    for name, files in PAIRS:
+        hits = {}
+        for f in files:
+            p = os.path.join(ROOT, 'data', f)
+            if not os.path.exists(p):
+                continue
+            d = json.load(open(p, encoding='utf-8'))
+            for h in d.get('hits') or []:
+                # 同页多格保留得分高的
+                k = (h['page'], h['panel'])
+                if k not in hits or h['votes'] > hits[k]['votes']:
+                    hits[k] = h
+        pages = sorted({k[0] for k in hits})
+        # 台词证据页
+        hn = json.load(open(os.path.join(ROOT, 'data', 'head_names.json'), encoding='utf-8'))
+        alias = {'李清凝': '清凝'}
+        ev = sorted({v['page'] for v in hn.values() if alias.get(v['name'], v['name']) == name})
+        allp = sorted(set(pages) | set(ev))
+        report.append({'name': name, 'pages': allp, 'scan': pages, 'evidence': ev,
+                       'n_hits': len(hits)})
+        print('%s：扫描 %d 页 + 证据 %d 页 → 合计 %d 页' % (name, len(pages), len(ev), len(allp)))
+        print('   ', allp)
+
+        # 拼图
+        items = sorted(hits.values(), key=lambda h: h['page'])[:24]
+        cols, cw, chh = 6, 165, 185
+        rows = max(1, (len(items) + cols - 1) // cols)
+        sheet = Image.new('RGB', (cols * cw + 10, rows * (chh + 20) + 10), (252, 251, 248))
+        dr = ImageDraw.Draw(sheet)
+        for i, h in enumerate(items):
+            x, y = 6 + (i % cols) * cw, 6 + (i // cols) * (chh + 20)
+            fp = os.path.join(ROOT, h['file'])
+            if os.path.exists(fp):
+                im = Image.open(fp).convert('RGB')
+                im.thumbnail((cw - 8, chh - 6))
+                sheet.paste(im, (x, y))
+            dr.text((x + 2, y + chh), 'p%d' % h['page'], fill=(30, 30, 30))
+        out = os.path.join(ROOT, 'chars', 'final_%s.jpg' % name)
+        sheet.save(out, quality=90)
+        print('   ->', out, sheet.size)
+
+    json.dump(report, open(os.path.join(ROOT, 'data', 'final_persons.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
