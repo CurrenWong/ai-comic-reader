@@ -1,0 +1,523 @@
+{
+ "name": "玄离",
+ "rule": {
+  "must": [
+   "尖耳"
+  ],
+  "any": [
+   "紫色瞳孔",
+   "紫瞳",
+   "紫色眼",
+   "紫眼睛"
+  ],
+  "not": []
+ },
+ "hits": [
+  {
+   "page": 43,
+   "panel": "1",
+   "file": "chars/heads/p0043_1_1.jpg",
+   "desc": "黑色中长发，尖耳，紫色瞳孔，戴金色环形耳饰与双层红色颈圈",
+   "chapter": "〇四 玄离"
+  },
+  {
+   "page": 53,
+   "panel": "1",
+   "file": "chars/heads/p0053_1_1.jpg",
+   "desc": "黑色中长发，左耳有尖耳+金色角状饰物，紫色瞳孔，戴红色项链",
+   "chapter": "〇五 约定"
+  },
+  {
+   "page": 53,
+   "panel": "2",
+   "file": "chars/heads/p0053_2_1.jpg",
+   "desc": "深蓝灰色中短发，尖耳（精灵耳），紫色瞳孔，左耳戴环形耳饰，嘴角微张露尖牙",
+   "chapter": "〇五 约定"
+  },
+  {
+   "page": 85,
+   "panel": "4",
+   "file": "chars/heads/p0085_4_1.jpg",
+   "desc": "深灰中长发，尖耳精灵，紫瞳，面带微笑",
+   "chapter": "〇九 前行"
+  },
+  {
+   "page": 85,
+   "panel": "3",
+   "file": "chars/heads/p0085_3_2.jpg",
+   "desc": "黑色中长发，尖耳，紫瞳，表情惊讶，无明显配饰",
+   "chapter": "〇九 前行"
+  },
+  {
+   "page": 85,
+   "panel": "2",
+   "file": "chars/heads/p0085_2_3.jpg",
+   "desc": "黑中长发，尖耳明显，紫瞳，正视带笑，面部清晰",
+   "chapter": "〇九 前行"
+  },
+  {
+   "page": 88,
+   "panel": "3",
+   "file": "chars/heads/p0088_3_2.jpg",
+   "desc": "深蓝黑长发蓬松，尖耳，紫瞳，戴红色项链，张嘴笑",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 88,
+   "panel": "3",
+   "file": "chars/heads/p0088_3_4.jpg",
+   "desc": "深蓝黑短发，尖耳，左耳戴金色环形耳饰，侧脸朝右，紫瞳可见",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 88,
+   "panel": "3",
+   "file": "chars/heads/p0088_3_5.jpg",
+   "desc": "深蓝黑短发，尖耳，左耳戴金色环形耳饰，侧脸朝右，紫瞳清晰",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 88,
+   "panel": "5",
+   "file": "chars/heads/p0088_5_1.jpg",
+   "desc": "尖耳精灵侧脸，深蓝短发，紫色瞳孔，左耳戴环形耳饰",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 90,
+   "panel": "2",
+   "file": "chars/heads/p0090_2_2.jpg",
+   "desc": "短黑发+尖耳（精灵耳），紫瞳，侧脸，表情平静略带无奈",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 90,
+   "panel": "1",
+   "file": "chars/heads/p0090_1_1.jpg",
+   "desc": "深蓝黑色短发，尖耳，紫色瞳孔，戴红色绳结项链",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 92,
+   "panel": "1",
+   "file": "chars/heads/p0092_1_3.jpg",
+   "desc": "灰黑色蓬松短发，尖耳朵，紫瞳，咧嘴笑，戴红色项链",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 92,
+   "panel": "3",
+   "file": "chars/heads/p0092_3_2.jpg",
+   "desc": "深蓝灰短发，尖耳，紫色瞳孔，戴红色项链，面带微笑",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 93,
+   "panel": "2",
+   "file": "chars/heads/p0093_2_1.jpg",
+   "desc": "黑色中长发，尖耳，紫色瞳孔，戴红色项链",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 92,
+   "panel": "2",
+   "file": "chars/heads/p0092_2_5.jpg",
+   "desc": "深灰黑色中长发，尖耳，紫色瞳孔，面带微笑，戴红色细绳项链（颈部可见）",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 93,
+   "panel": "3",
+   "file": "chars/heads/p0093_3_1.jpg",
+   "desc": "深灰蓝短发，尖耳，紫瞳",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 97,
+   "panel": "2",
+   "file": "chars/heads/p0097_2_3.jpg",
+   "desc": "黑卷发及肩，尖耳，紫瞳，戴红绳项链，微笑",
+   "chapter": "一一 强人"
+  },
+  {
+   "page": 98,
+   "panel": "2",
+   "file": "chars/heads/p0098_2_1.jpg",
+   "desc": "中长黑发，紫色瞳孔，尖耳，左耳戴金色圆环耳饰",
+   "chapter": "一一 强人"
+  },
+  {
+   "page": 98,
+   "panel": "3",
+   "file": "chars/heads/p0098_3_2.jpg",
+   "desc": "深灰黑色中长发，尖耳，紫色瞳孔，佩戴红色多层项链，表情惊讶",
+   "chapter": "一一 强人"
+  },
+  {
+   "page": 100,
+   "panel": "3",
+   "file": "chars/heads/p0100_3_1.jpg",
+   "desc": "深灰蓝长发，紫色瞳孔，尖耳，戴红绳项链",
+   "chapter": "一一 强人"
+  },
+  {
+   "page": 102,
+   "panel": "2",
+   "file": "chars/heads/p0102_2_3.jpg",
+   "desc": "长黑发，紫瞳，尖耳（非人类特征），右脸颊有汗珠",
+   "chapter": "一一 强人"
+  },
+  {
+   "page": 103,
+   "panel": "1",
+   "file": "chars/heads/p0103_1_3.jpg",
+   "desc": "深灰黑色短发，头顶戴黄色小冠（似鸟形），尖耳，紫瞳，额前有刘海",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 106,
+   "panel": "3",
+   "file": "chars/heads/p0106_3_3.jpg",
+   "desc": "深灰黑色中长发，尖耳（精灵耳），紫色瞳孔，戴红色多层项链",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 115,
+   "panel": "2",
+   "file": "chars/heads/p0115_2_4.jpg",
+   "desc": "深蓝黑短发双马尾，尖耳，大眼，深紫瞳，带疑问表情",
+   "chapter": "一三 伤者"
+  },
+  {
+   "page": 114,
+   "panel": "3",
+   "file": "chars/heads/p0114_3_2.jpg",
+   "desc": "深蓝黑短发，尖耳（非人特征），浅灰/淡紫瞳，额前碎发，正脸微侧望向右方",
+   "chapter": "一三 伤者"
+  },
+  {
+   "page": 130,
+   "panel": "4",
+   "file": "chars/heads/p0130_4_2.jpg",
+   "desc": "深灰短发，尖耳，紫瞳，戴细框眼镜",
+   "chapter": "一五 谈心"
+  },
+  {
+   "page": 136,
+   "panel": "4",
+   "file": "chars/heads/p0136_4_2.jpg",
+   "desc": "灰蓝色短发，尖耳（精灵耳），紫色瞳孔，面带微笑，右耳戴环形耳饰",
+   "chapter": "一五 谈心"
+  },
+  {
+   "page": 136,
+   "panel": "3",
+   "file": "chars/heads/p0136_3_3.jpg",
+   "desc": "灰蓝短发，尖耳（精灵特征）；紫瞳；侧脸可见",
+   "chapter": "一五 谈心"
+  },
+  {
+   "page": 138,
+   "panel": "3",
+   "file": "chars/heads/p0138_3_1.jpg",
+   "desc": "灰蓝短发，尖耳，紫色瞳孔，眯眼带怒意",
+   "chapter": "一五 谈心"
+  },
+  {
+   "page": 152,
+   "panel": "1",
+   "file": "chars/heads/p0152_1_1.jpg",
+   "desc": "深灰蓝色中长发，尖耳，紫色瞳孔，戴金色环形耳饰与红色多层项链，面带微笑",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 151,
+   "panel": "3",
+   "file": "chars/heads/p0151_3_1.jpg",
+   "desc": "灰黑色中长发，尖耳，紫色瞳孔，戴红色双层项链",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 153,
+   "panel": "1",
+   "file": "chars/heads/p0153_1_1.jpg",
+   "desc": "深灰蓝色长发凌乱飞扬，紫色瞳孔，尖耳，左耳戴金色环形耳饰，颈间系红绳；表情狰狞带笑，侧脸朝右",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 154,
+   "panel": "3",
+   "file": "chars/heads/p0154_3_4.jpg",
+   "desc": "深灰中长发，紫瞳，尖耳，戴金色圆环耳饰，正面特写，表情惊讶",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 156,
+   "panel": "3",
+   "file": "chars/heads/p0156_3_3.jpg",
+   "desc": "深灰/黑短发，尖耳（精灵耳），紫色瞳孔，表情沮丧",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 156,
+   "panel": "5",
+   "file": "chars/heads/p0156_5_1.jpg",
+   "desc": "深蓝灰短发，尖耳，紫瞳，表情沮丧",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 156,
+   "panel": "2",
+   "file": "chars/heads/p0156_2_2.jpg",
+   "desc": "黑长发、左眼戴黑色眼罩、紫瞳、嘴角带血笑，尖耳",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 156,
+   "panel": "2",
+   "file": "chars/heads/p0156_2_4.jpg",
+   "desc": "蓝黑短发凌乱，尖耳，紫瞳，皱眉不满，小脸",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 157,
+   "panel": "7",
+   "file": "chars/heads/p0157_7_1.jpg",
+   "desc": "深灰蓝色长发，尖耳，紫色瞳孔，戴金色耳环与红色颈饰",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 158,
+   "panel": "1",
+   "file": "chars/heads/p0158_1_1.jpg",
+   "desc": "灰蓝短发，尖耳，紫色瞳孔，戴红色多层项链",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 157,
+   "panel": "4",
+   "file": "chars/heads/p0157_4_7.jpg",
+   "desc": "灰黑长发、尖耳、紫瞳、金色环形耳饰、红绳挂饰，特写侧脸",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 158,
+   "panel": "3",
+   "file": "chars/heads/p0158_3_3.jpg",
+   "desc": "黑短发微翘，紫色瞳孔，尖耳（非人类特征），表情略呆滞",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 159,
+   "panel": "1",
+   "file": "chars/heads/p0159_1_3.jpg",
+   "desc": "深灰蓝中长发，尖耳，紫色瞳孔，表情疲惫",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 171,
+   "panel": "1",
+   "file": "chars/heads/p0171_1_1.jpg",
+   "desc": "深灰蓝中长发，头顶有浅棕丸子头+三道波浪线（表示困倦），尖耳，紫瞳，戴红绳项链",
+   "chapter": "一九 问答"
+  },
+  {
+   "page": 170,
+   "panel": "4",
+   "file": "chars/heads/p0170_4_1.jpg",
+   "desc": "黑色短发微卷，尖耳，紫瞳，戴细金链项链",
+   "chapter": "一九 问答"
+  },
+  {
+   "page": 176,
+   "panel": "1",
+   "file": "chars/heads/p0176_1_2.jpg",
+   "desc": "深灰黑色短发，尖耳（精灵耳），紫色瞳孔，左耳戴小环形耳饰",
+   "chapter": "二〇 刀下"
+  },
+  {
+   "page": 178,
+   "panel": "4",
+   "file": "chars/heads/p0178_4_1.jpg",
+   "desc": "深灰蓝短发，紫色瞳孔，尖耳，面带夸张笑容",
+   "chapter": "二〇 刀下"
+  },
+  {
+   "page": 178,
+   "panel": "3",
+   "file": "chars/heads/p0178_3_4.jpg",
+   "desc": "深灰/蓝黑短发，尖耳，紫瞳，咧嘴笑露齿，表情夸张",
+   "chapter": "二〇 刀下"
+  },
+  {
+   "page": 180,
+   "panel": "4",
+   "file": "chars/heads/p0180_4_1.jpg",
+   "desc": "深蓝短发，尖耳，紫瞳，戴红色项圈",
+   "chapter": "二一 山林"
+  },
+  {
+   "page": 181,
+   "panel": "3",
+   "file": "chars/heads/p0181_3_2.jpg",
+   "desc": "深蓝/黑长发及肩，尖耳，紫瞳，戴红色绳结项链",
+   "chapter": "二一 山林"
+  },
+  {
+   "page": 187,
+   "panel": "3",
+   "file": "chars/heads/p0187_3_2.jpg",
+   "desc": "深灰黑色中长发，尖耳，紫瞳，正面略侧视，无配饰",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 187,
+   "panel": "2",
+   "file": "chars/heads/p0187_2_5.jpg",
+   "desc": "黑长发，紫瞳，尖耳，正视前方，表情冷峻",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 190,
+   "panel": "2",
+   "file": "chars/heads/p0190_2_2.jpg",
+   "desc": "深灰蓝中长发，尖耳，紫瞳，侧脸带惊讶表情",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 190,
+   "panel": "4",
+   "file": "chars/heads/p0190_4_1.jpg",
+   "desc": "深灰蓝短发，紫色瞳孔，尖耳，侧脸带惊讶表情",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 193,
+   "panel": "3",
+   "file": "chars/heads/p0193_3_3.jpg",
+   "desc": "深蓝中长发，尖耳，紫瞳，戴红色项链，手持细长物（似笔）",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 193,
+   "panel": "4",
+   "file": "chars/heads/p0193_4_3.jpg",
+   "desc": "黑短发带尖耳，紫瞳，咧嘴笑，戴红绳项链，正面略偏侧",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 201,
+   "panel": "3",
+   "file": "chars/heads/p0201_3_1.jpg",
+   "desc": "深蓝紫色短发，尖耳，紫瞳",
+   "chapter": "二三 归镇"
+  },
+  {
+   "page": 208,
+   "panel": "1",
+   "file": "chars/heads/p0208_1_2.jpg",
+   "desc": "深蓝黑色蓬松中长发，尖耳，左耳戴金色圆环耳饰；侧脸低头，紫瞳，嘴角微扬",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 214,
+   "panel": "4",
+   "file": "chars/heads/p0214_4_2.jpg",
+   "desc": "深蓝/黑长发，尖耳，紫色瞳孔，额前有碎发，表情夸张张嘴笑",
+   "chapter": "二五 北河"
+  },
+  {
+   "page": 214,
+   "panel": "3",
+   "file": "chars/heads/p0214_3_2.jpg",
+   "desc": "中长黑发带灰蓝挑染，尖耳，紫瞳，张嘴露尖牙，戴红色细绳项链",
+   "chapter": "二五 北河"
+  },
+  {
+   "page": 261,
+   "panel": "3",
+   "file": "chars/heads/p0261_3_1.jpg",
+   "desc": "深蓝灰长发，尖耳，紫色瞳孔，侧脸，有红色细绳挂饰",
+   "chapter": "三〇 刺客"
+  },
+  {
+   "page": 261,
+   "panel": "4",
+   "file": "chars/heads/p0261_4_1.jpg",
+   "desc": "深蓝灰长发及肩，尖耳，紫瞳，左耳戴环，嘴边有枯草状物（疑似妖精特征）",
+   "chapter": "三〇 刺客"
+  },
+  {
+   "page": 262,
+   "panel": "1",
+   "file": "chars/heads/p0262_1_1.jpg",
+   "desc": "灰黑中长发，尖耳，紫瞳，戴红色项链",
+   "chapter": "三〇 刺客"
+  },
+  {
+   "page": 261,
+   "panel": "2",
+   "file": "chars/heads/p0261_2_9.jpg",
+   "desc": "黑长发微卷，尖耳，紫瞳，左耳金环，口中叼草茎",
+   "chapter": "三〇 刺客"
+  },
+  {
+   "page": 547,
+   "panel": "2",
+   "file": "chars/heads/p0547_2_1.jpg",
+   "desc": "深灰蓝长发，紫色瞳孔，尖耳，金色环形耳饰，额前有星形闪光特效",
+   "chapter": "五七 何从"
+  },
+  {
+   "page": 800,
+   "panel": "4",
+   "file": "chars/heads/p0800_4_2.jpg",
+   "desc": "深蓝色长发扎马尾，尖耳，白皙皮肤，淡紫色眼影，表情严肃",
+   "chapter": "七九 与会"
+  }
+ ],
+ "pages": [
+  43,
+  53,
+  85,
+  88,
+  90,
+  92,
+  93,
+  97,
+  98,
+  100,
+  102,
+  103,
+  106,
+  114,
+  115,
+  130,
+  136,
+  138,
+  151,
+  152,
+  153,
+  154,
+  156,
+  157,
+  158,
+  159,
+  170,
+  171,
+  176,
+  178,
+  180,
+  181,
+  187,
+  190,
+  193,
+  201,
+  208,
+  214,
+  261,
+  262,
+  547,
+  800
+ ]
+}

@@ -9,7 +9,8 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAIRS = [('老君', ['named_老君.json', 'named_老君_b.json']),
          ('清凝', ['named_清凝.json']),
-         ('无限', ['named_无限.json'])]
+         ('无限', ['named_无限.json']),
+         ('玄离', ['named_玄离.json'])]
 
 
 def main():
