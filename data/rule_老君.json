@@ -1,0 +1,400 @@
+{
+ "name": "老君",
+ "rule": {
+  "must": [
+   "深蓝"
+  ],
+  "any": [
+   "大圆",
+   "大圆环",
+   "圆形耳环"
+  ],
+  "not": []
+ },
+ "hits": [
+  {
+   "page": 24,
+   "panel": "3",
+   "file": "chars/heads/p0024_3_1.jpg",
+   "desc": "深蓝色短发，侧脸，戴大圆形蓝色耳环，浅肤色",
+   "chapter": "〇二 老君"
+  },
+  {
+   "page": 25,
+   "panel": "3",
+   "file": "chars/heads/p0025_3_2.jpg",
+   "desc": "深蓝色长发侧脸，戴大圆形蓝色耳饰，浅色瞳孔",
+   "chapter": "〇二 老君"
+  },
+  {
+   "page": 26,
+   "panel": "3",
+   "file": "chars/heads/p0026_3_1.jpg",
+   "desc": "深蓝色中长发，额前有白色发带，蓝瞳, 右耳戴蓝色大圆环耳饰",
+   "chapter": "〇二 老君"
+  },
+  {
+   "page": 26,
+   "panel": "3",
+   "file": "chars/heads/p0026_3_2.jpg",
+   "desc": "深蓝色长发扎低马尾（发尾用白布条束起），侧脸可见右耳戴同款蓝色大圆环耳饰，蓝瞳（闭眼或低垂）",
+   "chapter": "〇二 老君"
+  },
+  {
+   "page": 32,
+   "panel": "1",
+   "file": "chars/heads/p0032_1_2.jpg",
+   "desc": "深蓝色中长发，额前有白色发带，大圆眼蓝瞳",
+   "chapter": "〇三 暂别"
+  },
+  {
+   "page": 78,
+   "panel": "3",
+   "file": "chars/heads/p0078_3_2.jpg",
+   "desc": "深蓝色长发垂肩，戴大圆形蓝色耳环，浅色眼眸，侧脸俯视",
+   "chapter": "〇八 拜师"
+  },
+  {
+   "page": 85,
+   "panel": "3",
+   "file": "chars/heads/p0085_3_1.jpg",
+   "desc": "深蓝色短发，侧脸，戴大圆形蓝色耳环，肤色偏黄",
+   "chapter": "〇九 前行"
+  },
+  {
+   "page": 88,
+   "panel": "2",
+   "file": "chars/heads/p0088_2_1.jpg",
+   "desc": "深蓝色中长发，额前有黑色发带，紫色瞳孔，戴大号蓝色圆形耳环，侧脸望向左下方",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 90,
+   "panel": "3",
+   "file": "chars/heads/p0090_3_2.jpg",
+   "desc": "深蓝色中长发，额前有横纹装饰带，蓝瞳，戴大圆形蓝耳环",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 91,
+   "panel": "6",
+   "file": "chars/heads/p0091_6_1.jpg",
+   "desc": "深蓝色长发，侧脸，戴大圆形蓝色耳环，浅色瞳孔",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 92,
+   "panel": "1",
+   "file": "chars/heads/p0092_1_1.jpg",
+   "desc": "深蓝色中长发，齐刘海，蓝瞳，戴大圆形蓝色耳环",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 99,
+   "panel": "1",
+   "file": "chars/heads/p0099_1_2.jpg",
+   "desc": "深蓝色短发齐肩，侧脸，戴大圆形蓝色耳环，浅色瞳孔",
+   "chapter": "一一 强人"
+  },
+  {
+   "page": 103,
+   "panel": "3",
+   "file": "chars/heads/p0103_3_2.jpg",
+   "desc": "深蓝色中长发，闭眼，蓝瞳，戴大圆形蓝色耳环",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 103,
+   "panel": "3",
+   "file": "chars/heads/p0103_3_3.jpg",
+   "desc": "深蓝色中长发，额前有黑色束发带，蓝瞳，戴大圆形蓝色耳环",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 104,
+   "panel": "4",
+   "file": "chars/heads/p0104_4_2.jpg",
+   "desc": "深蓝色中长发，额前有黑色发带，蓝瞳，戴大圆形蓝色耳环",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 104,
+   "panel": "3",
+   "file": "chars/heads/p0104_3_2.jpg",
+   "desc": "深蓝色短发，闭眼，戴大圆形蓝色耳环",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 108,
+   "panel": "4",
+   "file": "chars/heads/p0108_4_2.jpg",
+   "desc": "深蓝色短发，额前有白色发带，蓝色瞳孔，正脸微俯视，戴大圆形蓝色耳饰",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 118,
+   "panel": "3",
+   "file": "chars/heads/p0118_3_2.jpg",
+   "desc": "深蓝色中长发，侧分，后扎低马尾并以黄绿相间绳结束发；左耳戴大型深蓝色圆形耳环；侧脸可见浅黄绿色皮肤与闭合眼睑，瞳色不可辨",
+   "chapter": "一三 伤者"
+  },
+  {
+   "page": 125,
+   "panel": "4",
+   "file": "chars/heads/p0125_4_1.jpg",
+   "desc": "蓝黑色中长发，额前有白色束发带，深蓝色瞳孔，耳垂挂蓝色大圆环耳饰",
+   "chapter": "一四 上天"
+  },
+  {
+   "page": 125,
+   "panel": "4",
+   "file": "chars/heads/p0125_4_4.jpg",
+   "desc": "蓝黑色中长发，额前有白色束发带，深蓝色瞳孔，耳垂挂蓝色大圆环耳饰（与第一人相同角色）",
+   "chapter": "一四 上天"
+  },
+  {
+   "page": 130,
+   "panel": "4",
+   "file": "chars/heads/p0130_4_3.jpg",
+   "desc": "深蓝短发，侧脸，戴圆形耳环，浅色瞳（部分遮挡）",
+   "chapter": "一五 谈心"
+  },
+  {
+   "page": 134,
+   "panel": "1",
+   "file": "chars/heads/p0134_1_2.jpg",
+   "desc": "深蓝色中长发，额前有白色发带，正脸微侧，蓝瞳，左耳戴大圆形蓝色耳饰",
+   "chapter": "一五 谈心"
+  },
+  {
+   "page": 146,
+   "panel": "5",
+   "file": "chars/heads/p0146_5_2.jpg",
+   "desc": "深蓝色长发，覆盖额头，侧脸低头微笑，戴大圆形蓝色耳饰",
+   "chapter": "一六 登月"
+  },
+  {
+   "page": 148,
+   "panel": "3",
+   "file": "chars/heads/p0148_3_2.jpg",
+   "desc": "深蓝色短发，额前有细带状头饰（类似发箍），左耳戴大圆形深蓝耳环；浅绿色皮肤，蓝灰色瞳孔",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 149,
+   "panel": "5",
+   "file": "chars/heads/p0149_5_3.jpg",
+   "desc": "深蓝色中长发，额前有白色横带（类似束发带），戴大圆形蓝色耳环；浅黄皮肤，细长眼，神情淡漠",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 149,
+   "panel": "4",
+   "file": "chars/heads/p0149_4_3.jpg",
+   "desc": "深蓝色中长发，额前有白色束发带，浅肤色，大而圆的深蓝瞳孔，佩戴蓝色大圆环耳饰",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 158,
+   "panel": "1",
+   "file": "chars/heads/p0158_1_2.jpg",
+   "desc": "深蓝色中长发，侧脸，戴大圆形蓝色耳环",
+   "chapter": "一七 袭击"
+  },
+  {
+   "page": 163,
+   "panel": "3",
+   "file": "chars/heads/p0163_3_2.jpg",
+   "desc": "深蓝中长发，额前有黑色束发带，蓝瞳，正面微侧，耳垂戴蓝色大圆环耳饰",
+   "chapter": "一八 小花"
+  },
+  {
+   "page": 164,
+   "panel": "4",
+   "file": "chars/heads/p0164_4_2.jpg",
+   "desc": "深蓝中长发，蓝瞳，戴大圆形蓝色耳饰，侧脸微笑",
+   "chapter": "一八 小花"
+  },
+  {
+   "page": 164,
+   "panel": "4",
+   "file": "chars/heads/p0164_4_3.jpg",
+   "desc": "深蓝长发微乱，蓝瞳，额前有黑色发带，戴大圆形蓝色耳饰，侧脸带浅笑",
+   "chapter": "一八 小花"
+  },
+  {
+   "page": 168,
+   "panel": "4",
+   "file": "chars/heads/p0168_4_1.jpg",
+   "desc": "深蓝色中短发，额前有黑色发带，佩戴大圆形蓝色耳环，闭眼微笑",
+   "chapter": "一九 问答"
+  },
+  {
+   "page": 168,
+   "panel": "4",
+   "file": "chars/heads/p0168_4_2.jpg",
+   "desc": "深蓝色中短发，侧脸可见黑色发带与大圆形蓝色耳环，嘴角微扬",
+   "chapter": "一九 问答"
+  },
+  {
+   "page": 179,
+   "panel": "2",
+   "file": "chars/heads/p0179_2_1.jpg",
+   "desc": "深蓝色中长发，侧脸，戴细框眼镜，左耳有大圆形蓝色耳饰，肤色浅灰",
+   "chapter": "二〇 刀下"
+  },
+  {
+   "page": 181,
+   "panel": "5",
+   "file": "chars/heads/p0181_5_2.jpg",
+   "desc": "深蓝色中长发，侧脸，戴大圆形蓝色耳环，浅色瞳孔",
+   "chapter": "二一 山林"
+  },
+  {
+   "page": 190,
+   "panel": "2",
+   "file": "chars/heads/p0190_2_3.jpg",
+   "desc": "深蓝短发，戴大圆形蓝色耳环，侧脸微笑",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 190,
+   "panel": "4",
+   "file": "chars/heads/p0190_4_2.jpg",
+   "desc": "深蓝色中长发，戴大圆形蓝色耳环，侧脸微笑",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 206,
+   "panel": "1",
+   "file": "chars/heads/p0206_1_2.jpg",
+   "desc": "深蓝色长直发，侧脸，戴大圆形蓝色耳环，浅色瞳孔",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 208,
+   "panel": "3",
+   "file": "chars/heads/p0208_3_1.jpg",
+   "desc": "深蓝长发及肩，侧脸，浅蓝瞳，戴大圆形蓝色耳环",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 233,
+   "panel": "3",
+   "file": "chars/heads/p0233_3_3.jpg",
+   "desc": "深蓝短发带尖耳（精灵耳），大圆眼黑瞳，戴红色项链",
+   "chapter": "二七 喜事"
+  },
+  {
+   "page": 235,
+   "panel": "3",
+   "file": "chars/heads/p0235_3_3.jpg",
+   "desc": "深蓝色中长发，额前有白带饰，蓝瞳，戴大圆耳环，双手捧碗",
+   "chapter": "二七 喜事"
+  },
+  {
+   "page": 236,
+   "panel": "2",
+   "file": "chars/heads/p0236_2_5.jpg",
+   "desc": "深蓝中长发微卷，垂肩，黑瞳，戴蓝色大圆环耳饰",
+   "chapter": "二七 喜事"
+  },
+  {
+   "page": 236,
+   "panel": "5",
+   "file": "chars/heads/p0236_5_1.jpg",
+   "desc": "深蓝色长发，侧脸，戴大圆环耳饰，浅色瞳孔",
+   "chapter": "二七 喜事"
+  },
+  {
+   "page": 261,
+   "panel": "4",
+   "file": "chars/heads/p0261_4_2.jpg",
+   "desc": "深蓝色中长发，额前有白色束发带，浅灰瞳，戴大圆环耳饰",
+   "chapter": "三〇 刺客"
+  },
+  {
+   "page": 262,
+   "panel": "1",
+   "file": "chars/heads/p0262_1_2.jpg",
+   "desc": "深蓝长发侧脸，戴大圆环耳饰，浅色瞳（侧视）",
+   "chapter": "三〇 刺客"
+  },
+  {
+   "page": 546,
+   "panel": "1",
+   "file": "chars/heads/p0546_1_1.jpg",
+   "desc": "中长深蓝黑色微卷发，侧脸，浅棕色瞳孔，佩戴大号蓝色圆形耳环",
+   "chapter": "五七 何从"
+  },
+  {
+   "page": 774,
+   "panel": "4",
+   "file": "chars/heads/p0774_4_2.jpg",
+   "desc": "深蓝长发+侧脸+大圆形蓝色耳环",
+   "chapter": "七七 要戒"
+  },
+  {
+   "page": 776,
+   "panel": "3",
+   "file": "chars/heads/p0776_3_2.jpg",
+   "desc": "深蓝色中长发，蓝瞳，侧脸带笑，左耳戴大圆形蓝色耳环",
+   "chapter": "七七 要戒"
+  },
+  {
+   "page": 776,
+   "panel": "1",
+   "file": "chars/heads/p0776_1_2.jpg",
+   "desc": "深蓝色中长发侧分，戴大圆形蓝色耳环，侧脸，浅色瞳（细节模糊）",
+   "chapter": "七七 要戒"
+  },
+  {
+   "page": 777,
+   "panel": "1",
+   "file": "chars/heads/p0777_1_2.jpg",
+   "desc": "深蓝色长发及肩，侧脸微笑，戴大圆形蓝色耳环，无明显瞳色（侧视）",
+   "chapter": "七七 要戒"
+  }
+ ],
+ "pages": [
+  24,
+  25,
+  26,
+  32,
+  78,
+  85,
+  88,
+  90,
+  91,
+  92,
+  99,
+  103,
+  104,
+  108,
+  118,
+  125,
+  130,
+  134,
+  146,
+  148,
+  149,
+  158,
+  163,
+  164,
+  168,
+  179,
+  181,
+  190,
+  206,
+  208,
+  233,
+  235,
+  236,
+  261,
+  262,
+  546,
+  774,
+  776,
+  777
+ ]
+}

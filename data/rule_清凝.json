@@ -1,0 +1,476 @@
+{
+ "name": "清凝",
+ "rule": {
+  "must": [
+   "黑"
+  ],
+  "any": [
+   "蓝绿",
+   "青蓝",
+   "浅蓝绿",
+   "大蓝眼",
+   "蓝绿色瞳"
+  ],
+  "not": [
+   "豹",
+   "挑染",
+   "兽",
+   "额"
+  ]
+ },
+ "hits": [
+  {
+   "page": 11,
+   "panel": "1",
+   "file": "chars/heads/p0011_1_2.jpg",
+   "desc": "齐刘海及肩黑发，蓝绿色大眼，无配饰",
+   "chapter": "〇一 清凝"
+  },
+  {
+   "page": 22,
+   "panel": "5",
+   "file": "chars/heads/p0022_5_1.jpg",
+   "desc": "齐刘海短黑发，两侧有小发髻/发绳装饰，蓝绿色大眼睛，无其他显著配饰",
+   "chapter": "〇二 老君"
+  },
+  {
+   "page": 22,
+   "panel": "4",
+   "file": "chars/heads/p0022_4_2.jpg",
+   "desc": "黑色齐刘海短发，浅蓝绿色大眼睛，张嘴惊讶表情，无配饰",
+   "chapter": "〇二 老君"
+  },
+  {
+   "page": 22,
+   "panel": "3",
+   "file": "chars/heads/p0022_3_4.jpg",
+   "desc": "黑色齐刘海中长发，右侧有浅绿发饰，大而明亮的蓝绿色瞳孔，正面偏右视角",
+   "chapter": "〇二 老君"
+  },
+  {
+   "page": 27,
+   "panel": "1",
+   "file": "chars/heads/p0027_1_1.jpg",
+   "desc": "深灰黑色中长发，扎低马尾并用浅灰发圈固定；侧脸，浅蓝绿色瞳孔；无其他显著配饰",
+   "chapter": "〇二 老君"
+  },
+  {
+   "page": 30,
+   "panel": "3",
+   "file": "chars/heads/p0030_3_1.jpg",
+   "desc": "黑色齐肩短发，双马尾，蓝绿色大眼睛，无配饰",
+   "chapter": "〇三 暂别"
+  },
+  {
+   "page": 40,
+   "panel": "4",
+   "file": "chars/heads/p0040_4_1.jpg",
+   "desc": "齐肩短发，深棕黑色，双马尾扎起；蓝绿色大眼睛，无明显配饰",
+   "chapter": "〇四 玄离"
+  },
+  {
+   "page": 52,
+   "panel": "3",
+   "file": "chars/heads/p0052_3_1.jpg",
+   "desc": "黑色卷发，蓝绿色大眼睛，无配饰",
+   "chapter": "〇五 约定"
+  },
+  {
+   "page": 52,
+   "panel": "2",
+   "file": "chars/heads/p0052_2_7.jpg",
+   "desc": "黑卷发两侧垂落，超大蓝绿色瞳孔（特写），无其他面部细节，表情震惊",
+   "chapter": "〇五 约定"
+  },
+  {
+   "page": 57,
+   "panel": "4",
+   "file": "chars/heads/p0057_4_1.jpg",
+   "desc": "黑发盘髻，蓝绿色发带束发，明亮蓝色大眼，张嘴笑；正面近景",
+   "chapter": "〇六 日常"
+  },
+  {
+   "page": 57,
+   "panel": "3",
+   "file": "chars/heads/p0057_3_8.jpg",
+   "desc": "齐刘海卷发黑发，双马尾蓝带，大蓝眼，少女正面笑颜",
+   "chapter": "〇六 日常"
+  },
+  {
+   "page": 59,
+   "panel": "2",
+   "file": "chars/heads/p0059_2_1.jpg",
+   "desc": "双髻黑发，蓝绿色丝带束发，蓝瞳，张嘴笑，侧脸朝右",
+   "chapter": "〇六 日常"
+  },
+  {
+   "page": 59,
+   "panel": "2",
+   "file": "chars/heads/p0059_2_4.jpg",
+   "desc": "双髻黑发，蓝绿色丝带束发，背影，仅见后脑与发髻轮廓",
+   "chapter": "〇六 日常"
+  },
+  {
+   "page": 88,
+   "panel": "4",
+   "file": "chars/heads/p0088_4_1.jpg",
+   "desc": "黑色短发扎低马尾，发尾用蓝绿色发圈束起；侧脸，睁大眼睛，瞳色浅（近白），无明显配饰",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 88,
+   "panel": "5",
+   "file": "chars/heads/p0088_5_3.jpg",
+   "desc": "正面惊讶表情女孩，黑发双髻，蓝绿色大眼睛，无明显配饰",
+   "chapter": "一〇 罗城"
+  },
+  {
+   "page": 100,
+   "panel": "2",
+   "file": "chars/heads/p0100_2_2.jpg",
+   "desc": "黑色短发扎低马尾，浅蓝绿色大眼睛",
+   "chapter": "一一 强人"
+  },
+  {
+   "page": 103,
+   "panel": "1",
+   "file": "chars/heads/p0103_1_1.jpg",
+   "desc": "黑发低马尾，蓝绿色发绳，侧脸，深色瞳孔",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 106,
+   "panel": "3",
+   "file": "chars/heads/p0106_3_1.jpg",
+   "desc": "黑色短卷发，齐刘海，蓝绿色大眼睛，无配饰",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 106,
+   "panel": "3",
+   "file": "chars/heads/p0106_3_4.jpg",
+   "desc": "黑色中长发，齐刘海，蓝绿色大眼睛，右侧发髻用青色布带束起（特写）",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 107,
+   "panel": "1",
+   "file": "chars/heads/p0107_1_5.jpg",
+   "desc": "黑色长发垂至肩下，右侧发髻用青蓝色布带束起，侧脸轮廓清晰，耳垂可见，无耳饰",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 107,
+   "panel": "4",
+   "file": "chars/heads/p0107_4_1.jpg",
+   "desc": "黑色短卷发，蓝绿色大眼睛，无配饰",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 108,
+   "panel": "5",
+   "file": "chars/heads/p0108_5_1.jpg",
+   "desc": "黑色长发扎成低丸子头，用青蓝色发带束起；齐刘海；大而圆的亮蓝色瞳孔；表情略显惊讶或困惑",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 108,
+   "panel": "4",
+   "file": "chars/heads/p0108_4_1.jpg",
+   "desc": "黑短发双马尾，发绳为青绿色，蓝绿色瞳孔，侧脸仰视",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 108,
+   "panel": "4",
+   "file": "chars/heads/p0108_4_3.jpg",
+   "desc": "黑短发齐刘海，双马尾（左侧可见青绿发绳），蓝绿色大眼，正面特写，表情凝重",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 110,
+   "panel": "3",
+   "file": "chars/heads/p0110_3_1.jpg",
+   "desc": "黑色长发扎双马尾（右侧可见蓝色发带），蓝绿色大眼睛，张嘴惊呼状",
+   "chapter": "一二 医者"
+  },
+  {
+   "page": 123,
+   "panel": "4",
+   "file": "chars/heads/p0123_4_1.jpg",
+   "desc": "黑色长发，蓝绿色大眼睛，侧脸，无配饰",
+   "chapter": "一四 上天"
+  },
+  {
+   "page": 126,
+   "panel": "4",
+   "file": "chars/heads/p0126_4_1.jpg",
+   "desc": "黑短发双马尾，蓝绿色大眼睛，无配饰",
+   "chapter": "一四 上天"
+  },
+  {
+   "page": 126,
+   "panel": "3",
+   "file": "chars/heads/p0126_3_4.jpg",
+   "desc": "黑发齐刘海，双马尾，大而圆的青蓝色瞳孔，张嘴惊讶状，无明显配饰",
+   "chapter": "一四 上天"
+  },
+  {
+   "page": 168,
+   "panel": "1",
+   "file": "chars/heads/p0168_1_1.jpg",
+   "desc": "齐刘海中长黑发，浅蓝绿色大眼睛，无配饰",
+   "chapter": "一九 问答"
+  },
+  {
+   "page": 169,
+   "panel": "4",
+   "file": "chars/heads/p0169_4_1.jpg",
+   "desc": "黑色短发，双髻用白色发饰固定，侧脸，浅蓝绿色瞳孔",
+   "chapter": "一九 问答"
+  },
+  {
+   "page": 182,
+   "panel": "4",
+   "file": "chars/heads/p0182_4_1.jpg",
+   "desc": "黑色长发，高马尾用蓝绿色发带束起，侧脸，闭眼吹笛，无明显瞳色可见",
+   "chapter": "二一 山林"
+  },
+  {
+   "page": 193,
+   "panel": "3",
+   "file": "chars/heads/p0193_3_1.jpg",
+   "desc": "黑短发齐刘海，蓝绿色大眼睛，无配饰",
+   "chapter": "二二 治否"
+  },
+  {
+   "page": 205,
+   "panel": "3",
+   "file": "chars/heads/p0205_3_1.jpg",
+   "desc": "黑色短发，蓝绿色瞳孔，戴浅蓝耳饰",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 205,
+   "panel": "3",
+   "file": "chars/heads/p0205_3_4.jpg",
+   "desc": "黑色齐刘海中长发，大而圆的蓝绿色瞳孔，戴青绿色耳坠",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 206,
+   "panel": "5",
+   "file": "chars/heads/p0206_5_1.jpg",
+   "desc": "黑色短发双髻，蓝绿色瞳孔，左耳戴浅蓝蝴蝶结耳饰",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 206,
+   "panel": "3",
+   "file": "chars/heads/p0206_3_2.jpg",
+   "desc": "黑发双髻（一侧可见），浅蓝绿色大眼睛，惊讶表情，穿浅色衣领+青绿围巾",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 206,
+   "panel": "3",
+   "file": "chars/heads/p0206_3_4.jpg",
+   "desc": "黑发双髻（两侧各一），浅蓝绿色眼，张嘴惊讶，戴青色耳饰",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 209,
+   "panel": "6",
+   "file": "chars/heads/p0209_6_1.jpg",
+   "desc": "黑色短发齐刘海，蓝绿色大眼睛，无配饰",
+   "chapter": "二四 读书"
+  },
+  {
+   "page": 215,
+   "panel": "1",
+   "file": "chars/heads/p0215_1_2.jpg",
+   "desc": "深灰黑色齐肩短发，侧脸，单眼可见为浅蓝绿色竖瞳，眼角有泪滴状装饰/泪痕",
+   "chapter": "二五 北河"
+  },
+  {
+   "page": 224,
+   "panel": "4",
+   "file": "chars/heads/p0224_4_1.jpg",
+   "desc": "蓝绿色束发髻，黑瞳，眉眼紧蹙显不满",
+   "chapter": "二六 无限"
+  },
+  {
+   "page": 224,
+   "panel": "4",
+   "file": "chars/heads/p0224_4_2.jpg",
+   "desc": "蓝绿色长发散落，黑瞳，表情痛苦扭曲，被手指戳脸",
+   "chapter": "二六 无限"
+  },
+  {
+   "page": 232,
+   "panel": "3",
+   "file": "chars/heads/p0232_3_3.jpg",
+   "desc": "黑短发齐刘海，蓝绿色大眼睛，面带笑容，无配饰",
+   "chapter": "二七 喜事"
+  },
+  {
+   "page": 233,
+   "panel": "5",
+   "file": "chars/heads/p0233_5_2.jpg",
+   "desc": "黑色短卷发，双髻（小发髻在两侧），睁大蓝绿色眼睛，面带微笑，浅肤色",
+   "chapter": "二七 喜事"
+  },
+  {
+   "page": 234,
+   "panel": "3",
+   "file": "chars/heads/p0234_3_1.jpg",
+   "desc": "黑色短发，蓝绿色瞳孔，侧脸仰视，无配饰",
+   "chapter": "二七 喜事"
+  },
+  {
+   "page": 250,
+   "panel": "1",
+   "file": "chars/heads/p0250_1_2.jpg",
+   "desc": "正面仰视，黑色短发带刘海，蓝绿色大眼睛，表情惊讶",
+   "chapter": "二八 改朝"
+  },
+  {
+   "page": 263,
+   "panel": "1",
+   "file": "chars/heads/p0263_1_2.jpg",
+   "desc": "深灰黑色长发，侧脸，浅蓝绿色瞳孔，无明显配饰",
+   "chapter": "三〇 刺客"
+  },
+  {
+   "page": 513,
+   "panel": "2",
+   "file": "chars/heads/p0513_2_1.jpg",
+   "desc": "黑色短发，左侧扎小髻并饰有蓝绿色蝴蝶结发饰，大眼睛，侧脸朝右",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 515,
+   "panel": "1",
+   "file": "chars/heads/p0515_1_1.jpg",
+   "desc": "黑色长发，扎高马尾并系青蓝色蝴蝶结，侧脸，张嘴笑，无可见瞳色",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 514,
+   "panel": "3",
+   "file": "chars/heads/p0514_3_1.jpg",
+   "desc": "黑短发，齐刘海，蓝色大眼睛，头戴蓝绿色蝴蝶结发饰",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 514,
+   "panel": "3",
+   "file": "chars/heads/p0514_3_3.jpg",
+   "desc": "黑短发，后脑勺扎小髻，头戴蓝绿色蝴蝶结发饰（与第一人相似），背对视角仅见后脑与部分侧脸轮廓",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 516,
+   "panel": "1",
+   "file": "chars/heads/p0516_1_1.jpg",
+   "desc": "齐刘海黑短发，两侧扎蓝绿色蝴蝶结发饰，蓝瞳，面带惊讶表情",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 515,
+   "panel": "4",
+   "file": "chars/heads/p0515_4_1.jpg",
+   "desc": "黑色短发，发髻处有青蓝色蝴蝶结饰物，侧脸，睁眼，瞳色深",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 516,
+   "panel": "2",
+   "file": "chars/heads/p0516_2_1.jpg",
+   "desc": "蓝黑色中长发，侧脸，浅蓝绿色瞳孔，无配饰",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 516,
+   "panel": "3",
+   "file": "chars/heads/p0516_3_1.jpg",
+   "desc": "黑长发双马尾，发间系青蓝色蝴蝶结，蓝瞳，齐刘海",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 516,
+   "panel": "3",
+   "file": "chars/heads/p0516_3_3.jpg",
+   "desc": "黑长发侧后视角，青蓝色蝴蝶结垂于颈侧，仅见部分侧脸轮廓",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 516,
+   "panel": "6",
+   "file": "chars/heads/p0516_6_1.jpg",
+   "desc": "黑色长发，侧脸，发间系青蓝色蝴蝶结（带白边），浅色皮肤，可见一只眼睛",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 517,
+   "panel": "1",
+   "file": "chars/heads/p0517_1_1.jpg",
+   "desc": "黑长发，部分扎起，发尾带青蓝色渐变；侧脸低头，仅见轮廓；无明显配饰",
+   "chapter": "五五 闲聊"
+  },
+  {
+   "page": 545,
+   "panel": "4",
+   "file": "chars/heads/p0545_4_1.jpg",
+   "desc": "侧脸，黑色中短发，蓝绿色瞳孔，发间有蓝色条纹发饰",
+   "chapter": "五七 何从"
+  },
+  {
+   "page": 771,
+   "panel": "3",
+   "file": "chars/heads/p0771_3_1.jpg",
+   "desc": "黑短发双髻，蓝绿色瞳孔，表情惊讶",
+   "chapter": "七七 要戒"
+  }
+ ],
+ "pages": [
+  11,
+  22,
+  27,
+  30,
+  40,
+  52,
+  57,
+  59,
+  88,
+  100,
+  103,
+  106,
+  107,
+  108,
+  110,
+  123,
+  126,
+  168,
+  169,
+  182,
+  193,
+  205,
+  206,
+  209,
+  215,
+  224,
+  232,
+  233,
+  234,
+  250,
+  263,
+  513,
+  514,
+  515,
+  516,
+  517,
+  545,
+  771
+ ]
+}
