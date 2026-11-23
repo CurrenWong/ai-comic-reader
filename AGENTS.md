@@ -21,6 +21,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 ```
 
+## 唯一真值表
+
+- **`data/truth_final.json` 是唯一权威真值表**（2026-11-23 用户确认，34 条：
+  清凝10 / 老君10 / 玄离10 / 无限4）。
+- 旧的 K 簇真值表、v2/v3 候选表**一律作废**，已挪进 `data/_superseded/`，不要引用。
+- 生成脚本：`tools/util/make_truth_final.py`；可读版：`chars/真值表.md`。
+- 参考图（用户上传的无限样张）：`data/refs/wuxian_L1..L4.jpg`。
+
 ## 数据
 
 - 人工确认过的名字只写 `data/user_names.json`，不要改 `head_names.json`（那是机器推断）。

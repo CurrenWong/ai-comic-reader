@@ -19,7 +19,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 os.chdir(ROOT)
 
-D = json.load(open('data/truth_v2.json', encoding='utf-8'))
+SRC = sys.argv[1] if len(sys.argv) > 1 else 'data/truth_v2.json'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'chars/真值表v2核对.html'
+D = json.load(open(SRC, encoding='utf-8'))
 assign = D['assign']
 seeds = D['seeds']
 PEOPLE = ['清凝', '老君', '无限', '玄离']
@@ -212,6 +214,6 @@ render();
 
 html = (TPL.replace('__DATA__', json.dumps(items, ensure_ascii=False))
        .replace('__PEOPLE__', json.dumps(PEOPLE, ensure_ascii=False)))
-out = 'chars/真值表v2核对.html'
+out = OUT
 io.open(out, 'w', encoding='utf-8').write(html)
 print('生成 %s（%.1f KB）：候选 %d 条' % (out, os.path.getsize(out) / 1024, len(items)))
