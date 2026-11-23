@@ -1,0 +1,952 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>FINDINGS</title><style>
+* { box-sizing: border-box; }
+body { margin:0; padding:34px 40px 44px; background:#fff; color:#1c1c1e;
+       font-family:'Microsoft YaHei','Segoe UI',sans-serif; font-size:15px;
+       line-height:1.72; max-width:1180px; }
+h1 { font-size:27px; margin:0 0 18px; padding-bottom:10px;
+     border-bottom:3px solid #2c5f9e; color:#17324f; }
+h2 { font-size:20px; margin:30px 0 12px; padding-left:11px;
+     border-left:5px solid #2c5f9e; color:#17324f; }
+h3 { font-size:17px; margin:22px 0 10px; color:#26476b; }
+table { border-collapse:collapse; margin:14px 0 20px; width:100%;
+        font-size:13.5px; }
+th, td { border:1px solid #cdd7e3; padding:7px 10px; text-align:left;
+         vertical-align:top; }
+th { background:#eaf1f9; font-weight:600; color:#17324f; }
+tr:nth-child(even) td { background:#fafcfe; }
+code { background:#f1f3f6; padding:1.5px 5px; border-radius:4px;
+       font-family:Consolas,monospace; font-size:13px; color:#a3325c; }
+pre { background:#f6f8fa; border:1px solid #e3e8ee; border-radius:7px;
+      padding:12px 14px; overflow-x:auto; }
+pre code { background:none; color:#22303f; font-size:12.5px; }
+blockquote { margin:14px 0; padding:10px 16px; background:#fff9e8;
+             border-left:4px solid #e5b34a; color:#5c4a1a; }
+ul, ol { padding-left:26px; }
+li { margin:4px 0; }
+strong { color:#0f2d4d; }
+hr { border:none; border-top:1px solid #dfe6ee; margin:26px 0; }
+.foot { margin-top:34px; padding-top:12px; border-top:1px solid #e3e8ee;
+        color:#94a3b4; font-size:11.5px; }
+</style></head><body><h1>踩过的坑（动手前必读）</h1>
+<h2>坐标越界：模型返回的是像素，不是 0-1000 归一化（2026-11-22）</h2>
+<p>模型虽然被要求输出 0-1000 归一化坐标，实际返回的是<strong>输入图像的像素坐标</strong>，<br />
+而代码一律按 <code>/1000</code> 处理。</p>
+<p>审计结果：</p>
+<table>
+<thead>
+<tr>
+<th>数据</th>
+<th>正常</th>
+<th>越界（x+w&gt;1000 或 y+h&gt;1000）</th>
+<th>最大 y+h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>panels.jsonl</code> 的格 bbox</td>
+<td>337</td>
+<td><strong>905 / 1242（73%）</strong></td>
+<td>1790</td>
+</tr>
+<tr>
+<td><code>heads.jsonl</code> 的人头 bbox</td>
+<td>1579</td>
+<td><strong>2229 / 3808（59%）</strong></td>
+<td>1964</td>
+</tr>
+</tbody>
+</table>
+<p>后果：格裁图越界后 PIL 用黑色填充，人头裁图平均 <strong>37% 纯黑</strong>，2103 张黑边 &gt;30%。</p>
+<p>已排除的做法：把 bbox 当作 big 图的像素重算（离线跑 3807 张，平均纯黑 37%→4.7%，<br />
+但人工看仍偏位，因为<strong>格框本身就超范围</strong>）→ 治标，代码已移到 <code>tools/scratch/</code>。</p>
+<p>待验证假设：格 bbox 是「页面 ×3 空间」的像素（1557×2253），人头 bbox 是<br />
+「格裁图 ×2 空间」的像素。若成立，换算为 <code>值 / (原尺寸 × 倍数) × 1000</code>。</p>
+<p>验证手段（不花 API）：<br />
+- <code>tools/util/audit_coords.py</code> 统计越界比例<br />
+- <code>tools/util/diag_coord.py</code> 对比三种坐标假设的平均黑边<br />
+- <code>tools/util/draw_boxes.py</code> 把假设框画在整格图上，肉眼判对错</p>
+<h2>顺序依赖：step04 会清空后加的字段（2026-11-19）</h2>
+<p><code>step04_bubbles</code> 重建 <code>panels.jsonl</code>，会把 <code>persons</code> / <code>named</code> / <code>char_names</code><br />
+一起冲掉。必须按 <code>step04 → 14 → 15 → 16 → 08 → 11 → 12 → 17</code> 的顺序跑。</p>
+<h2>人物认错人：三票比对会拆簇（2026-11-20）</h2>
+<p>同一个角色被拆成多个簇（清凝 Q05/Q06/Q07、老君 Q01/Q04）。原因之一是人头裁图<br />
+黑边过多，模型只看到侧脸轮廓。人工点名是最后一道保险。</p>
+<h2>台词锚点会假阳性（2026-11-19）</h2>
+<p>「我叫X」正则最初把「我叫你」也命中。现在要求：句中出现「我叫/我是/我姓」+<br />
+后面 1-3 个汉字 + 排除「你我他她它们」。</p>
+<h2>多行公式只吃了起始 <code>$$</code>（2026-11-21，公众号发布链路）</h2>
+<p><code>wx_build_svg.py</code> 起初按行匹配 <code>$$...$$</code>，多行公式只吃掉起始符，正文残留 LaTeX。<br />
+改为整段扫描配对。</p>
+<h2>知乎不解析 Markdown 的 LaTeX（2026-11-21）</h2>
+<p>KaTeX/MathJax 节点数为 0，<code>$$</code> 原样出现。走「自定义 HTML → PATCH draft」，<br />
+公式用 PNG 图床，不写 <code>data-size</code> 否则会被拉满列宽。知乎还会<strong>整块删除 <code>&lt;svg&gt;</code></strong>，<br />
+所以内联 SVG 方案只适用于公众号。</p>
+<h2>簇健康度（2026-11-22 实测）</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>簇数</td>
+<td>146</td>
+<td>Q01–Q146</td>
+</tr>
+<tr>
+<td><strong>单成员簇</strong></td>
+<td><strong>123 / 146（84%）</strong></td>
+<td>只含 1 张头图</td>
+</tr>
+<tr>
+<td><strong>≤2 页簇</strong></td>
+<td><strong>120 / 146（82%）</strong></td>
+<td>出场不超过 2 页</td>
+</tr>
+<tr>
+<td>进入簇的头</td>
+<td><strong>204 / 3808（5.4%）</strong></td>
+<td>聚类只用了每章代表槽位</td>
+</tr>
+<tr>
+<td>簇覆盖页</td>
+<td><strong>202 / 1028（20%）</strong></td>
+<td>五分之四的页没有任何簇</td>
+</tr>
+</tbody>
+</table>
+<p>结论：簇这一层目前只是「骨架」，真正的名字是靠台词锚点 + 外观规则 + 全书扫描<br />
+扩散出去的。84% 的单成员簇说明聚类在第一步就碎了，而不是合并阶段没做好。</p>
+<p>两个根因，叠加：</p>
+<ol>
+<li><strong>语料太小</strong>：只对 204 个章内代表槽位聚类，不是全部 3808 张头。</li>
+<li><strong>特征被污染</strong>：裁图平均 37% 纯黑（坐标越界），颜色直方图被黑色主导。</li>
+</ol>
+<p>优化顺序必须是「先修裁图 → 再全量聚类 → 最后少量 VLM 复核」，反过来做没有意义。</p>
+<h2>三个坐标空间（2026-11-22 深夜排查）</h2>
+<p>管线里同时存在三种坐标系，此前没有人把它们对齐：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>坐标语义</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>step02</code> OCR 气泡框</td>
+<td><strong>页面 1× 像素</strong>，格式 <code>[x0,y0,x1,y1]</code></td>
+<td>已除 2（2× 放大后识别）</td>
+</tr>
+<tr>
+<td><code>step03</code> 格框</td>
+<td>模型返回的<strong>页面 ×3 像素</strong>，格式 <code>[x,y,w,h]</code></td>
+<td>数值可到 1790，超过页面 1000 单位</td>
+</tr>
+<tr>
+<td><code>step06</code> 头框</td>
+<td>模型返回<strong>格裁图 ×3 像素</strong></td>
+<td>相对 <code>big</code> 图</td>
+</tr>
+</tbody>
+</table>
+<p>已修：</p>
+<ol>
+<li><strong>气泡框格式 bug</strong>：<code>in_panel()</code> 把 <code>[x0,y0,x1,y1]</code> 当成 <code>[x,y,w,h]</code> 算中心，<br />
+   中心点整体偏移 → 气泡长期挂错格。已改为 <code>(x0+x1)/2, (y0+y1)/2</code>。</li>
+<li><strong>格框 ÷3</strong>：<code>coords.px_to_1000(bbox, W, H, 3.0)</code>，迁移 1242 格后裁图不再带黑边<br />
+   （p15/p23/p43 目视确认：一格一画面，无黑边）。</li>
+<li><strong>新增 <code>tools/pipeline/coords.py</code></strong>：统一换算层，下游只认 0-1000 归一化。</li>
+</ol>
+<p>仍未解决：</p>
+<ul>
+<li><strong>÷3 只是近似</strong>。把格框画到页面上，个别页的边仍和白色格隙差几个百分点；<br />
+  用「气泡落在格内」做目标函数时最优点不在 3.0。结论：模型给的坐标本身不稳，<br />
+  不应视为精确几何。</li>
+<li><strong><code>heads.jsonl</code> 里的头框已作废</strong>：它们是在「错的格裁图」上问出来的，<br />
+  格裁图修正后，头框与新画面不再对应。要用可信的人头位置，必须在新格裁图上重问<br />
+  一次（1242 格 × 1 次调用）。</li>
+</ul>
+<h2>图像嵌入向量方案：不占优（2026-11-23 实测）</h2>
+<p>用 HuggingFace 上的通用模型给 3387 张人头图做嵌入，比较「1-NN 是否同一人」：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>维度</th>
+<th>玄离(24)</th>
+<th>清凝(60)</th>
+<th>老君(60)</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLIP ViT-B/32</td>
+<td>512</td>
+<td>29%</td>
+<td>12%</td>
+<td>13%</td>
+<td>图文对齐模型，非人脸识别</td>
+</tr>
+<tr>
+<td>DINOv2-small</td>
+<td>384</td>
+<td>25%</td>
+<td>13%</td>
+<td>25%</td>
+<td>实例级特征，非身份</td>
+</tr>
+<tr>
+<td>SigLIP-base</td>
+<td>768</td>
+<td>29%</td>
+<td>17%</td>
+<td>12%</td>
+<td>细粒度更好，仍非人脸识别</td>
+</tr>
+</tbody>
+</table>
+<p>（干净集＝人工逐张确认的样本；在带噪的全集上数字更高，是因为标签本身有误判。）</p>
+<p>对照：<strong>文本描述 + 规则</strong>的老君页级精确率 43–62%，明显高于任何嵌入模型。</p>
+<p>结论与原因：</p>
+<ol>
+<li>这三个模型都不是<strong>人脸识别</strong>模型。CLIP/SigLIP 训练目标是图文对齐，DINOv2 是实例区分，<br />
+   都不是「同一个角色」。</li>
+<li>我们的输入是线稿小头像（200px 级），这类模型响应的是线条密度/画风，不是身份。</li>
+<li>动漫专用识别模型（ArcFace-anime 等）确实存在，但当前网络到 GitHub 时通时不通，<br />
+   HF 上能拿到的动漫模型只有检测（<code>deepghs/anime_face_detection</code>），没有识别/嵌入。</li>
+</ol>
+<p>可行的替代：<strong>让已有的视觉模型输出固定字段的属性向量</strong>（发色/瞳色/发饰/耳形/疤痕），<br />
+而不是用通用图像嵌入 —— 也就是把现在的「文本描述 + 规则」升级成<br />
+「结构化属性表 + 规则」，可解释、可复核、可增量修正。</p>
+<p>环境备忘：transformers 导入会踩坏掉的 torchaudio，用 <code>tools/util/stub_torchaudio.py</code><br />
+先打桩再导入（不动环境）。<br />
+  ## 嵌入向量不能认人，但能剔错人（2026-11-23）  上一节说 CLIP/DINOv2 判不了「是不是同一个人」——那是 <strong>1-NN 身份判别</strong>。换成 <strong>簇内离群检测</strong>（拿「这个人的平均向量」当基准，看谁离得太远），同样的嵌入就可用：  | 人物 | 张数 | 中心相似度 | 阈值 (μ-1.1σ) | 离群 | |---|---|---|---|---| | 老君 | 199 | 0.943±0.040 | 0.899 | 16 | | 无限 | 238 | 0.936±0.032 | 0.901 | 26 | | 玄离 | 157 | 0.936±0.036 | 0.897 | 17 | | 清凝 | 77 | 0.942±0.025 | 0.914 | 14 |  目视复核 40 张：确实抓到「无限 p897/p135、玄离 p879 实为老君」「清凝 p208 实为玄离」 「老君 p993 金额带白瞳角色」等串人，也抓出气泡框/眼睛特写/远景这类无效裁剪。  两个注意点：  1. <strong>不能用「描述 token 与高频 token 无交集」判离群</strong>——玄离造型变化大（发型/须/发色都变），    这条规则会把 132/157 全标出来，等于没筛。向量判据把比例压到 10–17%，可用。 2. <strong>阈值按人调</strong>。清凝离群阈值被压到 0.914，标记率 18%，她穿白衣黑发时容易跟别人混，    这批必须逐张人看，不能「全部标记」。  产出：<code>tools/util/outliers_emb.py</code> → <code>data/tmp/outliers_emb.json</code>； <code>tools/util/build_drop_html.py</code> → <code>chars/剔除核对页.html</code>（人工勾选导出剔除清单）。   ## 三个嵌入模型在四人全集上的判人成绩（2026-11-23 全量复核）  样本：四人已命名集合共 671 张（老君199/无限238/玄离157/清凝77）。 指标：① 留一 1-NN 命中率；② 同人 vs 异人相似度分布（能否用阈值判同一人）。  | 模型 | 1-NN | 同人μ | 异人μ | 最优阈值下平衡准确率 | |---|---|---|---|---| | CLIP ViT-B/32 | 66.5% | 0.880 | 0.870 | 55.6% | | DINOv2-small | 63.6% | 0.562 | 0.553 | 52.1% | | SigLIP-B/16-224 | 68.0% | 0.814 | 0.801 | 55.3% |  结论（比上一节的定性判断更硬）：  1. <strong>1-NN 的 63–68% 是假象</strong>。混淆矩阵显示错配几乎全在 老君↔无限 之间    （CLIP：老君被认成无限 52 次、无限被认成老君 76 次），因为这两个角色都深蓝发；    而按「相似度阈值判同一人」这一真正可用的形式，最优平衡准确率只有 52–56%，    <strong>几乎等于抛硬币</strong>。同人/异人两个分布几乎完全重合（CLIP 0.880 vs 0.870）。 2. <strong>PCA 散点上四色完全搅在一起</strong>，不存在可分簇结构；黑圈标出的 1-NN 配错点    （CLIP 225 张、占 34%）随机散布。 3. 所以嵌入向量在本项目里<strong>不能当分类器</strong>，只有两个可用场景：    ① 簇内离群检测（剔张冠李戴，见上一节）；② 粗排同簇候选、减少人工比对量。  另记一个实现坑：算「最优阈值下的平衡准确率」时别用 <code>max(... for t in np.unique(all_sims))</code> 暴力遍历——候选阈值 45 万个、每次全量 比较 45 万对，单模型要跑好几分钟；改用排序 + <code>searchsorted</code> 后同样的结果 秒出。   ## 待命名簇自动归类：为什么必须走文件级（2026-11-23）  给剩下 80 个待命名簇做自动归类时踩到三个坑，都记在这里：  1. <strong><code>names_k.json</code> 里有 8 个失效簇号</strong>。它引用的 <code>K02/K06/K07/K09/K10/K12/K17/K20</code>    是<strong>两位数旧编号</strong>，而当前 <code>clusters_v2.json</code> 全是三位数（K001…K999）。    后果：清凝的两个簇号全失效 → 她的属性签名是空的 → 任何簇级打分都永远不会推荐她。    <code>apply_review.py</code> 现在会在写入时按文件重叠把旧编号映射回当前簇。 2. <strong>簇表覆盖不全</strong>。<code>clusters_v2.json</code> 覆盖 3185 个头图，但清凝的 77 张<strong>一张都不在</strong>    （老君 199 张也只有 103 张在）。簇级归类对这些人根本不成立，<strong>必须走文件级</strong>。 3. <strong>属性得从描述里再解析一遍</strong>。v3 的结构化属性只覆盖 110 个簇 × 8 采样 = 851 张，    文件级留一时大量样本没有属性。改成从 <code>heads_full.jsonl</code> 的描述用正则解析    发色/瞳色/佩饰/耳形/配饰/胡须/额饰/银饰，四个人就都有档案了。  ### 文件级留一验证（671 张，每人档案用其余文件建）  | 嵌入权重 | 总准确率 | 老君 | 无限 | 玄离 | 清凝 | |---|---|---|---|---|---| | 0（纯属性） | 58.9% | 63.3% | 25.2% | 87.3% | 93.5% | | 0.20 | 68.1% | 67.8% | 47.1% | 87.9% | 93.5% | | 0.35 | 69.4% | 67.3% | 49.2% | 91.1% | 93.5% | | <strong>0.70</strong> | <strong>70.2%</strong> | 68.8% | 49.6% | 92.4% | 92.2% |  结论：  - <strong>嵌入向量单独只有 55%（见上节），但当属性打分的「加权补充」反而加了约 11 个点</strong>   （58.9% → 70.2%）。它没有身份判别力，但能提供属性之外的画风/构图信号，   在属性模糊时把候选拉近。用法是<strong>加权，不是分类</strong>。 - <strong>瓶颈是 无限 ↔ 老君</strong>：两人都是深蓝发，描述里没有能分开他们的词，   嵌入也分不开（老君 68.8%、无限 49.6%）。清凝 92%、玄离 92% 没问题。 - 所以：<strong>老君/无限这一对必须靠人工</strong>，其它两人可以放心交给规则。   ## 真值表 v2：重建基线与四人的判别特征（2026-11-23）  作废旧真值表（K 簇级）后，从「你确认过的面板」重建。关键发现：  1. <strong>Q 簇存的是整格面板图，不是头图</strong>。一个确认格里通常有 2–3 个人，    所以「这一格是某角色」不能直接当成某张头的证据，必须在同一格里再按特征挑人。 2. <strong>从确认格里读出的四人判别特征</strong>：    - 清凝：黑/棕发（齐刘海·双髻·双马尾）＋ 蓝绿大眼，无须无角    - 老君：深蓝发 ＋ <strong>额带/白纹/黑带银饰</strong> ＋ 蓝色大耳环 ＋ 白衣    - 无限：深蓝发 ＋ <strong>大蓝耳环/额间银饰</strong>，常态绷带布带、受伤时束髻红绳汗珠；      <strong>没有额带</strong>（这是和老君唯一的硬区别）    - 玄离：<strong>尖耳</strong> ＋ 蓬松发 ＋ 紫瞳 ＋ 红绳/金环 3. <strong>种子留一（40 张互测）只有 80%</strong>：清凝 10/10、玄离 10/10、老君 7/10、无限 5/10。    更糟的是<strong>得分不分离</strong>——判对的种子最低 0.273，判错的最高 0.790，    所以「用分数自动归属」不可行，自动档只能取 ≥0.80（几乎为空），    其余 926 条全部进「待审」等人眼。 4. 老君↔无限这对的准确率天花板就是 50–70%，<strong>只能靠人工</strong>，别再指望模型。  产出：<code>tools/util/select_seeds.py</code>（选种子，输出 data/truth_seeds.json）、 <code>tools/util/rebuild_truth_v2.py</code>（重建，输出 data/truth_v2.json）、 <code>tools/util/build_truth_v2_html.py</code>（核对页 chars/真值表v2核对.html）、 <code>tools/util/apply_truth_v2.py</code>（写回 data/truth_final.json）。 </p>
+<h2>终版：唯一真值表只有 34 条（2026-11-23）</h2>
+<p>反复折腾后，用户拍板：<strong>以他上传的确认图为准</strong>，其余全部作废。</p>
+<ul>
+<li>清凝 10 张 / 老君 10 张 / 玄离 10 张 —— 取自 commit 679ac59 的种子集（用户确认图）</li>
+<li>无限 4 张 —— 用户另行上传的参考图（白额带 + 绿/青瞳 + 深蓝发）</li>
+<li>合计 34 条 → <code>data/truth_final.json</code>（唯一权威），旧表挪进 <code>data/_superseded/</code></li>
+</ul>
+<h3>老君 ↔ 无限：为什么模型永远分不开（血泪）</h3>
+<ol>
+<li>两人都是深蓝发 + 蓝瞳 + 额饰，<strong>文本描述几乎逐字相同</strong>。</li>
+<li>用户指出「无限的框里基本都是老君」后，用他上传的参考图做同角色检索：<br />
+<strong>老君的最高相似度(0.908)反而高于无限(0.903)</strong> —— CLIP 根本分不出这两人。</li>
+<li>唯一有效的区分是<strong>额带颜色</strong>：白带/白纹/银饰 → 无限；黑带 → 老君。<br />
+   但 VLM 描述里「白带/黑带」几乎不出现（全库只有 43 张提到白带），<br />
+   规则覆盖率极低。</li>
+<li>结论：<strong>这一对只能人眼认</strong>，模型（CLIP/DINOv2/SigLIP + 属性规则）一律放弃，<br />
+   不要再在这上面投时间。留一准确率天花板：老君 80%、无限 70%。</li>
+</ol>
+<h2>SigLIP 在干净锚点上的真实成绩</h2>
+<p>锚点 = 唯一真值表里四人的全部样本（含无限 24 张：14 张 heads_v4 ＋ 6 张 chars/heads 旧版 ＋ 4 张上传参考图，后 10 张用同一套预处理补算了嵌入）。<br />
+逐张留一，找最近邻（排除自己），看是否同一人。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>总 1-NN</th>
+<th>清凝</th>
+<th>老君</th>
+<th>无限</th>
+<th>玄离</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLIP ViT-B/32</td>
+<td><strong>74.1%</strong></td>
+<td>9/10</td>
+<td>7/10</td>
+<td>18/24</td>
+<td>6/10</td>
+</tr>
+<tr>
+<td>DINOv2-small</td>
+<td><strong>59.3%</strong></td>
+<td>4/10</td>
+<td>5/10</td>
+<td>18/24</td>
+<td>5/10</td>
+</tr>
+<tr>
+<td>SigLIP-B/16-224</td>
+<td><strong>81.5%</strong></td>
+<td>8/10</td>
+<td>8/10</td>
+<td>18/24</td>
+<td>10/10</td>
+</tr>
+</tbody>
+</table>
+<p>SigLIP 的错分几乎全在<strong>老君↔无限</strong>（老君 1 张判成无限、无限 3 张判成老君），玄离 100%，清凝/老君各 80%。</p>
+<blockquote>
+<p>结论：<strong>标签质量决定模型上限</strong>。同一批锚点，数据带噪时 SigLIP 只有 52-68%，干净锚点下升到 81.5%。但老君↔无限这一对即使在干净锚点上也只有 75-80%，仍需人工兜底。</p>
+</blockquote>
+<hr />
+<h2>用唯一真值表复验三个嵌入模型（2026-11-23，48 锚点）</h2>
+<p>脚本 <code>tools/util/verify_models.py</code>（输出 <code>data/tmp/verify_full.json</code>、<br />
+图 <code>chars/真值表验证.png</code>）。锚点 = 真值表里文件都在的 48 条：<br />
+heads_v4 44 张 + 用户上传参考图 4 张（参考图是面板级截图，属<strong>域外</strong>）。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>留一 1-NN</th>
+<th>留一最近类中心</th>
+<th>清凝</th>
+<th>老君</th>
+<th>无限</th>
+<th>玄离</th>
+<th>域内 heads_v4</th>
+<th>域外参考图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SigLIP-B/16-224</strong></td>
+<td><strong>79.2%</strong></td>
+<td><strong>89.6%</strong></td>
+<td>8/10</td>
+<td>8/10</td>
+<td>12/18</td>
+<td>10/10</td>
+<td>79.5%</td>
+<td>75.0%</td>
+</tr>
+<tr>
+<td>CLIP ViT-B/32</td>
+<td>70.8%</td>
+<td>75.0%</td>
+<td>9/10</td>
+<td>7/10</td>
+<td>12/18</td>
+<td>6/10</td>
+<td>70.5%</td>
+<td>75.0%</td>
+</tr>
+<tr>
+<td>DINOv2-small</td>
+<td>56.2%</td>
+<td>54.2%</td>
+<td>4/10</td>
+<td>5/10</td>
+<td>13/18</td>
+<td>5/10</td>
+<td>52.3%</td>
+<td>4/4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong></p>
+<ol>
+<li><strong>SigLIP 明显最优</strong>，而且它的<strong>类中心（89.6%）比 1-NN（79.2%）高 10 个点</strong> ——<br />
+   说明 SigLIP 空间里同一人的向量是<strong>聚成一团</strong>的，个别样本的最近邻选错（被某个<br />
+   长得很像的异类样本吸走）并不代表整体可分。要落地就该用类中心/多张投票，<br />
+   而不是单张最近邻。</li>
+<li><strong>老君 ↔ 无限 就是天花板</strong>：SigLIP 的 10 条错分里 4 条是这一对<br />
+   （无限→老君 3、老君→无限 1），其余分散。CLIP 的 14 条错分里 6 条在这一对。<br />
+   与 VLM 描述层「逐字相同」的观察一致 —— 瓶颈在标签本身，不在模型。</li>
+<li><strong>域外样本确实更难</strong>：4 张参考图是面板截图（含气泡、背景、可能多个人头），<br />
+   域内 79.5% → 域外 75%。样本太少，只能当提示不能当结论。</li>
+<li><strong>「不像自己」检出只有 DINOv2 有效</strong>：阈值 0.70 下 DINOv2 报出 6 条<br />
+   （0105_2_1、0177_3_1、0170_3_1、0542_2_1、wuxian_L2、0858_4_1），<br />
+   其中 3 条恰好也是它的错分。CLIP/SigLIP 的留一最高相似度<strong>全部 ≥ 0.70</strong>，<br />
+   在这个阈值下报不出异常 —— 它们对自己的尺度更宽容，要看分布不能看绝对值。</li>
+<li>复核口径：玄离用 SigLIP <strong>10/10</strong>，是四人里最干净的；清凝 8/10、老君 8/10；<br />
+   无限 12/18 最低（其 18 条里混了 4 张域外参考图和 3 张与老君高度相似的样本）。</li>
+</ol>
+<hr />
+<h2>教训：拼图静默截断（2026-11-23）</h2>
+<p>出核对拼图时用了固定 12 列 × 6 行 = 72 的上限且<strong>没在标题里说明</strong>，<br />
+结果一个 75 张的簇只显示了前 72 张，用户按"都看到了"回答 —— 差点把 3 张没看过的<br />
+图当成用户确认。<strong>固定</strong>：<code>sheet()</code> 自动分页（文件名加 <code>_pN</code>），标题必写<br />
+「第 i/N 页，第 a–b 张，共 M 张」。凡是要交给用户肉眼判断的图，<strong>不能静默裁剪</strong>。</p>
+<h2>清凝样本扩充后的口径变化（2026-11-23）</h2>
+<p>用户确认 SigLIP 簇 1294（75 张里 70 张）为清凝 → 真值表清凝 10 → 80 张，总 118 条。<br />
+复验：SigLIP 1-NN 91.5% / 类中心 92.4%、CLIP 87.3%、DINOv2 82.2%。<br />
+<strong>但这轮数值虚高、不可与 48 锚点轮的 79.2% 比较</strong>：清凝新增的 70 张来自同一簇，<br />
+是近重复样本，留一验证必然自相似。真实变化是<strong>混淆方向反转</strong>：<br />
+现在主要是「老君被判成清凝」（DINOv2 6/10、CLIP 1/10、SigLIP 1/10），<br />
+因为清凝类中心变成 80 样本的大吸引子。<strong>结论：扩样本要成簇地扩，但要记住<br />
+同簇样本进锚点会同时抬高分数、掩盖泛化能力。</strong></p>
+<hr />
+<h2>用户逐簇核对：已确认 3 簇 + 外观判据（2026-11-23）</h2>
+<p>用户核对拼图后确认：</p>
+<table>
+<thead>
+<tr>
+<th>簇</th>
+<th>张数</th>
+<th>归属</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1294</td>
+<td>75</td>
+<td>清凝（除 0247_3_1、0302_3_2）</td>
+<td>主体 70 张 + 后补 3 张 = 73 张进表</td>
+</tr>
+<tr>
+<td>1346</td>
+<td>17</td>
+<td><strong>老君</strong></td>
+<td>「机器先猜」也判为老君，命中</td>
+</tr>
+<tr>
+<td>1153</td>
+<td>16</td>
+<td><strong>玄离</strong>（除 0711_5_1、1011_4_1、1012_4_1、1013_2_2）</td>
+<td>12 张进表；我先前误猜「妖/兽类」</td>
+</tr>
+</tbody>
+</table>
+<p><strong>从描述层学到的人物外观判据</strong>（供后续自动归类参考）：</p>
+<ul>
+<li><strong>清凝</strong>：黑色齐肩短发、圆脸、大眼（绿/蓝绿）、无配饰</li>
+<li><strong>老君</strong>：深蓝长发、<strong>白带/银头带</strong>、蓝色大耳环、浅色瞳孔 —— 注意<strong>老君也有白带</strong>，<br />
+  所以「白带 → 无限」这条单靠不住</li>
+<li><strong>无限</strong>：深蓝长发、额前白带、黑瞳、戴蓝色耳饰</li>
+<li><strong>玄离</strong>：<strong>紫瞳 + 红绳项链 + 尖耳</strong>（灰黑/深蓝黑中长发）</li>
+</ul>
+<p><strong>教训</strong>：<code>0964_4_1</code>（用户早先指认=无限，描述「深蓝长发，额前有白带，黑瞳」）与<br />
+<code>0964_4_3</code>（本簇=老君，描述「深蓝长发飘逸，额有白带，黑瞳，侧脸」）在<strong>同一格</strong>里，<br />
+两条描述几乎逐字相同 —— 这正是老君↔无限 无法靠文本/嵌入分开的又一实例。<br />
+<strong>同格内的相邻人头必须分开看</strong>，不能拿同格另一张的描述当证据。</p>
+<p><strong>另一个教训</strong>：我按描述里的「红绳 + 尖耳」把簇 1153 猜成妖/兽类角色，实际是玄离 ——<br />
+说明<strong>只看描述的自动归类会误判</strong>，最终仍需人眼。</p>
+<p>统计更新（用户确认 3 簇后）：已确认角色的簇 34 → <strong>36 个</strong>，覆盖头图 526 → <strong>559 张</strong><br />
+（15.4% → 16.4%）；未确认 1424 → <strong>1422 簇 / 2855 张</strong>（83.6%）；<br />
+未确认且 ≥11 张的 22 → <strong>20 个（321 张）</strong>。</p>
+<hr />
+<h2>⚠️ 更正：判据「白带/银饰 → 无限、黑带 → 老君」不成立（2026-11-23）</h2>
+<p>用用户确认的样本一数就翻了：</p>
+<table>
+<thead>
+<tr>
+<th>关键词</th>
+<th>清凝(83)</th>
+<th>老君(27)</th>
+<th>无限(14)</th>
+<th>玄离(22)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>白带</td>
+<td>0</td>
+<td><strong>7</strong></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>黑带</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>银</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>耳环</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>老君确认样本里白带 7 张</strong>（含最初确认图里的 <code>0018_6_1</code>、<code>0133_4_1</code>、<code>0187_2_1</code>），<br />
+<strong>无限只有 1 张</strong>提到白带 —— 方向完全相反。老君同时有白带和黑带，<br />
+所以「用额带颜色区分老君/无限」这条路<strong>不存在</strong>。</p>
+<p>连带更正：<code>0964_4_1</code>（用户指认=无限）与 <code>0964_4_3</code>（簇1346=老君）在同格、<br />
+描述都是「深蓝长发+额前白带+黑瞳」，<strong>并不矛盾</strong>，无需复核。</p>
+<h2>⚠️ 更正：描述层（VLM 文本）不能给簇定归属（2026-11-23）</h2>
+<p><code>tools/util/cluster_guess.py</code> 用已确认样本建「关键词画像」，再做余弦匹配。<br />
+留一簇验证（把被测簇从该人画像里剔除后再判）：</p>
+<table>
+<thead>
+<tr>
+<th>簇</th>
+<th>真值</th>
+<th>判定</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1294</td>
+<td>清凝</td>
+<td>清凝 0.729</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>1346</td>
+<td>老君</td>
+<td><strong>无限 0.816</strong></td>
+<td>✗</td>
+</tr>
+<tr>
+<td>1153</td>
+<td>玄离</td>
+<td>玄离 0.838</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>更糟的是"清凝高分"是假的</strong>：簇 667 的描述明明是「灰白短发，八字胡，中年面容」<br />
+「胡须，灰褐衣袍」，却得清凝 0.761 —— <strong>比簇 1294 自己（0.729）还高</strong>。<br />
+原因是频次向量稀疏，余弦几乎只由「短发」一个通用词决定<br />
+（0.667 的短发 65% × 清凝短发 55% / 模长乘积 ≈ 0.70）。</p>
+<p><strong>结论</strong>：文本层唯一可靠信号是<strong>玄离</strong>（尖耳 68%、红绳 45%、项链 45%、紫瞳 36%，<br />
+在他人身上≈0）；老君/无限画像重合，任何"深蓝长发"的簇都会同时高分命中两者。<br />
+<strong>未确认簇的归属只能人眼看图</strong>，描述层打分不要用来下结论。</p>
+<hr />
+<h2>用户明确指出：VLM 描述会不准，归属以用户判断为准（2026-11-23）</h2>
+<p>用户原话：「<strong>0964-4-3 是老君，文字出来的描述有时候不准确</strong>」。</p>
+<p>这解释了本文件里多处矛盾的根源 —— <code>heads_full.jsonl</code> 的 desc 是模型生成的，<br />
+<strong>既可能漏掉关键特征，也可能写错</strong>（例如把老君的额带写成白带、把头饰漏掉）。<br />
+所以：</p>
+<ul>
+<li><strong>凡文字描述与用户判断冲突时，一律以用户判断为准</strong>，不许拿描述去质疑用户标注；</li>
+<li>不可以用描述去反推归属（本文件的「描述层画像」实验已证明会误判）；</li>
+<li>描述只适合做「大致分类的参考」（唯一例外是玄离的尖耳/红绳/紫瞳组合）。</li>
+</ul>
+<p><code>0964_4_3</code> = 老君 这一条维持不变，真值表不动。</p>
+<p><strong>更正我之前的做法</strong>：我曾因为「同格两张描述都写白带」而请用户复核 <code>0964_4_1/0964_4_3</code>，<br />
+这是把不可靠的描述当成了证据 —— 以后遇到类似情况应当默认用户标注正确。</p>
+<hr />
+<h2>结论：簇级相似度不能用来分组（相似度饱和）（2026-11-23）</h2>
+<p>想用 SigLIP 自动判断"哪两个未确认簇是同一个人"，试了两轮，都失败，原因很清楚：</p>
+<p><strong>本库的 SigLIP 相似度是饱和的</strong>（这些头图都是同一部漫画的同风格小头像）：</p>
+<table>
+<thead>
+<tr>
+<th>比较</th>
+<th>平均相似度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>簇内逐图最近邻（同一簇内部）</td>
+<td>0.945 – 0.960</td>
+</tr>
+<tr>
+<td><strong>不同人</strong>的簇质心（清凝簇 vs 老君簇）</td>
+<td>0.945 – 0.958</td>
+</tr>
+<tr>
+<td><strong>同人</strong>跨簇（已确认簇 vs 该人散在别处的样本）</td>
+<td>0.850</td>
+</tr>
+<tr>
+<td><strong>异人</strong>跨簇</td>
+<td>0.832</td>
+</tr>
+</tbody>
+</table>
+<p>不同人的簇质心（0.95）竟然<strong>高于</strong>同人跨簇（0.85）—— 因为质心平均把身份信号抹平了；<br />
+而图像层两条带只差 <strong>0.019</strong>，未确认簇与四个人的"第一名−第二名"差距全部 &lt;0.03，<br />
+与噪声同量级。结果：任何阈值都会把所有 26 个未确认簇并成一组。</p>
+<p><strong>但注意一个看似矛盾的事实</strong>：四人 4 分类的留一准确率能到 92%（SigLIP 类中心）。<br />
+两者不矛盾 —— <strong>绝对相似度没有区分力，相对排名（argmax）有</strong>。<br />
+4 分类只需要在 4 个选项里挑最像的，微小的相对差异就够；而"这两个未知簇是不是同一个人"<br />
+没有参照系，必须依赖绝对量级，就失效了。</p>
+<p><strong>行动准则</strong>：不要用相似度阈值给未确认簇分组或定归属，<strong>一律人眼看图</strong>。<br />
+唯一在描述层成立的信号是玄离（尖耳/红绳/紫瞳）。</p>
+<hr />
+<h2>文本层盘点：靠它能不能"读懂"这部漫画（2026-11-23）</h2>
+<p>仓库里除角色表外，还有三层<strong>文本</strong>（都不是图像）：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>覆盖</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/panels.jsonl</code></td>
+<td>1028 页，1027 页有摘要</td>
+<td>逐页 <code>page_summary</code> + 分镜框 + 游离气泡</td>
+</tr>
+<tr>
+<td><code>data/pages.vlm.jsonl</code></td>
+<td>1028 页，1017 页含分镜（共 <strong>4274 格</strong>）</td>
+<td>每格的景别/人物（外观·姿态·情绪·置信度）/动作</td>
+</tr>
+<tr>
+<td><code>data/ocr.jsonl</code></td>
+<td>1028 页，<strong>仅 277 页有文字</strong></td>
+<td>对白文本 + 框坐标</td>
+</tr>
+<tr>
+<td><code>data/heads.jsonl</code></td>
+<td>1237 页 / 3808 个头</td>
+<td>头图检出（含章节）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>能做什么</strong>：可以复述剧情到"场景级"。例：p68「清凝与老君研究药方时，罗小黑闯入<br />
+高呼'小清凝'」；p75 拜师；第五三章 p482–500 的解毒线（罗小白行医、洗脉之法）。</p>
+<p><strong>不能做什么</strong>：<br />
+1. 看不到画 —— 表情/构图/笑点/画面张力全部拿不到，只能靠 VLM 转述，而<strong>转述会错</strong><br />
+   （用户已指出；例：p75 把"小清凝"写成「蓝发尖耳」，p90 同一人又是「黑短发蓝眼女孩」）。<br />
+2. <strong>人名提及不能当证据</strong>：<code>无限</code> 是常用词（全库 129 页提及，但只有 25 页出现在对白里）；<br />
+   p1–13 是人物表，<strong>每个名字都会出现</strong>，做统计必须剔除。<br />
+3. 84% 的头图无归属 → 文本里有名字的配角（罗小白 113 页、阿根 25 页、罗小黑/狗哥 40 页、<br />
+   郑先生 14 页）在图像层对不上号。</p>
+<p><strong>意外收获：文本层可以反向校验角色表。</strong> 用"对白里被人叫名字"的页去对表内标注：</p>
+<table>
+<thead>
+<tr>
+<th>对白页有名字</th>
+<th>页数</th>
+<th>表内命中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清凝</td>
+<td>87</td>
+<td>清凝 15、玄离 2、老君 1</td>
+</tr>
+<tr>
+<td>老君</td>
+<td>74</td>
+<td>清凝 7、玄离 2、老君 5、无限 2</td>
+</tr>
+<tr>
+<td>狗哥（罗小黑）</td>
+<td>39</td>
+<td>清凝 <strong>12</strong>、老君 4、玄离 1</td>
+</tr>
+<tr>
+<td>玄离</td>
+<td>15</td>
+<td>玄离 3、清凝 2、老君 1</td>
+</tr>
+<tr>
+<td>无限</td>
+<td>25</td>
+<td>清凝 1、玄离 2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>p90 对白里有「清凝？」，同页我们标的正是<strong>黑短发蓝眼女孩</strong> → <strong>支持表里"清凝=黑短发<br />
+  蓝眼"是对的</strong>（与 p68「清凝与老君研究药方」也一致）。</li>
+<li>清凝的页与「狗哥/罗小白」共现最多（12/39、14/113），符合剧情关系。</li>
+<li>老君/无限/玄离 的名字信号太弱或同形，<strong>不足以校验</strong>。</li>
+</ul>
+<hr />
+<h2>结论：第三种自动归类法也失败 —— 剧情名字共现（2026-11-23）</h2>
+<p>思路：某簇成员落在的页上，剧情文本（页摘要 + OCR 对白）常提到谁的名字，<br />
+就猜这簇是他。用 lift = P(名字|簇的页)/P(名字|全库页) 排序。</p>
+<p>在已确认簇上验证（这是关键，不验证就会出错）：</p>
+<table>
+<thead>
+<tr>
+<th>簇</th>
+<th>真值</th>
+<th>首位线索</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1294</td>
+<td>清凝</td>
+<td>狗哥 10 页 ×4.0（清凝 13 页 ×2.3 排第三）</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>1346</td>
+<td>老君</td>
+<td>师父 5 页 ×3.3</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>1153</td>
+<td>玄离</td>
+<td>师父 3 页 ×2.1</td>
+<td>✗</td>
+</tr>
+<tr>
+<td>1108</td>
+<td>老君</td>
+<td>老君 5 页 ×3.8</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>1/4 命中，等于瞎猜。根因</strong>：剧情文本提的是「这一场在讨论谁」，<br />
+不是「画面里画的是谁」—— 有清凝出场的页里，正因为大家在议论罗小黑/狗哥，<br />
+「狗哥」比「清凝」出现得更多。另外 1–2 页的小支持度会把 lift 放大成噪声。</p>
+<h2>三种自动归类法全部失败（汇总）</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>检验方式</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SigLIP 嵌入（1-NN/类中心）</td>
+<td>4 人 48/118 锚点留一</td>
+<td>老君/无限 不可分；扩样本后虚高</td>
+</tr>
+<tr>
+<td>VLM 描述关键词画像</td>
+<td>3 个已确认簇留一</td>
+<td>2/3（老君判成无限）；"清凝高分"由「短发」单词决定</td>
+</tr>
+<tr>
+<td>簇级相似度分组</td>
+<td>同人 vs 异人跨簇标定</td>
+<td>两条带只差 0.019，无法分组</td>
+</tr>
+<tr>
+<td>剧情名字共现</td>
+<td>4 个已确认簇</td>
+<td>1/4，根因是"讨论谁"≠"画的是谁"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>牢不可破的结论</strong>：这套素材（小头像 + 同风格 + 会出错的 VLM 转述）里，<br />
+<strong>角色归属只能靠人眼看图</strong>。任何自动方法都必须先在已确认簇上做留一验证，<br />
+否则一定会给出看似合理、实则错误的结果 —— 本文件的四次教训都来自"忘了先验证"。</p>
+<hr />
+<h2>当前聚类方法 + 为什么不用 HDBSCAN（2026-11-23 实测）</h2>
+<h3>现在用的是：凝聚型层次聚类 + 固定阈值切树（不是 HDBSCAN）</h3>
+<p><code>tools/util/cluster_heads.py</code>：</p>
+<pre><code class="language-python">from scipy.cluster.hierarchy import fcluster, linkage
+from scipy.cluster.pdist import pdist          # 实际为 scipy.spatial.distance.pdist
+Zl = linkage(pdist(Z, metric='cosine'), method='average')   # 平均连接
+lab = fcluster(Zl, t=0.10, criterion='distance')            # 余弦距离 0.10 = 相似度 0.90
+</code></pre>
+<ul>
+<li>输入：<code>chars/temp/heads_v4/</code> 全部 3414 张的 <strong>SigLIP-B/16-224</strong>（768 维、L2 归一化）<br />
+  ＋ 最初 44 个锚点拼在末尾（保证簇号稳定）。</li>
+<li>参数：<strong>余弦距离</strong> + <strong>average linkage</strong>（平均连接，比 single 抗链式合并）</li>
+<li>固定阈值 0.10。scipy 1.18.0。</li>
+<li>阈值来源：扫过 0.08–0.25。<strong>0.10（相似度 0.90）</strong> 是"同人相连、异人分开"的临界点 ——<br />
+  再松一档到 0.12（0.88）就出现 3 个同时含两个人的簇。</li>
+<li>另外 <code>verify_models.py</code> / A 步分配用的是<strong>类中心最近邻</strong>（余弦 argmax），不是聚类。</li>
+</ul>
+<h3>为什么不能用 HDBSCAN（密度型）</h3>
+<ol>
+<li>环境里<strong>没装</strong> <code>sklearn</code> / <code>hdbscan</code>（<code>scipy</code> 有）。但这只是次要原因。</li>
+<li><strong>根本原因：本库没有"密度谷"，密度型聚类只会吐出一个巨簇。</strong> 实测：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>检验</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>到第 10 近邻的余弦距离</td>
+<td>p5 0.065 / <strong>p50 0.095</strong> / p95 0.157 / max 0.287，<strong>单峰、无谷</strong>（IQR/p50 = 0.38）</td>
+</tr>
+<tr>
+<td>互 10-NN 图连通分量</td>
+<td>495 个，但<strong>最大一个就含 2782 点（81.5%）</strong></td>
+</tr>
+<tr>
+<td>该巨分量的成分</td>
+<td><strong>四个人全在里面</strong>：清凝 82、老君 39、玄离 20、无限 10（平均内部相似度 0.786）</td>
+</tr>
+</tbody>
+</table>
+<p>即：81.5% 的头图（含全部四个人）在互 kNN 图里连成一片 —— HDBSCAN 的判断会是<br />
+"这是一坨，挤出去 17% 的噪声点（495 个小分量）"，<strong>得不到"人"这个层级的簇</strong>。</p>
+<p><strong>结论</strong>：在这套"同风格小头像、相似度饱和"的数据上，密度型聚类（HDBSCAN/DBSCAN）<br />
+不如固定阈值切层次树 —— 后者至少能通过调阈值控制粒度，而且簇号稳定、可复现。</p>
+<hr />
+<h2>HDBSCAN 实测：不可用（2026-11-23，已按用户要求安装并跑）</h2>
+<p><code>tools/util/compare_clustering.py</code>，评分用 <strong>BCubed</strong>（159 个已确认头图）。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>簇数</th>
+<th>P</th>
+<th>R</th>
+<th>F1</th>
+<th>跨人簇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>层次聚类 t=0.10（现用，相似度 0.90）</td>
+<td>1462</td>
+<td><strong>1.000</strong></td>
+<td>0.516</td>
+<td>0.681</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>层次聚类 t=0.12（0.88）</td>
+<td>949</td>
+<td>0.965</td>
+<td>0.574</td>
+<td>0.720</td>
+<td>2</td>
+</tr>
+<tr>
+<td>层次聚类 t=0.14（0.86）</td>
+<td>581</td>
+<td>0.909</td>
+<td>0.640</td>
+<td><strong>0.751</strong></td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>HDBSCAN 最佳</strong>（mcs=10,ms=3）</td>
+<td><strong>3</strong></td>
+<td>0.397</td>
+<td>0.942</td>
+<td>0.559</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HDBSCAN mcs=3,ms=1</td>
+<td><strong>2</strong></td>
+<td>0.363</td>
+<td>1.000</td>
+<td>0.532</td>
+<td>1</td>
+</tr>
+<tr>
+<td>HDBSCAN mcs=20,ms=3</td>
+<td>5（89% 是噪声）</td>
+<td>0.977</td>
+<td>0.248</td>
+<td>0.395</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>HDBSCAN 15 组参数全部把全库切成 2–5 个簇，四个人始终在同一簇</strong> ——<br />
+与"没有密度谷"的预测完全一致（互 10NN 图最大分量占 81.5%）。<br />
+注意：sklearn 的 BallTree 不支持 <code>metric='cosine'</code>，需用<strong>预计算余弦距离矩阵</strong><br />
+（<code>metric='precomputed'</code>）才能跑。</p>
+<p><strong>阈值选择的口径（重要）</strong>：F1 最优是 t=0.14，但我们<strong>故意选 t=0.10</strong> ——<br />
+因为它给出<strong>零跨人簇</strong>（纯度 1.000）。用户是逐簇人眼定归属，跨人簇会逼他手工再切；<br />
+同人被切成多个纯簇则无所谓（1294/1346/1108 分别被登记即可）。<br />
+<strong>当前设置在优化"每簇同人"，不是优化聚类指标。</strong></p>
+<hr />
+<h2>降维再聚类：全部变差（2026-11-23，用户要求试）</h2>
+<p><code>tools/util/compare_reduce_cluster.py</code>。11 种变换：PCA-256/128/64/32、扣前 1/2/4/8<br />
+主成分后 PCA-128、PCA-128 白化、RBF 核 PCA-128、高斯随机投影-128（对照）。<br />
+因降维改变距离尺度，改用<strong>按簇数对齐</strong>评估（K=2500…136）。</p>
+<table>
+<thead>
+<tr>
+<th>变换</th>
+<th>零跨人簇最佳 F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>原始 768 维</strong></td>
+<td><strong>0.698</strong></td>
+</tr>
+<tr>
+<td>扣前 2 主成分 + PCA-128</td>
+<td>0.186</td>
+</tr>
+<tr>
+<td>扣前 1 主成分 + PCA-128</td>
+<td>0.179</td>
+</tr>
+<tr>
+<td>高斯随机投影-128</td>
+<td>0.106</td>
+</tr>
+<tr>
+<td>RBF 核 PCA-128</td>
+<td>0.092</td>
+</tr>
+<tr>
+<td>PCA-128 / 256 / 64 / 32</td>
+<td>0.087–0.089</td>
+</tr>
+<tr>
+<td>PCA-128 白化</td>
+<td>0.073</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>保距的随机投影也只有 0.106</strong> → 问题不在"PCA 丢了哪个方向"，而是<strong>身份信号不在<br />
+   低维</strong>：768 → 128 维就毁掉约 85% 的聚类质量。</li>
+<li>扣掉 PC1（占 15.7% 方差，"大家都像"的方向）能小幅改善 PCA 版本（0.089→0.179），<br />
+   但仍远不及原始空间。</li>
+<li>白化有害（放大噪声方向）。</li>
+<li>粗粒度（K=136）时 PCA-128 的 F1（0.711）甚至超原始（0.571），<strong>但带 5–6 个跨人簇</strong>，<br />
+   逐簇标注不可用。</li>
+<li><strong>结论：不降维。</strong> SigLIP 的度量是训练目标塑造的，投影 + 重新归一化会破坏它。</li>
+</ol>
+<hr />
+<h2>✅ 第一个通过验证的自动方法：有监督归属（2026-11-23）</h2>
+<p><code>tools/util/supervised_attr.py</code>。至此，五种<strong>无监督/自证</strong>方法全失败（嵌入聚类、<br />
+描述画像、簇级相似度、名字共现、无监督降维），但<strong>有监督</strong>成功了：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>指标</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐张 4 分类（159 样本，留一）</td>
+<td>总准确率</td>
+<td>类中心 94.3% → <strong>逻辑回归 97.5%</strong></td>
+</tr>
+<tr>
+<td>逐张 4 分类</td>
+<td>老君</td>
+<td>90% → <strong>100%</strong>（老君↔无限 的老问题大幅缓解）</td>
+</tr>
+<tr>
+<td>逐张 4 分类</td>
+<td><strong>有监督降到 3 维（LDA）</strong></td>
+<td><strong>96.9%</strong>（无监督 PCA 降维则毁掉聚类）</td>
+</tr>
+<tr>
+<td><strong>逐簇归属（留一簇）</strong></td>
+<td>复现已确认簇</td>
+<td>类中心 2/4 → <strong>逻辑回归 4/4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键区别</strong>：<code>LDA(3维)</code> 有 96.9% 而 <code>PCA-32</code> 让聚类 F1 掉到 0.087 ——<br />
+<strong>降维本身没错，错的是"无监督"</strong>。无监督降维保住的是方差（=画风/姿态），<br />
+有监督降维保住的是判别方向（=身份）。</p>
+<p><strong>限制</strong>：验证簇只有 4 个；票型占比不是概率（1346 是 8:7 险胜）；<br />
+无限训练样本仅 14 张；<strong>占比 &lt;60% 的预测不可信</strong>。<br />
+<strong>用法</strong>：排优先级（高占比先看），不下结论；最终仍由人眼判定。</p><div class="foot">AI_comic_reader · FINDINGS · 生成于本地</div></body></html>

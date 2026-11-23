@@ -53,3 +53,21 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 - `data/user_names.json`（人工结论，没有备份就没了）
 - `epub/`、`pages/`（原始素材）
 - `data/anchors.jsonl` 里手写的那几行
+
+## 交付偏好：报告发 PNG，不发 md（2026-11-23 用户要求）
+
+**凡是给用户看的报告，一律渲染成 PNG 再发，不要直接发 .md 文件。**
+
+```bash
+python tools/util/md2png.py --all              # 渲染 chars/ 与 chars/头图聚类/ 的全部报告
+python tools/util/md2png.py chars/头图聚类/清单.md   # 单个文件
+```
+
+- 输出到 md 同级的 **`png/` 子目录**（例如 `chars/头图聚类/png/清单.png`），
+  **不要**放在 md 旁边 —— 否则会和「图表版 PNG」（`chars/真值表.png`、
+  `chars/头图分族统计.png`、`簇相似度矩阵.png`、`真值表验证.png`）撞名。
+- 用系统 Edge/Chrome（Playwright `executable_path`）整页截图，1.5 倍缩放，
+  128 色量化压体积（文本文档压缩后通常 100–700 KB）。
+- 超过 Chrome 截图高度上限（约 16000 px）时自动分页为 `_p1/_p2…`；
+  分页截图必须同时传 `full_page=True` 和 `clip=`，否则报
+  "Clipped area is either empty or outside the resulting image"。
