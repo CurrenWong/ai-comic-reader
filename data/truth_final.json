@@ -1,7 +1,7 @@
 {
  "built": "2026-11-23 21:29:39",
  "authoritative": true,
- "note": "唯一真值表：清凝/老君/玄离 各 10 张（用户确认图）＋ 无限 4 张（用户上传参考图）。此前所有真值表（K 簇表、v2、v3 候选集）一律作废。",
+ "note": "唯一真值表：清凝/老君/玄离 各 10 张（用户确认图）＋ 无限 24 张（用户点名 14 张 heads_v4 + 6 张仅旧版 + 4 张上传参考图）。",
  "person": {
   "清凝": {
    "files": [
@@ -225,18 +225,150 @@
   },
   "无限": {
    "files": [
+    "chars/temp/heads_v4/0708_4_1.jpg",
+    "chars/temp/heads_v4/0708_5_1.jpg",
+    "chars/temp/heads_v4/0707_5_1.jpg",
+    "chars/temp/heads_v4/0748_5_1.jpg",
+    "chars/temp/heads_v4/0750_4_1.jpg",
+    "chars/temp/heads_v4/0749_5_2.jpg",
+    "chars/temp/heads_v4/0785_5_1.jpg",
+    "chars/temp/heads_v4/0960_2_1.jpg",
+    "chars/temp/heads_v4/0540_1_1.jpg",
+    "chars/temp/heads_v4/0964_4_1.jpg",
+    "chars/temp/heads_v4/0228_1_1.jpg",
+    "chars/temp/heads_v4/0220_4_1.jpg",
+    "chars/temp/heads_v4/0542_2_1.jpg",
+    "chars/temp/heads_v4/0513_5_1.jpg",
     "data/refs/wuxian_L1.jpg",
     "data/refs/wuxian_L2.jpg",
     "data/refs/wuxian_L3.jpg",
-    "data/refs/wuxian_L4.jpg"
+    "data/refs/wuxian_L4.jpg",
+    "chars/heads/p0230_2_1.jpg",
+    "chars/heads/p0219_1_1.jpg",
+    "chars/heads/p0514_2_1.jpg",
+    "chars/heads/p0512_5_1.jpg",
+    "chars/heads/p0514_4_1.jpg",
+    "chars/heads/p0542_5_1.jpg"
    ],
    "entries": [
+    {
+     "file": "chars/temp/heads_v4/0708_4_1.jpg",
+     "person": "无限",
+     "page": 708,
+     "desc": "",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0708_5_1.jpg",
+     "person": "无限",
+     "page": 708,
+     "desc": "深蓝长直发，浅肤色，蓝绿色眼眸，侧脸特写",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0707_5_1.jpg",
+     "person": "无限",
+     "page": 707,
+     "desc": "",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0748_5_1.jpg",
+     "person": "无限",
+     "page": 748,
+     "desc": "",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0750_4_1.jpg",
+     "person": "无限",
+     "page": 750,
+     "desc": "",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0749_5_2.jpg",
+     "person": "无限",
+     "page": 749,
+     "desc": "深蓝短发，浅绿眼，表情平静，穿蓝白衣",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0785_5_1.jpg",
+     "person": "无限",
+     "page": 785,
+     "desc": "",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0960_2_1.jpg",
+     "person": "无限",
+     "page": 960,
+     "desc": "深蓝长发，额有疤痕，黑瞳，白衣蓝边",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0540_1_1.jpg",
+     "person": "无限",
+     "page": 540,
+     "desc": "深蓝长直发，浅蓝瞳孔，无配饰，表情严肃",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0964_4_1.jpg",
+     "person": "无限",
+     "page": 964,
+     "desc": "深蓝长发，额前有白带，黑瞳，戴蓝色耳饰",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0228_1_1.jpg",
+     "person": "无限",
+     "page": 228,
+     "desc": "深蓝长发，浅蓝眼眸，白色头带缠绕额前",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0220_4_1.jpg",
+     "person": "无限",
+     "page": 220,
+     "desc": "深蓝双髻发型，蓝瞳，戴蓝色发饰，穿浅色衣领",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0542_2_1.jpg",
+     "person": "无限",
+     "page": 542,
+     "desc": "深蓝短发，浅蓝瞳孔，眉形锐利，戴深色头带",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0513_5_1.jpg",
+     "person": "无限",
+     "page": 513,
+     "desc": "黑色中长发带蓝饰，蓝瞳，张嘴惊讶表情",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
     {
      "file": "data/refs/wuxian_L1.jpg",
      "person": "无限",
      "page": null,
      "desc": "用户上传的无限参考图",
-     "source": "用户上传 f5a0e02e1d98037d8d64e288.png",
+     "source": "用户上传",
      "confirmed_panel": true
     },
     {
@@ -244,7 +376,7 @@
      "person": "无限",
      "page": null,
      "desc": "用户上传的无限参考图",
-     "source": "用户上传 f5a0e02e1d98037d8d64e288.png",
+     "source": "用户上传",
      "confirmed_panel": true
     },
     {
@@ -252,7 +384,7 @@
      "person": "无限",
      "page": null,
      "desc": "用户上传的无限参考图",
-     "source": "用户上传 f5a0e02e1d98037d8d64e288.png",
+     "source": "用户上传",
      "confirmed_panel": true
     },
     {
@@ -260,13 +392,79 @@
      "person": "无限",
      "page": null,
      "desc": "用户上传的无限参考图",
-     "source": "用户上传 f5a0e02e1d98037d8d64e288.png",
+     "source": "用户上传",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/heads/p0230_2_1.jpg",
+     "person": "无限",
+     "page": 230,
+     "desc": "",
+     "source": "用户点名(仅chars/heads旧版)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/heads/p0219_1_1.jpg",
+     "person": "无限",
+     "page": 219,
+     "desc": "",
+     "source": "用户点名(仅chars/heads旧版)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/heads/p0514_2_1.jpg",
+     "person": "无限",
+     "page": 514,
+     "desc": "",
+     "source": "用户点名(仅chars/heads旧版)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/heads/p0512_5_1.jpg",
+     "person": "无限",
+     "page": 512,
+     "desc": "",
+     "source": "用户点名(仅chars/heads旧版)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/heads/p0514_4_1.jpg",
+     "person": "无限",
+     "page": 514,
+     "desc": "",
+     "source": "用户点名(仅chars/heads旧版)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/heads/p0542_5_1.jpg",
+     "person": "无限",
+     "page": 542,
+     "desc": "",
+     "source": "用户点名(仅chars/heads旧版)",
      "confirmed_panel": true
     }
    ],
-   "n": 4,
-   "pages": [],
-   "page_count": 0
+   "n": 24,
+   "pages": [
+    219,
+    220,
+    228,
+    230,
+    512,
+    513,
+    514,
+    540,
+    542,
+    707,
+    708,
+    748,
+    749,
+    750,
+    785,
+    960,
+    964
+   ],
+   "page_count": 17
   },
   "玄离": {
    "files": [
@@ -378,5 +576,5 @@
    "page_count": 9
   }
  },
- "total": 34
+ "total": 54
 }
