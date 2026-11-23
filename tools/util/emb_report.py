@@ -35,7 +35,8 @@ os.chdir(ROOT)
 PEOPLE = ['老君', '无限', '玄离', '清凝']
 COLORS = {'老君': '#e45756', '无限': '#4c78a8', '玄离': '#54a24b', '清凝': '#b279a2'}
 
-pf = json.load(open('data/names_k_files.json', encoding='utf-8'))
+_tf = json.load(open('data/truth_final.json', encoding='utf-8'))
+pf = {k: v['files'] for k, v in _tf['person'].items()}
 MODELS = [('CLIP ViT-B/32', 'data/tmp/emb_clipvitbasepatch32'),
           ('DINOv2-small', 'data/tmp/emb_dinov2small'),
           ('SigLIP-B/16-224', 'data/tmp/emb_siglipbasepatch16224')]
@@ -85,9 +86,12 @@ for name, base in MODELS:
     cent = {}
     for p in PEOPLE:
         m = y == p
+        if m.sum() == 0:
+            continue
         c = X[m].mean(axis=0)
         cent[p] = c / np.linalg.norm(c)
-    csim = {p: {q: float(cent[p] @ cent[q]) for q in PEOPLE} for p in PEOPLE}
+    csim = {p: {q: (float(cent[p] @ cent[q]) if p in cent and q in cent else None)
+               for q in PEOPLE} for p in PEOPLE}
 
     # ---- PCA 2D
     Xc = X - X.mean(axis=0)
@@ -108,12 +112,14 @@ for name, base in MODELS:
     report[name] = {
         'n': int(len(y)),
         'nn_acc': round(acc, 4),
-        'nn_acc_每人物': {p: round(float(correct[y == p].mean()), 3) for p in PEOPLE},
+        'nn_acc_每人物': {p: (round(float(correct[y == p].mean()), 3)
+                              if (y == p).sum() else None) for p in PEOPLE},
         '同人相似度均值': round(float(m_same.mean()), 4),
         '异人相似度均值': round(float(m_diff.mean()), 4),
         '最优阈值': round(float(best[1]), 4),
         '阈值下平衡准确率': round(float(best[0]), 4),
-        '簇心相似度': {p: {q: round(v, 3) for q, v in csim[p].items()} for p in PEOPLE},
+        '簇心相似度': {p: {q: (round(v, 3) if v is not None else None)
+                           for q, v in csim[p].items()} for p in PEOPLE},
         '混淆': {p: cm[p] for p in PEOPLE},
     }
     figs[name] = (xy, y, nn, correct, m_same, m_diff, csim, cm, fs_all)

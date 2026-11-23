@@ -16,7 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 os.chdir(ROOT)
 
-pf = json.load(open('data/names_k_files.json', encoding='utf-8'))
+_tf = json.load(open('data/truth_final.json', encoding='utf-8'))
+pf = {k: v['files'] for k, v in _tf['person'].items()}
 page_of = {}
 for line in io.open('data/tmp/heads_full.jsonl', encoding='utf-8'):
     r = json.loads(line)
