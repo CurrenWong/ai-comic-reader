@@ -1,7 +1,7 @@
 {
  "built": "2026-11-23 21:29:39",
  "authoritative": true,
- "note": "唯一真值表（只用 heads_v4）：清凝/老君/玄离 各 10 张（用户确认图）＋ 无限 18 张（用户点名 heads_v4 14 张 + 上传参考图 4 张）。另有 6 张用户点名图仅存在于旧目录 chars/heads，见 dropped_no_v4。",
+ "note": "唯一真值表（只用 heads_v4 的 117 条 + 4 张上传参考图）：清凝 83 / 老君 10 / 无限 18 / 玄离 10 = 121。",
  "person": {
   "清凝": {
    "files": [
@@ -84,7 +84,10 @@
     "chars/temp/heads_v4/0825_3_2.jpg",
     "chars/temp/heads_v4/0825_5_1.jpg",
     "chars/temp/heads_v4/0828_6_3.jpg",
-    "chars/temp/heads_v4/0841_9_1.jpg"
+    "chars/temp/heads_v4/0841_9_1.jpg",
+    "chars/temp/heads_v4/0858_4_2.jpg",
+    "chars/temp/heads_v4/0891_4_2.jpg",
+    "chars/temp/heads_v4/0945_2_1.jpg"
    ],
    "entries": [
     {
@@ -726,9 +729,33 @@
      "desc": "黑色齐刘海短发，笑眼，浅绿衣领",
      "source": "用户确认(簇1294)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0858_4_2.jpg",
+     "person": "清凝",
+     "page": 858,
+     "desc": "深棕双髻长发，浅绿眼眸，额前碎发",
+     "source": "用户确认(簇1294未显示3张)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0891_4_2.jpg",
+     "person": "清凝",
+     "page": 891,
+     "desc": "黑色卷短发，大眼，浅绿衣领，表情惊讶",
+     "source": "用户确认(簇1294未显示3张)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0945_2_1.jpg",
+     "person": "清凝",
+     "page": 945,
+     "desc": "",
+     "source": "用户确认(簇1294未显示3张)",
+     "confirmed_panel": true
     }
    ],
-   "n": 80,
+   "n": 83,
    "pages": [
     17,
     48,
@@ -797,9 +824,12 @@
     821,
     825,
     828,
-    841
+    841,
+    858,
+    891,
+    945
    ],
-   "page_count": 68
+   "page_count": 71
   },
   "老君": {
    "files": [
@@ -1206,7 +1236,7 @@
    "page_count": 9
   }
  },
- "total": 118,
+ "total": 121,
  "dropped_no_v4": [
   {
    "file": "chars/heads/p0230_2_1.jpg",
@@ -1239,23 +1269,7 @@
    "reason": "heads_v4 无同格对应；按「head 用 v4 覆盖」不纳入（原图已移入 _trash/）"
   }
  ],
- "pending_confirm": [
-  {
-   "file": "chars/temp/heads_v4/0858_4_2.jpg",
-   "person": "清凝",
-   "note": "簇1294 成员但拼图未显示（第73-75张），待确认"
-  },
-  {
-   "file": "chars/temp/heads_v4/0891_4_2.jpg",
-   "person": "清凝",
-   "note": "簇1294 成员但拼图未显示（第73-75张），待确认"
-  },
-  {
-   "file": "chars/temp/heads_v4/0945_2_1.jpg",
-   "person": "清凝",
-   "note": "簇1294 成员但拼图未显示（第73-75张），待确认"
-  }
- ],
+ "pending_confirm": [],
  "excluded_by_user": [
   {
    "file": "chars/temp/heads_v4/0247_3_1.jpg",
