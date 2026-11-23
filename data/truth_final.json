@@ -1,7 +1,7 @@
 {
  "built": "2026-11-23 21:29:39",
  "authoritative": true,
- "note": "唯一真值表（只用 heads_v4 的 117 条 + 4 张上传参考图）：清凝 83 / 老君 10 / 无限 18 / 玄离 10 = 121。",
+ "note": "唯一真值表：清凝 83 / 老君 27 / 无限 18 / 玄离 22 = 共 150 条（heads_v4 头图 146 张 + 上传参考图 4 张）。",
  "person": {
   "清凝": {
    "files": [
@@ -833,25 +833,66 @@
   },
   "老君": {
    "files": [
-    "chars/temp/heads_v4/0177_3_1.jpg",
-    "chars/temp/heads_v4/0077_2_1.jpg",
-    "chars/temp/heads_v4/0170_3_1.jpg",
-    "chars/temp/heads_v4/0187_2_1.jpg",
-    "chars/temp/heads_v4/0348_2_2.jpg",
     "chars/temp/heads_v4/0018_6_1.jpg",
+    "chars/temp/heads_v4/0035_2_1.jpg",
+    "chars/temp/heads_v4/0035_3_1.jpg",
     "chars/temp/heads_v4/0066_5_1.jpg",
+    "chars/temp/heads_v4/0077_2_1.jpg",
+    "chars/temp/heads_v4/0088_3_1.jpg",
+    "chars/temp/heads_v4/0088_4_2.jpg",
     "chars/temp/heads_v4/0108_4_2.jpg",
     "chars/temp/heads_v4/0127_3_1.jpg",
-    "chars/temp/heads_v4/0133_4_1.jpg"
+    "chars/temp/heads_v4/0133_4_1.jpg",
+    "chars/temp/heads_v4/0170_3_1.jpg",
+    "chars/temp/heads_v4/0177_3_1.jpg",
+    "chars/temp/heads_v4/0187_2_1.jpg",
+    "chars/temp/heads_v4/0236_5_1.jpg",
+    "chars/temp/heads_v4/0305_6_2.jpg",
+    "chars/temp/heads_v4/0347_3_3.jpg",
+    "chars/temp/heads_v4/0347_4_2.jpg",
+    "chars/temp/heads_v4/0348_2_2.jpg",
+    "chars/temp/heads_v4/0411_3_2.jpg",
+    "chars/temp/heads_v4/0412_4_1.jpg",
+    "chars/temp/heads_v4/0583_3_1.jpg",
+    "chars/temp/heads_v4/0643_1_1.jpg",
+    "chars/temp/heads_v4/0651_3_1.jpg",
+    "chars/temp/heads_v4/0739_4_1.jpg",
+    "chars/temp/heads_v4/0897_1_1.jpg",
+    "chars/temp/heads_v4/0958_3_1.jpg",
+    "chars/temp/heads_v4/0964_4_3.jpg"
    ],
    "entries": [
     {
-     "file": "chars/temp/heads_v4/0177_3_1.jpg",
+     "file": "chars/temp/heads_v4/0018_6_1.jpg",
      "person": "老君",
-     "page": 177,
-     "desc": "深蓝短发，额带白纹，浅蓝瞳，戴蓝色大耳环，白衣黑内衬",
+     "page": 18,
+     "desc": "蓝紫色中长发，额带白带，紫耳饰，闭眼微笑",
      "source": "确认图(679ac59种子)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0035_2_1.jpg",
+     "person": "老君",
+     "page": 35,
+     "desc": "深蓝中长发，额前有白纹，黑瞳，戴蓝色耳饰",
+     "source": "用户确认(簇1346)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0035_3_1.jpg",
+     "person": "老君",
+     "page": 35,
+     "desc": "深蓝长发，额前有白纹，蓝瞳，戴耳饰",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0066_5_1.jpg",
+     "person": "老君",
+     "page": 66,
+     "desc": "深蓝短发，额带黑带，蓝瞳，戴蓝色大耳环",
+     "source": "确认图(679ac59种子)",
+     "confirmed_panel": false
     },
     {
      "file": "chars/temp/heads_v4/0077_2_1.jpg",
@@ -862,44 +903,20 @@
      "confirmed_panel": true
     },
     {
-     "file": "chars/temp/heads_v4/0170_3_1.jpg",
+     "file": "chars/temp/heads_v4/0088_3_1.jpg",
      "person": "老君",
-     "page": 170,
-     "desc": "蓝紫色长发，额前有黑带，蓝瞳，表情平静",
-     "source": "确认图(679ac59种子)",
+     "page": 88,
+     "desc": "深蓝短发，额前刘海，闭眼，浅色衣领",
+     "source": "用户确认(簇1346)",
      "confirmed_panel": true
     },
     {
-     "file": "chars/temp/heads_v4/0187_2_1.jpg",
+     "file": "chars/temp/heads_v4/0088_4_2.jpg",
      "person": "老君",
-     "page": 187,
-     "desc": "深蓝长发，浅蓝瞳孔，额前有白带饰",
-     "source": "确认图(679ac59种子)",
+     "page": 88,
+     "desc": "深蓝长发及肩，闭眼，额前有白带，穿蓝外袍白内衫",
+     "source": "用户确认(簇1346)",
      "confirmed_panel": true
-    },
-    {
-     "file": "chars/temp/heads_v4/0348_2_2.jpg",
-     "person": "老君",
-     "page": 348,
-     "desc": "深蓝长发，戴黑带银饰额带，闭眼",
-     "source": "确认图(679ac59种子)",
-     "confirmed_panel": false
-    },
-    {
-     "file": "chars/temp/heads_v4/0018_6_1.jpg",
-     "person": "老君",
-     "page": 18,
-     "desc": "蓝紫色中长发，额带白带，紫耳饰，闭眼微笑",
-     "source": "确认图(679ac59种子)",
-     "confirmed_panel": false
-    },
-    {
-     "file": "chars/temp/heads_v4/0066_5_1.jpg",
-     "person": "老君",
-     "page": 66,
-     "desc": "深蓝短发，额带黑带，蓝瞳，戴蓝色大耳环",
-     "source": "确认图(679ac59种子)",
-     "confirmed_panel": false
     },
     {
      "file": "chars/temp/heads_v4/0108_4_2.jpg",
@@ -924,45 +941,243 @@
      "desc": "深蓝长发，额前有白带，蓝瞳，戴大圆耳环",
      "source": "确认图(679ac59种子)",
      "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0170_3_1.jpg",
+     "person": "老君",
+     "page": 170,
+     "desc": "蓝紫色长发，额前有黑带，蓝瞳，表情平静",
+     "source": "确认图(679ac59种子)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0177_3_1.jpg",
+     "person": "老君",
+     "page": 177,
+     "desc": "深蓝短发，额带白纹，浅蓝瞳，戴蓝色大耳环，白衣黑内衬",
+     "source": "确认图(679ac59种子)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0187_2_1.jpg",
+     "person": "老君",
+     "page": 187,
+     "desc": "深蓝长发，浅蓝瞳孔，额前有白带饰",
+     "source": "确认图(679ac59种子)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0236_5_1.jpg",
+     "person": "老君",
+     "page": 236,
+     "desc": "深蓝中长发，额前有刘海，浅棕瞳，无配饰",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0305_6_2.jpg",
+     "person": "老君",
+     "page": 305,
+     "desc": "深蓝色长发，侧分刘海，浅棕色眼，戴发带",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0347_3_3.jpg",
+     "person": "老君",
+     "page": 347,
+     "desc": "蓝色长发披肩，额前有白带，浅色瞳孔",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0347_4_2.jpg",
+     "person": "老君",
+     "page": 347,
+     "desc": "蓝色长发束起，浅蓝瞳，戴白色发带",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0348_2_2.jpg",
+     "person": "老君",
+     "page": 348,
+     "desc": "深蓝长发，戴黑带银饰额带，闭眼",
+     "source": "确认图(679ac59种子)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0411_3_2.jpg",
+     "person": "老君",
+     "page": 411,
+     "desc": "深蓝长发，浅棕瞳，面带微笑",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0412_4_1.jpg",
+     "person": "老君",
+     "page": 412,
+     "desc": "深蓝色长发，额前有刘海与发饰，浅色瞳孔，戴蓝色大耳环",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0583_3_1.jpg",
+     "person": "老君",
+     "page": 583,
+     "desc": "",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0643_1_1.jpg",
+     "person": "老君",
+     "page": 643,
+     "desc": "",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0651_3_1.jpg",
+     "person": "老君",
+     "page": 651,
+     "desc": "",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0739_4_1.jpg",
+     "person": "老君",
+     "page": 739,
+     "desc": "深蓝中长发，额前有银色头带，浅色瞳孔，戴蓝色耳饰",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0897_1_1.jpg",
+     "person": "老君",
+     "page": 897,
+     "desc": "",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0958_3_1.jpg",
+     "person": "老君",
+     "page": 958,
+     "desc": "蓝紫色长发，浅色瞳孔，额前有白带饰",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0964_4_3.jpg",
+     "person": "老君",
+     "page": 964,
+     "desc": "深蓝长发飘逸，额有白带，黑瞳，侧脸",
+     "source": "用户确认(簇1346)",
+     "confirmed_panel": true
     }
    ],
-   "n": 10,
+   "n": 27,
    "pages": [
     18,
+    35,
     66,
     77,
+    88,
     108,
     127,
     133,
     170,
     177,
     187,
-    348
+    236,
+    305,
+    347,
+    348,
+    411,
+    412,
+    583,
+    643,
+    651,
+    739,
+    897,
+    958,
+    964
    ],
-   "page_count": 10
+   "page_count": 24
   },
   "无限": {
    "files": [
+    "chars/temp/heads_v4/0220_4_1.jpg",
+    "chars/temp/heads_v4/0228_1_1.jpg",
+    "chars/temp/heads_v4/0513_5_1.jpg",
+    "chars/temp/heads_v4/0540_1_1.jpg",
+    "chars/temp/heads_v4/0542_2_1.jpg",
+    "chars/temp/heads_v4/0707_5_1.jpg",
     "chars/temp/heads_v4/0708_4_1.jpg",
     "chars/temp/heads_v4/0708_5_1.jpg",
-    "chars/temp/heads_v4/0707_5_1.jpg",
     "chars/temp/heads_v4/0748_5_1.jpg",
-    "chars/temp/heads_v4/0750_4_1.jpg",
     "chars/temp/heads_v4/0749_5_2.jpg",
+    "chars/temp/heads_v4/0750_4_1.jpg",
     "chars/temp/heads_v4/0785_5_1.jpg",
     "chars/temp/heads_v4/0960_2_1.jpg",
-    "chars/temp/heads_v4/0540_1_1.jpg",
     "chars/temp/heads_v4/0964_4_1.jpg",
-    "chars/temp/heads_v4/0228_1_1.jpg",
-    "chars/temp/heads_v4/0220_4_1.jpg",
-    "chars/temp/heads_v4/0542_2_1.jpg",
-    "chars/temp/heads_v4/0513_5_1.jpg",
     "data/refs/wuxian_L1.jpg",
     "data/refs/wuxian_L2.jpg",
     "data/refs/wuxian_L3.jpg",
     "data/refs/wuxian_L4.jpg"
    ],
    "entries": [
+    {
+     "file": "chars/temp/heads_v4/0220_4_1.jpg",
+     "person": "无限",
+     "page": 220,
+     "desc": "深蓝双髻发型，蓝瞳，戴蓝色发饰，穿浅色衣领",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0228_1_1.jpg",
+     "person": "无限",
+     "page": 228,
+     "desc": "深蓝长发，浅蓝眼眸，白色头带缠绕额前",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0513_5_1.jpg",
+     "person": "无限",
+     "page": 513,
+     "desc": "黑色中长发带蓝饰，蓝瞳，张嘴惊讶表情",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0540_1_1.jpg",
+     "person": "无限",
+     "page": 540,
+     "desc": "深蓝长直发，浅蓝瞳孔，无配饰，表情严肃",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0542_2_1.jpg",
+     "person": "无限",
+     "page": 542,
+     "desc": "深蓝短发，浅蓝瞳孔，眉形锐利，戴深色头带",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0707_5_1.jpg",
+     "person": "无限",
+     "page": 707,
+     "desc": "",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
     {
      "file": "chars/temp/heads_v4/0708_4_1.jpg",
      "person": "无限",
@@ -980,25 +1195,9 @@
      "confirmed_panel": true
     },
     {
-     "file": "chars/temp/heads_v4/0707_5_1.jpg",
-     "person": "无限",
-     "page": 707,
-     "desc": "",
-     "source": "用户点名(heads_v4)",
-     "confirmed_panel": true
-    },
-    {
      "file": "chars/temp/heads_v4/0748_5_1.jpg",
      "person": "无限",
      "page": 748,
-     "desc": "",
-     "source": "用户点名(heads_v4)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/temp/heads_v4/0750_4_1.jpg",
-     "person": "无限",
-     "page": 750,
      "desc": "",
      "source": "用户点名(heads_v4)",
      "confirmed_panel": true
@@ -1008,6 +1207,14 @@
      "person": "无限",
      "page": 749,
      "desc": "深蓝短发，浅绿眼，表情平静，穿蓝白衣",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0750_4_1.jpg",
+     "person": "无限",
+     "page": 750,
+     "desc": "",
      "source": "用户点名(heads_v4)",
      "confirmed_panel": true
     },
@@ -1028,50 +1235,10 @@
      "confirmed_panel": true
     },
     {
-     "file": "chars/temp/heads_v4/0540_1_1.jpg",
-     "person": "无限",
-     "page": 540,
-     "desc": "深蓝长直发，浅蓝瞳孔，无配饰，表情严肃",
-     "source": "用户点名(heads_v4)",
-     "confirmed_panel": true
-    },
-    {
      "file": "chars/temp/heads_v4/0964_4_1.jpg",
      "person": "无限",
      "page": 964,
      "desc": "深蓝长发，额前有白带，黑瞳，戴蓝色耳饰",
-     "source": "用户点名(heads_v4)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/temp/heads_v4/0228_1_1.jpg",
-     "person": "无限",
-     "page": 228,
-     "desc": "深蓝长发，浅蓝眼眸，白色头带缠绕额前",
-     "source": "用户点名(heads_v4)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/temp/heads_v4/0220_4_1.jpg",
-     "person": "无限",
-     "page": 220,
-     "desc": "深蓝双髻发型，蓝瞳，戴蓝色发饰，穿浅色衣领",
-     "source": "用户点名(heads_v4)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/temp/heads_v4/0542_2_1.jpg",
-     "person": "无限",
-     "page": 542,
-     "desc": "深蓝短发，浅蓝瞳孔，眉形锐利，戴深色头带",
-     "source": "用户点名(heads_v4)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/temp/heads_v4/0513_5_1.jpg",
-     "person": "无限",
-     "page": 513,
-     "desc": "黑色中长发带蓝饰，蓝瞳，张嘴惊讶表情",
      "source": "用户点名(heads_v4)",
      "confirmed_panel": true
     },
@@ -1128,18 +1295,70 @@
   },
   "玄离": {
    "files": [
+    "chars/temp/heads_v4/0043_4_1.jpg",
+    "chars/temp/heads_v4/0075_1_1.jpg",
+    "chars/temp/heads_v4/0090_3_3.jpg",
+    "chars/temp/heads_v4/0100_4_2.jpg",
+    "chars/temp/heads_v4/0152_4_2.jpg",
     "chars/temp/heads_v4/0157_7_3.jpg",
     "chars/temp/heads_v4/0157_7_1.jpg",
-    "chars/temp/heads_v4/0152_4_2.jpg",
+    "chars/temp/heads_v4/0304_2_1.jpg",
+    "chars/temp/heads_v4/0304_4_1.jpg",
+    "chars/temp/heads_v4/0304_5_1.jpg",
+    "chars/temp/heads_v4/0304_7_1.jpg",
+    "chars/temp/heads_v4/0386_2_1.jpg",
     "chars/temp/heads_v4/0454_4_2.jpg",
+    "chars/temp/heads_v4/0596_5_1.jpg",
+    "chars/temp/heads_v4/0747_3_1.jpg",
     "chars/temp/heads_v4/0858_4_1.jpg",
+    "chars/temp/heads_v4/0875_3_1.jpg",
+    "chars/temp/heads_v4/0892_4_1.jpg",
     "chars/temp/heads_v4/0917_5_2.jpg",
     "chars/temp/heads_v4/0933_7_1.jpg",
     "chars/temp/heads_v4/0942_6_1.jpg",
-    "chars/temp/heads_v4/0043_4_1.jpg",
-    "chars/temp/heads_v4/0075_1_1.jpg"
+    "chars/temp/heads_v4/0944_2_1.jpg"
    ],
    "entries": [
+    {
+     "file": "chars/temp/heads_v4/0043_4_1.jpg",
+     "person": "玄离",
+     "page": 43,
+     "desc": "深蓝短发，尖耳，闭眼微笑，红绳项链，白内衫蓝外袍",
+     "source": "确认图(679ac59种子)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0075_1_1.jpg",
+     "person": "玄离",
+     "page": 75,
+     "desc": "深蓝短发，尖耳，红绳项链，浅色衣领",
+     "source": "确认图(679ac59种子)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0090_3_3.jpg",
+     "person": "玄离",
+     "page": 90,
+     "desc": "深蓝黑中长发，紫瞳，红绳项链",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0100_4_2.jpg",
+     "person": "玄离",
+     "page": 100,
+     "desc": "灰黑短发，尖耳，紫瞳，戴红绳项链",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0152_4_2.jpg",
+     "person": "玄离",
+     "page": 152,
+     "desc": "深蓝短发微卷，紫瞳，戴红绳项链，尖耳",
+     "source": "确认图(679ac59种子)",
+     "confirmed_panel": false
+    },
     {
      "file": "chars/temp/heads_v4/0157_7_3.jpg",
      "person": "玄离",
@@ -1157,12 +1376,44 @@
      "confirmed_panel": true
     },
     {
-     "file": "chars/temp/heads_v4/0152_4_2.jpg",
+     "file": "chars/temp/heads_v4/0304_2_1.jpg",
      "person": "玄离",
-     "page": 152,
-     "desc": "深蓝短发微卷，紫瞳，戴红绳项链，尖耳",
-     "source": "确认图(679ac59种子)",
-     "confirmed_panel": false
+     "page": 304,
+     "desc": "",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0304_4_1.jpg",
+     "person": "玄离",
+     "page": 304,
+     "desc": "深蓝中长发，侧脸，浅瞳，戴眼镜",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0304_5_1.jpg",
+     "person": "玄离",
+     "page": 304,
+     "desc": "",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0304_7_1.jpg",
+     "person": "玄离",
+     "page": 304,
+     "desc": "黑色中长发，紫瞳，戴红绳项链与耳饰",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0386_2_1.jpg",
+     "person": "玄离",
+     "page": 386,
+     "desc": "",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
     },
     {
      "file": "chars/temp/heads_v4/0454_4_2.jpg",
@@ -1173,12 +1424,44 @@
      "confirmed_panel": false
     },
     {
+     "file": "chars/temp/heads_v4/0596_5_1.jpg",
+     "person": "玄离",
+     "page": 596,
+     "desc": "深蓝黑短发，尖耳，泪眼，红领巾",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0747_3_1.jpg",
+     "person": "玄离",
+     "page": 747,
+     "desc": "深蓝黑短发带尖耳，紫瞳，红绳项链",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
      "file": "chars/temp/heads_v4/0858_4_1.jpg",
      "person": "玄离",
      "page": 858,
      "desc": "深蓝长发侧分，尖耳，戴金环耳饰",
      "source": "确认图(679ac59种子)",
      "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0875_3_1.jpg",
+     "person": "玄离",
+     "page": 875,
+     "desc": "",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0892_4_1.jpg",
+     "person": "玄离",
+     "page": 892,
+     "desc": "深蓝短发，尖耳，紫瞳，戴红绳项链",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
     },
     {
      "file": "chars/temp/heads_v4/0917_5_2.jpg",
@@ -1205,38 +1488,39 @@
      "confirmed_panel": false
     },
     {
-     "file": "chars/temp/heads_v4/0043_4_1.jpg",
+     "file": "chars/temp/heads_v4/0944_2_1.jpg",
      "person": "玄离",
-     "page": 43,
-     "desc": "深蓝短发，尖耳，闭眼微笑，红绳项链，白内衫蓝外袍",
-     "source": "确认图(679ac59种子)",
-     "confirmed_panel": false
-    },
-    {
-     "file": "chars/temp/heads_v4/0075_1_1.jpg",
-     "person": "玄离",
-     "page": 75,
-     "desc": "深蓝短发，尖耳，红绳项链，浅色衣领",
-     "source": "确认图(679ac59种子)",
-     "confirmed_panel": false
+     "page": 944,
+     "desc": "深蓝短发，尖耳，浅灰瞳，戴红绳项链",
+     "source": "用户确认(簇1153)",
+     "confirmed_panel": true
     }
    ],
-   "n": 10,
+   "n": 22,
    "pages": [
     43,
     75,
+    90,
+    100,
     152,
     157,
+    304,
+    386,
     454,
+    596,
+    747,
     858,
+    875,
+    892,
     917,
     933,
-    942
+    942,
+    944
    ],
-   "page_count": 9
+   "page_count": 18
   }
  },
- "total": 121,
+ "total": 150,
  "dropped_no_v4": [
   {
    "file": "chars/heads/p0230_2_1.jpg",
@@ -1282,6 +1566,22 @@
   {
    "file": "chars/temp/heads_v4/0302_3_1.jpg",
    "note": "0302_3_2 的同页同格邻图，一并存疑"
+  },
+  {
+   "file": "chars/temp/heads_v4/0711_5_1.jpg",
+   "note": "用户指认簇1153中不是玄离"
+  },
+  {
+   "file": "chars/temp/heads_v4/1011_4_1.jpg",
+   "note": "用户指认簇1153中不是玄离"
+  },
+  {
+   "file": "chars/temp/heads_v4/1012_4_1.jpg",
+   "note": "用户指认簇1153中不是玄离"
+  },
+  {
+   "file": "chars/temp/heads_v4/1013_2_2.jpg",
+   "note": "用户指认簇1153中不是玄离"
   }
  ]
 }

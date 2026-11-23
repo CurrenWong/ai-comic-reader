@@ -7,7 +7,7 @@ import os
 os.chdir(r'D:\Project\AI_comic_reader')
 unk = json.load(io.open('data/clusters/unknown_clusters.json', encoding='utf-8'))
 st = json.load(io.open('data/clusters/cluster_stats.json', encoding='utf-8'))
-CONFIRMED = {1294}      # 已由用户确认为清凝，从「未确认」里剔除
+CONFIRMED = {1294, 1346, 1153}   # 已确认：1294=清凝、1346=老君、1153=玄离
 unk = [c for c in unk if c['cluster'] not in CONFIRMED]
 unk.sort(key=lambda c: -c['n'])
 

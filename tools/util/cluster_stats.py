@@ -78,12 +78,14 @@ def load(tag):
 si_idx, si = load('siglipbasepatch16224')
 heads = sorted(H4 + os.path.basename(p) for p in os.listdir(H4) if p.endswith('.jpg'))
 
-# 原 44 锚点 = 来源不是「用户确认(簇1294*)」的 heads_v4 条目
+# 原 44 锚点 = 只能用最初那批来源（用户确认图 + 用户点名 heads_v4）。
+# 之后各轮用户陆续确认的簇不能再进这里，否则聚类输入变化 → 簇号漂移。
+ORIG_SRC = ('确认图(679ac59种子)', '用户点名(heads_v4)')
 orig_anch, orig_tags = [], []
 for p in PEOPLE:
     for e in final['person'][p]['entries']:
         f = e['file'].replace('\\', '/')
-        if f.startswith(H4) and not e['source'].startswith('用户确认(簇1294'):
+        if f.startswith(H4) and e['source'] in ORIG_SRC:
             orig_anch.append(f)
             orig_tags.append(p)
 print('用于聚类的原锚点 %d 个' % len(orig_anch))
@@ -138,7 +140,10 @@ for lo, hi, name in BUCK:
           % (name, len(ls), len(ls) / len(mem) * 100, nh, nh / len(heads) * 100))
 
 top_unk = sorted(unk_cl, key=lambda l: -len(mem[l]))[:25]
-print('\n最大的 25 个未确认簇：')
+ubig = [l for l in unk_cl if len(mem[l]) >= 11]
+print('\n未确认簇 %d 个；其中 ≥11 张的 %d 个（%d 张头图）'
+      % (len(unk_cl), len(ubig), sum(len(mem[l]) for l in ubig)))
+print('最大的 25 个未确认簇：')
 for l in top_unk[:15]:
     fs = sorted(mem[l])
     print('  簇%-6d %3d 张  起始 %s' % (l, len(fs), os.path.basename(fs[0])))
@@ -146,6 +151,8 @@ for l in top_unk[:15]:
 json.dump({'n_clusters': len(mem), 'n_heads': len(heads),
            'known_clusters': len(known_cl), 'unknown_clusters': len(unk_cl),
            'heads_in_known': heads_known, 'heads_in_unknown': heads_unk,
+           'unknown_big_clusters': len(ubig),
+           'unknown_big_heads': sum(len(mem[l]) for l in ubig),
            'per_person': {p: {'clusters': len(confirmed_cl[p]),
                               'heads': sum(len(mem[l]) for l in confirmed_cl[p])}
                           for p in PEOPLE},
