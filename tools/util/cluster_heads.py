@@ -133,21 +133,34 @@ CELL, COLS = 150, 12
 
 
 def sheet(files, labels, path, title, rows_max=6):
-    files, labels = files[:COLS * rows_max], labels[:COLS * rows_max]
-    if not files:
-        return
-    rows_n = (len(files) + COLS - 1) // COLS
-    im = Image.new('RGB', (COLS * CELL, rows_n * (CELL + 18) + 26), (255, 255, 255))
-    d = ImageDraw.Draw(im)
-    d.text((6, 5), title, fill=(150, 0, 0), font=font)
-    for k, f in enumerate(files):
-        im_ = Image.open(f).convert('RGB')
-        im_.thumbnail((CELL - 6, CELL - 6))
-        x, y = (k % COLS) * CELL, 26 + (k // COLS) * (CELL + 18)
-        im.paste(im_, (x + 3, y + 2))
-        d.text((x + 3, y + CELL - 2), labels[k], fill=(90, 90, 90), font=font)
-    im.save(path, quality=92)
-    print('-> %s (%d 张)' % (path, len(files)))
+    """出拼图；超过一页上限时自动分页（文件名加 _pN），标题标注 N/M 张。
+
+    教训：早期版本静默截断到 12×6=72 张，导致用户只看到 75 张簇的前 72 张。
+    """
+    per = COLS * rows_max
+    root, ext = os.path.splitext(path)
+    n_pages = max(1, (len(files) + per - 1) // per)
+    for pi in range(n_pages):
+        fs = files[pi * per:(pi + 1) * per]
+        ls = labels[pi * per:(pi + 1) * per]
+        if not fs:
+            continue
+        p = path if n_pages == 1 else '%s_p%d%s' % (root, pi + 1, ext)
+        t = title if n_pages == 1 else '%s（第 %d/%d 页，第 %d–%d 张，共 %d 张）' % (
+            title, pi + 1, n_pages, pi * per + 1, pi * per + len(fs), len(files))
+        rows_n = (len(fs) + COLS - 1) // COLS
+        im = Image.new('RGB', (COLS * CELL, rows_n * (CELL + 18) + 26),
+                       (255, 255, 255))
+        d = ImageDraw.Draw(im)
+        d.text((6, 5), t, fill=(150, 0, 0), font=font)
+        for k, f in enumerate(fs):
+            im_ = Image.open(f).convert('RGB')
+            im_.thumbnail((CELL - 6, CELL - 6))
+            x, y = (k % COLS) * CELL, 26 + (k // COLS) * (CELL + 18)
+            im.paste(im_, (x + 3, y + 2))
+            d.text((x + 3, y + CELL - 2), ls[k], fill=(90, 90, 90), font=font)
+        im.save(p, quality=92)
+        print('-> %s (%d 张)' % (p, len(fs)))
 
 
 anchor_set = {f for p in PEOPLE for f in anch[p]}
