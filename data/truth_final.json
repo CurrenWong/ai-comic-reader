@@ -5,25 +5,95 @@
  "person": {
   "清凝": {
    "files": [
-    "chars/temp/heads_v4/0105_2_1.jpg",
-    "chars/temp/heads_v4/0048_4_1.jpg",
     "chars/temp/heads_v4/0017_3_2.jpg",
+    "chars/temp/heads_v4/0048_4_1.jpg",
+    "chars/temp/heads_v4/0055_5_3.jpg",
+    "chars/temp/heads_v4/0056_5_1.jpg",
+    "chars/temp/heads_v4/0072_4_1.jpg",
+    "chars/temp/heads_v4/0075_2_3.jpg",
+    "chars/temp/heads_v4/0076_3_1.jpg",
+    "chars/temp/heads_v4/0082_4_1.jpg",
+    "chars/temp/heads_v4/0083_3_1.jpg",
+    "chars/temp/heads_v4/0090_3_1.jpg",
+    "chars/temp/heads_v4/0091_5_3.jpg",
+    "chars/temp/heads_v4/0091_6_1.jpg",
+    "chars/temp/heads_v4/0100_4_3.jpg",
+    "chars/temp/heads_v4/0105_2_1.jpg",
     "chars/temp/heads_v4/0108_3_1.jpg",
     "chars/temp/heads_v4/0126_5_1.jpg",
+    "chars/temp/heads_v4/0126_4_3.jpg",
+    "chars/temp/heads_v4/0126_5_4.jpg",
+    "chars/temp/heads_v4/0132_5_2.jpg",
     "chars/temp/heads_v4/0134_4_1.jpg",
+    "chars/temp/heads_v4/0146_4_1.jpg",
+    "chars/temp/heads_v4/0164_5_4.jpg",
     "chars/temp/heads_v4/0169_2_2.jpg",
     "chars/temp/heads_v4/0170_2_2.jpg",
+    "chars/temp/heads_v4/0181_5_2.jpg",
+    "chars/temp/heads_v4/0198_2_1.jpg",
+    "chars/temp/heads_v4/0198_3_2.jpg",
+    "chars/temp/heads_v4/0206_4_1.jpg",
+    "chars/temp/heads_v4/0209_10_3.jpg",
+    "chars/temp/heads_v4/0209_9_5.jpg",
+    "chars/temp/heads_v4/0215_4_2.jpg",
+    "chars/temp/heads_v4/0263_5_2.jpg",
+    "chars/temp/heads_v4/0265_3_1.jpg",
+    "chars/temp/heads_v4/0274_4_1.jpg",
     "chars/temp/heads_v4/0286_4_2.jpg",
-    "chars/temp/heads_v4/0643_4_2.jpg"
+    "chars/temp/heads_v4/0302_3_1.jpg",
+    "chars/temp/heads_v4/0305_3_1.jpg",
+    "chars/temp/heads_v4/0323_1_1.jpg",
+    "chars/temp/heads_v4/0324_4_1.jpg",
+    "chars/temp/heads_v4/0325_1_1.jpg",
+    "chars/temp/heads_v4/0333_3_1.jpg",
+    "chars/temp/heads_v4/0337_3_1.jpg",
+    "chars/temp/heads_v4/0337_4_2.jpg",
+    "chars/temp/heads_v4/0347_3_2.jpg",
+    "chars/temp/heads_v4/0347_4_3.jpg",
+    "chars/temp/heads_v4/0353_4_2.jpg",
+    "chars/temp/heads_v4/0362_3_2.jpg",
+    "chars/temp/heads_v4/0371_5_1.jpg",
+    "chars/temp/heads_v4/0373_3_1.jpg",
+    "chars/temp/heads_v4/0373_5_1.jpg",
+    "chars/temp/heads_v4/0411_5_2.jpg",
+    "chars/temp/heads_v4/0412_5_1.jpg",
+    "chars/temp/heads_v4/0455_3_1.jpg",
+    "chars/temp/heads_v4/0459_2_1.jpg",
+    "chars/temp/heads_v4/0459_3_1.jpg",
+    "chars/temp/heads_v4/0465_1_1.jpg",
+    "chars/temp/heads_v4/0467_6_1.jpg",
+    "chars/temp/heads_v4/0477_5_1.jpg",
+    "chars/temp/heads_v4/0482_5_1.jpg",
+    "chars/temp/heads_v4/0492_3_4.jpg",
+    "chars/temp/heads_v4/0492_4_3.jpg",
+    "chars/temp/heads_v4/0493_4_3.jpg",
+    "chars/temp/heads_v4/0494_3_1.jpg",
+    "chars/temp/heads_v4/0524_5_1.jpg",
+    "chars/temp/heads_v4/0552_4_1.jpg",
+    "chars/temp/heads_v4/0556_5_1.jpg",
+    "chars/temp/heads_v4/0556_6_1.jpg",
+    "chars/temp/heads_v4/0563_6_1.jpg",
+    "chars/temp/heads_v4/0616_3_2.jpg",
+    "chars/temp/heads_v4/0624_1_1.jpg",
+    "chars/temp/heads_v4/0638_4_1.jpg",
+    "chars/temp/heads_v4/0640_2_1.jpg",
+    "chars/temp/heads_v4/0643_4_2.jpg",
+    "chars/temp/heads_v4/0731_6_1.jpg",
+    "chars/temp/heads_v4/0739_4_2.jpg",
+    "chars/temp/heads_v4/0821_2_2.jpg",
+    "chars/temp/heads_v4/0825_3_2.jpg",
+    "chars/temp/heads_v4/0825_5_1.jpg",
+    "chars/temp/heads_v4/0828_6_3.jpg",
+    "chars/temp/heads_v4/0841_9_1.jpg"
    ],
    "entries": [
     {
-     "file": "chars/temp/heads_v4/0105_2_1.jpg",
+     "file": "chars/temp/heads_v4/0017_3_2.jpg",
      "person": "清凝",
-     "page": 105,
-     "desc": "黑色齐刘海短发，蓝绿色大眼，无配饰",
+     "page": 17,
+     "desc": "深棕齐刘海短发，蓝绿色眼，双马尾小辫",
      "source": "确认图(679ac59种子)",
-     "confirmed_panel": true
+     "confirmed_panel": false
     },
     {
      "file": "chars/temp/heads_v4/0048_4_1.jpg",
@@ -34,12 +104,100 @@
      "confirmed_panel": true
     },
     {
-     "file": "chars/temp/heads_v4/0017_3_2.jpg",
+     "file": "chars/temp/heads_v4/0055_5_3.jpg",
      "person": "清凝",
-     "page": 17,
-     "desc": "深棕齐刘海短发，蓝绿色眼，双马尾小辫",
+     "page": 55,
+     "desc": "黑色双髻发，蓝瞳，额前碎发，发间红饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0056_5_1.jpg",
+     "person": "清凝",
+     "page": 56,
+     "desc": "黑色卷发双髻，浅棕瞳，蓝绿衣领配青色发带",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0072_4_1.jpg",
+     "person": "清凝",
+     "page": 72,
+     "desc": "黑色短卷发双髻，大圆眼，浅蓝衣领，红绳项链",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0075_2_3.jpg",
+     "person": "清凝",
+     "page": 75,
+     "desc": "黑色蓬松短发，大圆眼，无明显配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0076_3_1.jpg",
+     "person": "清凝",
+     "page": 76,
+     "desc": "黑色齐肩短发，大圆眼，浅色衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0082_4_1.jpg",
+     "person": "清凝",
+     "page": 82,
+     "desc": "黑色齐肩短发，蓝瞳，戴蓝色衣领与手环",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0083_3_1.jpg",
+     "person": "清凝",
+     "page": 83,
+     "desc": "黑色卷短发，大圆眼，浅棕瞳，无配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0090_3_1.jpg",
+     "person": "清凝",
+     "page": 90,
+     "desc": "黑色齐肩卷发，圆睁大眼，浅色衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0091_5_3.jpg",
+     "person": "清凝",
+     "page": 91,
+     "desc": "黑色盘发，蓝瞳，戴青色耳饰与浅绿衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0091_6_1.jpg",
+     "person": "清凝",
+     "page": 91,
+     "desc": "黑色短发扎小髻，蓝瞳，浅绿衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0100_4_3.jpg",
+     "person": "清凝",
+     "page": 100,
+     "desc": "黑发双髻，蓝绿瞳，穿浅色衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0105_2_1.jpg",
+     "person": "清凝",
+     "page": 105,
+     "desc": "黑色齐刘海短发，蓝绿色大眼，无配饰",
      "source": "确认图(679ac59种子)",
-     "confirmed_panel": false
+     "confirmed_panel": true
     },
     {
      "file": "chars/temp/heads_v4/0108_3_1.jpg",
@@ -58,12 +216,52 @@
      "confirmed_panel": false
     },
     {
+     "file": "chars/temp/heads_v4/0126_4_3.jpg",
+     "person": "清凝",
+     "page": 126,
+     "desc": "黑短发双髻，圆眼，浅肤色，无配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0126_5_4.jpg",
+     "person": "清凝",
+     "page": 126,
+     "desc": "黑色短发齐刘海，黑瞳，无显著配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0132_5_2.jpg",
+     "person": "清凝",
+     "page": 132,
+     "desc": "深棕短发双髻，浅蓝大眼，穿浅色衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
      "file": "chars/temp/heads_v4/0134_4_1.jpg",
      "person": "清凝",
      "page": 134,
      "desc": "黑色齐刘海双马尾，蓝瞳，浅蓝衣领",
      "source": "确认图(679ac59种子)",
      "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0146_4_1.jpg",
+     "person": "清凝",
+     "page": 146,
+     "desc": "黑色齐肩短发，蓝瞳，张嘴大笑，浅蓝衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0164_5_4.jpg",
+     "person": "清凝",
+     "page": 164,
+     "desc": "深棕卷发，蓝眸，张嘴惊讶，蓝发饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
     },
     {
      "file": "chars/temp/heads_v4/0169_2_2.jpg",
@@ -82,6 +280,86 @@
      "confirmed_panel": true
     },
     {
+     "file": "chars/temp/heads_v4/0181_5_2.jpg",
+     "person": "清凝",
+     "page": 181,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0198_2_1.jpg",
+     "person": "清凝",
+     "page": 198,
+     "desc": "黑色齐刘海短发，大圆眼，浅色衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0198_3_2.jpg",
+     "person": "清凝",
+     "page": 198,
+     "desc": "黑色齐肩卷发，大眼，浅肤色",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0206_4_1.jpg",
+     "person": "清凝",
+     "page": 206,
+     "desc": "黑色短卷发，蓝瞳，戴耳饰，浅色衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0209_10_3.jpg",
+     "person": "清凝",
+     "page": 209,
+     "desc": "黑短发双髻，大眼圆睁，浅蓝衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0209_9_5.jpg",
+     "person": "清凝",
+     "page": 209,
+     "desc": "深棕短发，圆眼，浅蓝衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0215_4_2.jpg",
+     "person": "清凝",
+     "page": 215,
+     "desc": "深棕短卷发，绿瞳，尖耳，穿绿衣",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0263_5_2.jpg",
+     "person": "清凝",
+     "page": 263,
+     "desc": "黑色齐刘海短发，大圆眼，浅色衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0265_3_1.jpg",
+     "person": "清凝",
+     "page": 265,
+     "desc": "黑色中短发，蓝瞳，浅绿内搭配白外衫",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0274_4_1.jpg",
+     "person": "清凝",
+     "page": 274,
+     "desc": "黑色齐肩短发，蓝瞳，面带微笑",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
      "file": "chars/temp/heads_v4/0286_4_2.jpg",
      "person": "清凝",
      "page": 286,
@@ -90,28 +368,438 @@
      "confirmed_panel": false
     },
     {
+     "file": "chars/temp/heads_v4/0302_3_1.jpg",
+     "person": "清凝",
+     "page": 302,
+     "desc": "深棕短卷发，蓝绿色大眼，无显著配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0305_3_1.jpg",
+     "person": "清凝",
+     "page": 305,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0323_1_1.jpg",
+     "person": "清凝",
+     "page": 323,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0324_4_1.jpg",
+     "person": "清凝",
+     "page": 324,
+     "desc": "黑色卷短发，蓝绿色大眼，双辫垂肩",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0325_1_1.jpg",
+     "person": "清凝",
+     "page": 325,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0333_3_1.jpg",
+     "person": "清凝",
+     "page": 333,
+     "desc": "黑色齐肩短发，深色眼眸，青绿色上衣",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0337_3_1.jpg",
+     "person": "清凝",
+     "page": 337,
+     "desc": "黑色齐肩短发，蓝瞳，浅色衣领配青色背带",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0337_4_2.jpg",
+     "person": "清凝",
+     "page": 337,
+     "desc": "黑色齐刘海短发，蓝绿色大眼，白衫青领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0347_3_2.jpg",
+     "person": "清凝",
+     "page": 347,
+     "desc": "黑色齐肩短发，圆脸小眼，无配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0347_4_3.jpg",
+     "person": "清凝",
+     "page": 347,
+     "desc": "黑色齐肩短发，圆脸，小眼，无配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0353_4_2.jpg",
+     "person": "清凝",
+     "page": 353,
+     "desc": "黑色齐刘海短发，蓝眼睛，无配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0362_3_2.jpg",
+     "person": "清凝",
+     "page": 362,
+     "desc": "深棕中长发，蓝大眼，微张嘴，浅蓝衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0371_5_1.jpg",
+     "person": "清凝",
+     "page": 371,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0373_3_1.jpg",
+     "person": "清凝",
+     "page": 373,
+     "desc": "黑色齐肩卷发，蓝瞳，白衫青背心绿腰带",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0373_5_1.jpg",
+     "person": "清凝",
+     "page": 373,
+     "desc": "黑色齐刘海短发，蓝绿色眼眸，浅蓝围裙领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0411_5_2.jpg",
+     "person": "清凝",
+     "page": 411,
+     "desc": "黑色齐肩卷发，浅绿外衣，白内衬",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0412_5_1.jpg",
+     "person": "清凝",
+     "page": 412,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0455_3_1.jpg",
+     "person": "清凝",
+     "page": 455,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0459_2_1.jpg",
+     "person": "清凝",
+     "page": 459,
+     "desc": "黑色齐刘海短发，浅棕瞳，蓝绿色发饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0459_3_1.jpg",
+     "person": "清凝",
+     "page": 459,
+     "desc": "黑色齐刘海短发，蓝绿色发饰，大眼，浅绿衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0465_1_1.jpg",
+     "person": "清凝",
+     "page": 465,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0467_6_1.jpg",
+     "person": "清凝",
+     "page": 467,
+     "desc": "黑色齐肩短发，大圆眼，浅绿色瞳孔，穿浅绿衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0477_5_1.jpg",
+     "person": "清凝",
+     "page": 477,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0482_5_1.jpg",
+     "person": "清凝",
+     "page": 482,
+     "desc": "黑色盘发配青色发饰，浅褐瞳，穿青白相间衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0492_3_4.jpg",
+     "person": "清凝",
+     "page": 492,
+     "desc": "黑色长发带蓝饰，蓝瞳，发间有青色发饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0492_4_3.jpg",
+     "person": "清凝",
+     "page": 492,
+     "desc": "黑色双髻长发，蓝瞳，面带微笑，发间有青色饰物",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0493_4_3.jpg",
+     "person": "清凝",
+     "page": 493,
+     "desc": "黑色齐刘海长发，蓝绿色大眼，双辫垂肩，绿衣黄带",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0494_3_1.jpg",
+     "person": "清凝",
+     "page": 494,
+     "desc": "黑色齐刘海短发，蓝瞳，头戴青色蝴蝶结",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0524_5_1.jpg",
+     "person": "清凝",
+     "page": 524,
+     "desc": "黑色齐刘海短发，蓝瞳，青绿衣领配蓝色发饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0552_4_1.jpg",
+     "person": "清凝",
+     "page": 552,
+     "desc": "黑色长发双马尾，蓝瞳，红蝴蝶结领饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0556_5_1.jpg",
+     "person": "清凝",
+     "page": 556,
+     "desc": "黑色双髻发型，深色瞳孔，头戴蓝色发饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0556_6_1.jpg",
+     "person": "清凝",
+     "page": 556,
+     "desc": "黑色双髻发型，深色瞳孔，头戴蓝色发饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0563_6_1.jpg",
+     "person": "清凝",
+     "page": 563,
+     "desc": "黑色双髻短发，蓝瞳，粉色发绳",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0616_3_2.jpg",
+     "person": "清凝",
+     "page": 616,
+     "desc": "黑色齐肩卷发，大圆眼，穿粉白相间服饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0624_1_1.jpg",
+     "person": "清凝",
+     "page": 624,
+     "desc": "黑色短发扎蓝蝴蝶结，蓝瞳，戴蓝色发饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0638_4_1.jpg",
+     "person": "清凝",
+     "page": 638,
+     "desc": "黑色齐肩短发，蓝瞳，双辫发型，穿绿衣黄领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0640_2_1.jpg",
+     "person": "清凝",
+     "page": 640,
+     "desc": "黑色齐肩短发，大圆眼，浅色衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
      "file": "chars/temp/heads_v4/0643_4_2.jpg",
      "person": "清凝",
      "page": 643,
      "desc": "黑色齐刘海短发，双马尾，蓝瞳，绿黄相间衣领",
      "source": "确认图(679ac59种子)",
      "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0731_6_1.jpg",
+     "person": "清凝",
+     "page": 731,
+     "desc": "黑色齐肩短发，大圆眼，浅绿衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0739_4_2.jpg",
+     "person": "清凝",
+     "page": 739,
+     "desc": "黑色齐肩短发，青绿色大眼，戴黑色发带，穿绿衣",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0821_2_2.jpg",
+     "person": "清凝",
+     "page": 821,
+     "desc": "黑色齐肩短发带刘海，蓝绿色大眼，无配饰",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0825_3_2.jpg",
+     "person": "清凝",
+     "page": 825,
+     "desc": "黑色齐刘海短发，大眼，浅蓝上衣",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0825_5_1.jpg",
+     "person": "清凝",
+     "page": 825,
+     "desc": "",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0828_6_3.jpg",
+     "person": "清凝",
+     "page": 828,
+     "desc": "黑色齐刘海短发，蓝绿色瞳孔，浅绿上衣配粉领结",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0841_9_1.jpg",
+     "person": "清凝",
+     "page": 841,
+     "desc": "黑色齐刘海短发，笑眼，浅绿衣领",
+     "source": "用户确认(簇1294)",
+     "confirmed_panel": true
     }
    ],
-   "n": 10,
+   "n": 80,
    "pages": [
     17,
     48,
+    55,
+    56,
+    72,
+    75,
+    76,
+    82,
+    83,
+    90,
+    91,
+    100,
     105,
     108,
     126,
+    132,
     134,
+    146,
+    164,
     169,
     170,
+    181,
+    198,
+    206,
+    209,
+    215,
+    263,
+    265,
+    274,
     286,
-    643
+    302,
+    305,
+    323,
+    324,
+    325,
+    333,
+    337,
+    347,
+    353,
+    362,
+    371,
+    373,
+    411,
+    412,
+    455,
+    459,
+    465,
+    467,
+    477,
+    482,
+    492,
+    493,
+    494,
+    524,
+    552,
+    556,
+    563,
+    616,
+    624,
+    638,
+    640,
+    643,
+    731,
+    739,
+    821,
+    825,
+    828,
+    841
    ],
-   "page_count": 10
+   "page_count": 68
   },
   "老君": {
    "files": [
@@ -518,7 +1206,7 @@
    "page_count": 9
   }
  },
- "total": 48,
+ "total": 118,
  "dropped_no_v4": [
   {
    "file": "chars/heads/p0230_2_1.jpg",
@@ -549,6 +1237,37 @@
    "file": "chars/heads/p0542_5_1.jpg",
    "page": 542,
    "reason": "heads_v4 无同格对应；按「head 用 v4 覆盖」不纳入（原图已移入 _trash/）"
+  }
+ ],
+ "pending_confirm": [
+  {
+   "file": "chars/temp/heads_v4/0858_4_2.jpg",
+   "person": "清凝",
+   "note": "簇1294 成员但拼图未显示（第73-75张），待确认"
+  },
+  {
+   "file": "chars/temp/heads_v4/0891_4_2.jpg",
+   "person": "清凝",
+   "note": "簇1294 成员但拼图未显示（第73-75张），待确认"
+  },
+  {
+   "file": "chars/temp/heads_v4/0945_2_1.jpg",
+   "person": "清凝",
+   "note": "簇1294 成员但拼图未显示（第73-75张），待确认"
+  }
+ ],
+ "excluded_by_user": [
+  {
+   "file": "chars/temp/heads_v4/0247_3_1.jpg",
+   "note": "用户指认「0247」不是清凝"
+  },
+  {
+   "file": "chars/temp/heads_v4/0302_3_2.jpg",
+   "note": "用户指认不是清凝"
+  },
+  {
+   "file": "chars/temp/heads_v4/0302_3_1.jpg",
+   "note": "0302_3_2 的同页同格邻图，一并存疑"
   }
  ]
 }

@@ -1,0 +1,83 @@
+锚点 118 个（heads_v4 114 / 参考图 4）
+
+=== CLIP ViT-B/32（118 锚点）===
+  留一 1-NN 87.3%   留一最近类中心 86.4%
+  域内 heads_v4 87.7%（114 张）   域外参考图 75.0%（4 张）
+   清凝   79/80 = 99%
+   老君   6/10 = 60%
+   无限   12/18 = 67%
+   玄离   6/10 = 60%
+  错分 15 条：
+     chars/temp/heads_v4/0105_2_1.jpg           真=清凝 → 判=老君（0.940）
+     chars/temp/heads_v4/0077_2_1.jpg           真=老君 → 判=无限（0.949）
+     chars/temp/heads_v4/0018_6_1.jpg           真=老君 → 判=玄离（0.937）
+     chars/temp/heads_v4/0108_4_2.jpg           真=老君 → 判=无限（0.957）
+     chars/temp/heads_v4/0127_3_1.jpg           真=老君 → 判=清凝（0.960）
+     chars/temp/heads_v4/0749_5_2.jpg           真=无限 → 判=老君（0.949）
+     chars/temp/heads_v4/0964_4_1.jpg           真=无限 → 判=清凝（0.917）
+     chars/temp/heads_v4/0228_1_1.jpg           真=无限 → 判=老君（0.957）
+     chars/temp/heads_v4/0220_4_1.jpg           真=无限 → 判=老君（0.951）
+     chars/temp/heads_v4/0513_5_1.jpg           真=无限 → 判=清凝（0.944）
+     data/refs/wuxian_L2.jpg                    真=无限 → 判=玄离（0.886） [域外参考图]
+     chars/temp/heads_v4/0157_7_3.jpg           真=玄离 → 判=无限（0.935）
+     chars/temp/heads_v4/0858_4_1.jpg           真=玄离 → 判=老君（0.919）
+     chars/temp/heads_v4/0043_4_1.jpg           真=玄离 → 判=老君（0.937）
+     chars/temp/heads_v4/0075_1_1.jpg           真=玄离 → 判=清凝（0.935）
+
+=== DINOv2-small（118 锚点）===
+  留一 1-NN 82.2%   留一最近类中心 80.5%
+  域内 heads_v4 82.5%（114 张）   域外参考图 75.0%（4 张）
+   清凝   77/80 = 96%
+   老君   4/10 = 40%
+   无限   12/18 = 67%
+   玄离   4/10 = 40%
+  错分 21 条：
+     chars/temp/heads_v4/0017_3_2.jpg           真=清凝 → 判=无限（0.864）
+     chars/temp/heads_v4/0126_5_1.jpg           真=清凝 → 判=老君（0.865）
+     chars/temp/heads_v4/0492_3_4.jpg           真=清凝 → 判=无限（0.816）
+     chars/temp/heads_v4/0177_3_1.jpg           真=老君 → 判=清凝（0.644）
+     chars/temp/heads_v4/0170_3_1.jpg           真=老君 → 判=清凝（0.686）
+     chars/temp/heads_v4/0018_6_1.jpg           真=老君 → 判=清凝（0.804）
+     chars/temp/heads_v4/0066_5_1.jpg           真=老君 → 判=清凝（0.877）
+     chars/temp/heads_v4/0127_3_1.jpg           真=老君 → 判=清凝（0.863）
+     chars/temp/heads_v4/0133_4_1.jpg           真=老君 → 判=清凝（0.771）
+     chars/temp/heads_v4/0749_5_2.jpg           真=无限 → 判=清凝（0.770）
+     chars/temp/heads_v4/0964_4_1.jpg           真=无限 → 判=老君（0.767）
+     chars/temp/heads_v4/0228_1_1.jpg           真=无限 → 判=老君（0.728）
+     chars/temp/heads_v4/0220_4_1.jpg           真=无限 → 判=老君（0.798）
+     chars/temp/heads_v4/0513_5_1.jpg           真=无限 → 判=清凝（0.886）
+     data/refs/wuxian_L4.jpg                    真=无限 → 判=清凝（0.749） [域外参考图]
+     chars/temp/heads_v4/0157_7_1.jpg           真=玄离 → 判=清凝（0.823）
+     chars/temp/heads_v4/0152_4_2.jpg           真=玄离 → 判=清凝（0.780）
+     chars/temp/heads_v4/0454_4_2.jpg           真=玄离 → 判=清凝（0.764）
+     chars/temp/heads_v4/0933_7_1.jpg           真=玄离 → 判=清凝（0.878）
+     chars/temp/heads_v4/0043_4_1.jpg           真=玄离 → 判=老君（0.853）
+     chars/temp/heads_v4/0075_1_1.jpg           真=玄离 → 判=清凝（0.723）
+  不像自己（最高相似度 < 0.70）6 条：
+     chars/temp/heads_v4/0105_2_1.jpg           清凝  0.690
+     chars/temp/heads_v4/0177_3_1.jpg           老君  0.644
+     chars/temp/heads_v4/0170_3_1.jpg           老君  0.686
+     chars/temp/heads_v4/0542_2_1.jpg           无限  0.672
+     data/refs/wuxian_L2.jpg                    无限  0.571
+     chars/temp/heads_v4/0858_4_1.jpg           玄离  0.616
+
+=== SigLIP-B/16-224（118 锚点）===
+  留一 1-NN 91.5%   留一最近类中心 92.4%
+  域内 heads_v4 92.1%（114 张）   域外参考图 75.0%（4 张）
+   清凝   79/80 = 99%
+   老君   8/10 = 80%
+   无限   12/18 = 67%
+   玄离   9/10 = 90%
+  错分 10 条：
+     chars/temp/heads_v4/0017_3_2.jpg           真=清凝 → 判=无限（0.899）
+     chars/temp/heads_v4/0348_2_2.jpg           真=老君 → 判=无限（0.835）
+     chars/temp/heads_v4/0127_3_1.jpg           真=老君 → 判=清凝（0.929）
+     chars/temp/heads_v4/0750_4_1.jpg           真=无限 → 判=老君（0.905）
+     chars/temp/heads_v4/0749_5_2.jpg           真=无限 → 判=老君（0.890）
+     chars/temp/heads_v4/0964_4_1.jpg           真=无限 → 判=玄离（0.873）
+     chars/temp/heads_v4/0220_4_1.jpg           真=无限 → 判=清凝（0.885）
+     chars/temp/heads_v4/0513_5_1.jpg           真=无限 → 判=清凝（0.932）
+     data/refs/wuxian_L2.jpg                    真=无限 → 判=清凝（0.859） [域外参考图]
+     chars/temp/heads_v4/0157_7_1.jpg           真=玄离 → 判=清凝（0.934）
+
+-> chars/真值表验证.png
