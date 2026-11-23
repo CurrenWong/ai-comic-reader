@@ -15,6 +15,7 @@ ROOT = r'D:\Project\AI_comic_reader'
 os.chdir(ROOT)
 
 clusters = json.load(open('data/tmp/clusters_v2.json', encoding='utf-8'))
+ATTRS = json.load(open('data/tmp/cluster_attrs.json', encoding='utf-8'))
 named = json.load(open('data/names_k_files.json', encoding='utf-8'))
 
 named_files = {f for fs in named.values() for f in fs}
@@ -27,7 +28,8 @@ for c in clusters:
         continue
     items.append({'id': c['id'], 'n': len(files), 'pages': c['pages'],
                   'cons': c.get('cons', 0), 'desc': c['descs'][0] if c['descs'] else '',
-                  'files': files[:24], 'descs': c['descs'][:24]})
+                  'files': files[:24], 'descs': c['descs'][:24],
+                  'attrs': ATTRS.get(c['id'], {}).get('attrs', {})})
 
 # 文件 → 页号（从 heads_full.jsonl 建映射）
 f2p = {}
@@ -96,6 +98,15 @@ try { const s = localStorage.getItem('people-review'); if (s) state = Object.ass
 const save = () => localStorage.setItem('people-review', JSON.stringify(state));
 const esc = s => (s||'').replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 
+function attrLine(attrs){
+  if(!attrs) return '';
+  const vals = Object.values(attrs);
+  const pick = f => { const c={}; vals.forEach(v=>{ const x=(v[f]||'').trim(); if(x) c[x]=(c[x]||0)+1; });
+    const e=Object.entries(c).sort((a,b)=>b[1]-a[1]); return e.length?e[0][0]:''; };
+  const parts=[['发',pick('hair')],['瞳',pick('eyes')],['饰',pick('wear')],
+               ['耳',pick('ears')],['配',pick('acc')],['特',pick('mark')]];
+  return parts.filter(p=>p[1] && p[1]!=='不清').map(p=>p[0]+':'+p[1]).join('　');
+}
 function thumbHtml(cid, f){
   const out = (state.exclude[cid]||[]).includes(f);
   return '<div class="thumb'+(out?' out':'')+'"><img src="../'+f+'" loading="lazy">'+
@@ -115,6 +126,7 @@ function renderList(){
     '<div class="card"><h2>'+c.id+' <span class="tag">'+c.n+' 张</span>'+
     '<span class="tag">'+c.pages.length+' 页</span><span class="tag">一致性 '+c.cons+'</span></h2>'+
     '<div class="meta">'+esc(c.desc)+'</div>'+
+    '<div class="meta">'+attrLine(c.attrs)+'</div>'+
     '<div class="meta">页：'+c.pages.slice(0,30).map(x=>'p'+x).join(' ')+'</div>'+
     '<div class="grid">'+c.files.map(f=>thumbHtml(c.id,f)).join('')+'</div>'+
     '<input class="name" data-c="'+c.id+'" placeholder="这个名字是谁？（留空=还没认出）" value="'+esc(state.names[c.id]||'')+'">'+
