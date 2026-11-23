@@ -1,7 +1,7 @@
 {
  "built": "2026-11-23 21:29:39",
  "authoritative": true,
- "note": "唯一真值表：清凝 83 / 老君 27 / 无限 18 / 玄离 22 = 共 150 条（heads_v4 头图 146 张 + 上传参考图 4 张）。",
+ "note": "唯一真值表（只用 heads_v4 的 117 条 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 = 163。",
  "person": {
   "清凝": {
    "files": [
@@ -847,17 +847,30 @@
     "chars/temp/heads_v4/0177_3_1.jpg",
     "chars/temp/heads_v4/0187_2_1.jpg",
     "chars/temp/heads_v4/0236_5_1.jpg",
+    "chars/temp/heads_v4/0256_5_1.jpg",
+    "chars/temp/heads_v4/0257_1_1.jpg",
+    "chars/temp/heads_v4/0275_4_1.jpg",
     "chars/temp/heads_v4/0305_6_2.jpg",
     "chars/temp/heads_v4/0347_3_3.jpg",
     "chars/temp/heads_v4/0347_4_2.jpg",
     "chars/temp/heads_v4/0348_2_2.jpg",
+    "chars/temp/heads_v4/0352_4_1.jpg",
+    "chars/temp/heads_v4/0383_5_1.jpg",
     "chars/temp/heads_v4/0411_3_2.jpg",
     "chars/temp/heads_v4/0412_4_1.jpg",
     "chars/temp/heads_v4/0583_3_1.jpg",
+    "chars/temp/heads_v4/0609_4_1.jpg",
     "chars/temp/heads_v4/0643_1_1.jpg",
     "chars/temp/heads_v4/0651_3_1.jpg",
     "chars/temp/heads_v4/0739_4_1.jpg",
+    "chars/temp/heads_v4/0876_4_1.jpg",
+    "chars/temp/heads_v4/0892_5_1.jpg",
+    "chars/temp/heads_v4/0892_6_1.jpg",
     "chars/temp/heads_v4/0897_1_1.jpg",
+    "chars/temp/heads_v4/0897_4_1.jpg",
+    "chars/temp/heads_v4/0897_5_1.jpg",
+    "chars/temp/heads_v4/0900_6_2.jpg",
+    "chars/temp/heads_v4/0948_6_1.jpg",
     "chars/temp/heads_v4/0958_3_1.jpg",
     "chars/temp/heads_v4/0964_4_3.jpg"
    ],
@@ -975,6 +988,30 @@
      "confirmed_panel": true
     },
     {
+     "file": "chars/temp/heads_v4/0256_5_1.jpg",
+     "person": "老君",
+     "page": 256,
+     "desc": "深蓝长发，额戴黑带白饰，闭眼，耳戴蓝色大环",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0257_1_1.jpg",
+     "person": "老君",
+     "page": 257,
+     "desc": "深蓝长发，额前有黑带，浅灰瞳孔，表情严肃",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0275_4_1.jpg",
+     "person": "老君",
+     "page": 275,
+     "desc": "",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
      "file": "chars/temp/heads_v4/0305_6_2.jpg",
      "person": "老君",
      "page": 305,
@@ -1007,6 +1044,22 @@
      "confirmed_panel": false
     },
     {
+     "file": "chars/temp/heads_v4/0352_4_1.jpg",
+     "person": "老君",
+     "page": 352,
+     "desc": "深蓝中长发，额前黑带银饰，蓝瞳，面带微笑",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0383_5_1.jpg",
+     "person": "老君",
+     "page": 383,
+     "desc": "深蓝中长发，额前有黑带，蓝瞳，戴蓝色大耳环",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
      "file": "chars/temp/heads_v4/0411_3_2.jpg",
      "person": "老君",
      "page": 411,
@@ -1028,6 +1081,14 @@
      "page": 583,
      "desc": "",
      "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0609_4_1.jpg",
+     "person": "老君",
+     "page": 609,
+     "desc": "",
+     "source": "用户确认(簇1108)",
      "confirmed_panel": true
     },
     {
@@ -1055,11 +1116,67 @@
      "confirmed_panel": true
     },
     {
+     "file": "chars/temp/heads_v4/0876_4_1.jpg",
+     "person": "老君",
+     "page": 876,
+     "desc": "深蓝色长发，蓝瞳，额间有银色饰带与圆珠，戴大蓝耳环",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0892_5_1.jpg",
+     "person": "老君",
+     "page": 892,
+     "desc": "深蓝长发，额戴蓝带白珠头饰，闭眼微笑",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0892_6_1.jpg",
+     "person": "老君",
+     "page": 892,
+     "desc": "",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
      "file": "chars/temp/heads_v4/0897_1_1.jpg",
      "person": "老君",
      "page": 897,
      "desc": "",
      "source": "用户确认(簇1346)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0897_4_1.jpg",
+     "person": "老君",
+     "page": 897,
+     "desc": "",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0897_5_1.jpg",
+     "person": "老君",
+     "page": 897,
+     "desc": "蓝色中长发，蓝瞳，额戴蓝色束发带与白珠",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0900_6_2.jpg",
+     "person": "老君",
+     "page": 900,
+     "desc": "蓝长发，蓝瞳，额戴蓝带白珠头饰",
+     "source": "用户确认(簇1108)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0948_6_1.jpg",
+     "person": "老君",
+     "page": 948,
+     "desc": "蓝色长发，蓝瞳，额戴蓝带白珠发饰",
+     "source": "用户确认(簇1108)",
      "confirmed_panel": true
     },
     {
@@ -1079,7 +1196,7 @@
      "confirmed_panel": true
     }
    ],
-   "n": 27,
+   "n": 40,
    "pages": [
     18,
     35,
@@ -1093,20 +1210,30 @@
     177,
     187,
     236,
+    256,
+    257,
+    275,
     305,
     347,
     348,
+    352,
+    383,
     411,
     412,
     583,
+    609,
     643,
     651,
     739,
+    876,
+    892,
     897,
+    900,
+    948,
     958,
     964
    ],
-   "page_count": 24
+   "page_count": 34
   },
   "无限": {
    "files": [
@@ -1520,7 +1647,7 @@
    "page_count": 18
   }
  },
- "total": 150,
+ "total": 163,
  "dropped_no_v4": [
   {
    "file": "chars/heads/p0230_2_1.jpg",

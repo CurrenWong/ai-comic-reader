@@ -1,20 +1,20 @@
 {
  "n_clusters": 1458,
  "n_heads": 3414,
- "known_clusters": 36,
- "unknown_clusters": 1422,
- "heads_in_known": 559,
- "heads_in_unknown": 2855,
- "unknown_big_clusters": 20,
- "unknown_big_heads": 321,
+ "known_clusters": 37,
+ "unknown_clusters": 1421,
+ "heads_in_known": 572,
+ "heads_in_unknown": 2842,
+ "unknown_big_clusters": 19,
+ "unknown_big_heads": 308,
  "per_person": {
   "清凝": {
    "clusters": 8,
    "heads": 209
   },
   "老君": {
-   "clusters": 9,
-   "heads": 126
+   "clusters": 10,
+   "heads": 139
   },
   "无限": {
    "clusters": 10,
@@ -54,7 +54,7 @@
    "name": "11–30 张",
    "clusters": 31,
    "heads": 476,
-   "known_clusters": 12
+   "known_clusters": 13
   },
   {
    "name": "31–100 张",
@@ -301,23 +301,6 @@
    ]
   },
   {
-   "cluster": 1108,
-   "n": 13,
-   "pages": [
-    256,
-    257,
-    275,
-    352,
-    383,
-    609,
-    876,
-    892,
-    897,
-    900,
-    948
-   ]
-  },
-  {
    "cluster": 1323,
    "n": 13,
    "pages": [
@@ -535,6 +518,22 @@
     836,
     867,
     959
+   ]
+  },
+  {
+   "cluster": 1316,
+   "n": 10,
+   "pages": [
+    163,
+    232,
+    262,
+    274,
+    277,
+    454,
+    904,
+    920,
+    936,
+    968
    ]
   }
  ]
