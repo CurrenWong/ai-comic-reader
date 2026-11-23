@@ -1,7 +1,7 @@
 {
  "built": "2026-11-23 21:29:39",
  "authoritative": true,
- "note": "唯一真值表：清凝/老君/玄离 各 10 张（用户确认图）＋ 无限 24 张（用户点名 14 张 heads_v4 + 6 张仅旧版 + 4 张上传参考图）。",
+ "note": "唯一真值表（只用 heads_v4）：清凝/老君/玄离 各 10 张（用户确认图）＋ 无限 18 张（用户点名 heads_v4 14 张 + 上传参考图 4 张）。另有 6 张用户点名图仅存在于旧目录 chars/heads，见 dropped_no_v4。",
  "person": {
   "清凝": {
    "files": [
@@ -242,13 +242,7 @@
     "data/refs/wuxian_L1.jpg",
     "data/refs/wuxian_L2.jpg",
     "data/refs/wuxian_L3.jpg",
-    "data/refs/wuxian_L4.jpg",
-    "chars/heads/p0230_2_1.jpg",
-    "chars/heads/p0219_1_1.jpg",
-    "chars/heads/p0514_2_1.jpg",
-    "chars/heads/p0512_5_1.jpg",
-    "chars/heads/p0514_4_1.jpg",
-    "chars/heads/p0542_5_1.jpg"
+    "data/refs/wuxian_L4.jpg"
    ],
    "entries": [
     {
@@ -394,65 +388,13 @@
      "desc": "用户上传的无限参考图",
      "source": "用户上传",
      "confirmed_panel": true
-    },
-    {
-     "file": "chars/heads/p0230_2_1.jpg",
-     "person": "无限",
-     "page": 230,
-     "desc": "",
-     "source": "用户点名(仅chars/heads旧版)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/heads/p0219_1_1.jpg",
-     "person": "无限",
-     "page": 219,
-     "desc": "",
-     "source": "用户点名(仅chars/heads旧版)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/heads/p0514_2_1.jpg",
-     "person": "无限",
-     "page": 514,
-     "desc": "",
-     "source": "用户点名(仅chars/heads旧版)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/heads/p0512_5_1.jpg",
-     "person": "无限",
-     "page": 512,
-     "desc": "",
-     "source": "用户点名(仅chars/heads旧版)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/heads/p0514_4_1.jpg",
-     "person": "无限",
-     "page": 514,
-     "desc": "",
-     "source": "用户点名(仅chars/heads旧版)",
-     "confirmed_panel": true
-    },
-    {
-     "file": "chars/heads/p0542_5_1.jpg",
-     "person": "无限",
-     "page": 542,
-     "desc": "",
-     "source": "用户点名(仅chars/heads旧版)",
-     "confirmed_panel": true
     }
    ],
-   "n": 24,
+   "n": 18,
    "pages": [
-    219,
     220,
     228,
-    230,
-    512,
     513,
-    514,
     540,
     542,
     707,
@@ -464,7 +406,7 @@
     960,
     964
    ],
-   "page_count": 17
+   "page_count": 13
   },
   "玄离": {
    "files": [
@@ -576,5 +518,37 @@
    "page_count": 9
   }
  },
- "total": 54
+ "total": 48,
+ "dropped_no_v4": [
+  {
+   "file": "chars/heads/p0230_2_1.jpg",
+   "page": 230,
+   "reason": "heads_v4 无同格对应；按「head 用 v4 覆盖」不纳入（原图已移入 _trash/）"
+  },
+  {
+   "file": "chars/heads/p0219_1_1.jpg",
+   "page": 219,
+   "reason": "heads_v4 无同格对应；按「head 用 v4 覆盖」不纳入（原图已移入 _trash/）"
+  },
+  {
+   "file": "chars/heads/p0514_2_1.jpg",
+   "page": 514,
+   "reason": "heads_v4 无同格对应；按「head 用 v4 覆盖」不纳入（原图已移入 _trash/）"
+  },
+  {
+   "file": "chars/heads/p0512_5_1.jpg",
+   "page": 512,
+   "reason": "heads_v4 无同格对应；按「head 用 v4 覆盖」不纳入（原图已移入 _trash/）"
+  },
+  {
+   "file": "chars/heads/p0514_4_1.jpg",
+   "page": 514,
+   "reason": "heads_v4 无同格对应；按「head 用 v4 覆盖」不纳入（原图已移入 _trash/）"
+  },
+  {
+   "file": "chars/heads/p0542_5_1.jpg",
+   "page": 542,
+   "reason": "heads_v4 无同格对应；按「head 用 v4 覆盖」不纳入（原图已移入 _trash/）"
+  }
+ ]
 }

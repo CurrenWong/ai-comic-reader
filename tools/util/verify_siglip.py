@@ -66,31 +66,23 @@ for f in REFS:
         wux_entries.append({'file': f, 'person': '无限', 'page': None,
                             'desc': '用户上传的无限参考图', 'source': '用户上传',
                             'confirmed_panel': True})
-# 只有旧目录版本的那 6 张：登记进真值表但不参与嵌入验证
-for n in EARLY_ONLY_OLD:
-    f = 'chars/heads/' + 'p' + n + '.jpg'
-    if os.path.exists(f):
-        wux_entries.append({'file': f, 'person': '无限', 'page': int(n[:4]),
-                            'desc': '', 'source': '用户点名(仅chars/heads旧版)',
-                            'confirmed_panel': True})
 
-final['person']['无限']['entries'] = wux_entries
-final['person']['无限']['files'] = [e['file'] for e in wux_entries]
-final['person']['无限']['n'] = len(wux_entries)
-pg = sorted({e['page'] for e in wux_entries if e['page']})
-final['person']['无限']['pages'] = pg
-final['person']['无限']['page_count'] = len(pg)
-final['total'] = sum(final['person'][p]['n'] for p in PEOPLE)
-final['note'] = ('唯一真值表：清凝/老君/玄离 各 10 张（用户确认图）＋ 无限 '
-                  '%d 张（用户点名 %d 张 heads_v4 + %d 张仅旧版 + %d 张上传参考图）。'
-                  % (len(wux_entries), len(NEW) + len(EARLY_IN_H4),
-                     len(EARLY_ONLY_OLD), len(REFS)))
-json.dump(final, open('data/truth_final.json', 'w', encoding='utf-8'),
-          ensure_ascii=False, indent=1)
-print('真值表已更新：无限 %d 张（其中 heads_v4 %d 张参与嵌入验证）'
-      % (len(wux_entries), len(NEW) + len(EARLY_IN_H4)))
-for p in PEOPLE:
-    print('  %-4s %2d 张' % (p, final['person'][p]['n']))
+# 只校验：真值表里无限的条目必须都存在，缺了才补（不做覆盖式改写）
+cur = final['person']['无限']['entries']
+missing = [e for e in wux_entries if e['file'] not in {x['file'] for x in cur}]
+for e in missing:
+    cur.append(e)
+print('无限条目 %d 条（本次补入 %d 条）' % (len(cur), len(missing)))
+if missing:
+    final['person']['无限']['entries'] = cur
+    final['person']['无限']['files'] = [e['file'] for e in cur]
+    final['person']['无限']['n'] = len(cur)
+    pg = sorted({e['page'] for e in cur if e['page']})
+    final['person']['无限']['pages'] = pg
+    final['person']['无限']['page_count'] = len(pg)
+    final['total'] = sum(final['person'][p]['n'] for p in PEOPLE)
+    json.dump(final, open('data/truth_final.json', 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
 
 # ---------- 2. 三模型留一 1-NN 验证 ----------
 MODELS = [('CLIP ViT-B/32', 'data/tmp/emb_clipvitbasepatch32', 'clipvitbasepatch32'),

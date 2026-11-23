@@ -62,26 +62,20 @@
 | step19_gallery | 人物图鉴（参考图+索引） | `chars/gallery/`, `gallery.json` |
 | step20_scan_named | 已命名人物全书扫描 | `named_<名>.json` |
 
-### `tools/util/` — 工具（看数据、出图、出报告）
+### `tools/util/` — 当前在用的脚本（2026-11-23 精简后只剩这些）
 
 | 脚本 | 作用 |
 |---|---|
-| `stats.py` | 进度、覆盖率、token 消耗 |
-| `overview.py` | 按卷出章概览 |
-| `merge_final.py` / `final_report.py` | 合并扫描+规则+人工命名 → 人物页表 |
-| `merge_map.py` | 人物 ↔ 簇 可视化（一眼看出是否混人） |
-| `name_person.py` / `export_to_name.py` / `import_names.py` | 命名流程（单条 / 批量 CSV） |
-| `cards_for.py` / `sheets.py` / `member_sheet.py` | 出证卡、代表图集合、簇成员大图 |
-| `seed_picker.py` / `auto_seed.py` | 标准像挑选 |
-| `gallery_find.py` / `gallery_sheet.py` / `person_table.py` | 图鉴查询与出图 |
-| `pair_check.py` / `assign_check.py` / `split_members.py` | 两两比对、归属判断、混合簇拆分 |
-| `show_facts.py` | 打印某页喂给模型的「事实行」 |
-| `next_targets.py` | 列出还没命名的头部簇 |
-| `repo_stats.py` / `tidy.py` / `fix_depth.py` / `fix_refs.py` / `final_renumber.py` | 仓库自检与重构辅助 |
-| `build_viewer.py` | 生成 `chars/人物核对.html`（看/改描述、剔除错图、导出修正） |
-| `apply_corrections.py` | 把核对页导出的 `修正.json` 写回 `user_names.json` / `person_desc_edits.json` |
-| `head_bbox.py` | 计算人头裁图的去黑边内容框，缓存到 `data/head_bbox.json` |
-| `build_profiles.py` / `check_profiles.py` | 合成并校验 `chars/人物档案.md`：外观、代表图、页表、证据一处看全 |
+| `make_truth_final.py` | 写唯一真值表 `data/truth_final.json` |
+| `render_truth_md.py` | 真值表 → `chars/真值表.md` |
+| `render_truth_final.py` | 真值表 → `chars/真值表.png`（一人一段 + 页码） |
+| `verify_siglip.py` | 四人锚点上跑 CLIP/DINOv2/SigLIP 留一 1-NN，出混淆矩阵 |
+| `embed_extra.py` | 给不在 heads_v4 的样本补算三个模型的嵌入 |
+| `four_people_img.py` | 四人横排对照大图 |
+| `emb_report.py` | 嵌入模型评估报告（读真值表） |
+| `stub_torchaudio.py` | 环境里 torchaudio 坏了的打桩模块 |
+
+> 旧流程的 167 个脚本（命名/聚类/核对台那套）已删除，需要时从 git 历史取回。
 
 ### `tools/scratch/` — 归档（不再维护）
 

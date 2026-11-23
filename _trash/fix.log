@@ -1,0 +1,24 @@
+真值表：
+  清凝   10 张
+  老君   10 张
+  无限   18 张
+  玄离   10 张
+  合计 48，未纳入 6
+
+目录检查：
+  chars/temp/heads_v4      存在   3414 项     58.2 MB
+  chars/heads              已不存在
+  chars/gallery            已不存在
+  chars/temp/thumbs        已不存在
+  chars/temp/sheets        已不存在
+  chars/temp/heads_new     已不存在
+  chars/temp/heads_v2      已不存在
+  chars/temp/heads_v3      已不存在
+  chars/temp/heads_pB      已不存在
+  data/_superseded         存在     21 项      2.0 MB
+  _trash                   存在     12 项    246.3 MB
+
+chars/ 与 data/ 顶层：
+  chars/ : ['README.md', 'heads_new', 'img', 'refs', 'temp', '人物_新体系.md', '人物档案.md', '人物真值表.csv', '人物真值表.md', '命名表.csv', '命名表_属性.csv', '命名表_第2批.csv', '命名表_第3批.csv', '清理方案.md', '真值表.md', '真值表.png', '确认版对照.md']
+  data/  : ['_superseded', 'anchors.jsonl', 'casts2.json', 'chars', 'chars.crops.jsonl', 'clusters.json', 'final_persons.json', 'head_bbox.json', 'head_names.json', 'heads.jsonl', 'index.json', 'named_persons.json', 'named_persons.md', 'named_无限.json', 'named_清凝.json', 'named_老君.json', 'named_老君_b.json', 'names_k.json', 'names_k.json.bak-20261123-110517', 'names_k.json.bak2-20261123-110602', 'names_k.json.bak3-20261123-110713', 'names_k_files.json', 'ocr.jsonl', 'pages.vlm.jsonl', 'panels.jsonl', 'panels.jsonl.bak-20261122-193444', 'person_graph3.json', 'person_names.json', 'refs', 'rule_无限.json', 'rule_清凝.json', 'rule_玄离.json', 'rule_老君.json', 'samples', 'truth_final.json', 'user_names.json', 'user_names.json.bak-20261122-193047']
+  data/tmp/ : ['emb_clipvitbasepatch32.json', 'emb_clipvitbasepatch32.npy', 'emb_dinov2small.json', 'emb_dinov2small.npy', 'emb_extra_clipvitbasepatch32.json', 'emb_extra_clipvitbasepatch32.npy', 'emb_extra_dinov2small.json', 'emb_extra_dinov2small.npy', 'emb_extra_siglipbasepatch16224.json', 'emb_extra_siglipbasepatch16224.npy', 'emb_siglipbasepatch16224.json', 'emb_siglipbasepatch16224.npy', 'heads_full.jsonl']

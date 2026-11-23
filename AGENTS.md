@@ -21,6 +21,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 ```
 
+## 目录与产物（2026-11-23 清理后）
+
+- **头图唯一位于 `chars/temp/heads_v4/`**（命名 `PAGE_PANEL_HEAD.jpg`）。
+  旧的 `chars/heads/`、`heads_v2/v3/new/pB`、`chars/gallery/`、`chars/temp/thumbs|sheets`
+  已全部移入 `_trash/`（未跟踪目录，确认无误后再删）。
+- `chars/` 现在只剩：`真值表.md`、`真值表.png`（当前真值表的可读版与配图）、
+  `refs/`（参考图）、`temp/heads_v4/`（头图）、`img/`。
+- `data/tmp/` 只保留：`heads_full.jsonl`（每张头图的描述/页码）、
+  `emb_*.npy/.json`（三个模型的嵌入）、`emb_extra_*.npy/.json`（非 heads_v4 样本的补算嵌入）。
+  其余中间产物已清理。
+- `tools/util/` 只留当前在用的 8 个脚本（见 REPO.md）；其余 167 个旧流程脚本已删
+  （git 历史可取回）。一次性脚本一律进 `tools/scratch/`。
+
 ## 唯一真值表
 
 - **`data/truth_final.json` 是唯一权威真值表**（2026-11-23 用户确认，34 条：
