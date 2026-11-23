@@ -7,7 +7,7 @@ from collections import Counter
 
 os.chdir(r'D:\Project\AI_comic_reader')
 
-attrs = json.load(open('data/tmp/cluster_attrs.json', encoding='utf-8'))
+attrs = json.load(open('data/tmp/cluster_attrs_v2.json', encoding='utf-8'))
 rows = []
 for cid, r in attrs.items():
     items = r.get('attrs') or {}

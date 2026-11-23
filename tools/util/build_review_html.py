@@ -15,7 +15,7 @@ ROOT = r'D:\Project\AI_comic_reader'
 os.chdir(ROOT)
 
 clusters = json.load(open('data/tmp/clusters_v2.json', encoding='utf-8'))
-ATTRS = json.load(open('data/tmp/cluster_attrs.json', encoding='utf-8'))
+ATTRS = json.load(open('data/tmp/cluster_attrs_v2.json', encoding='utf-8'))
 named = json.load(open('data/names_k_files.json', encoding='utf-8'))
 
 named_files = {f for fs in named.values() for f in fs}
