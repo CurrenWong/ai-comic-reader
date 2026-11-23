@@ -1,0 +1,483 @@
+{
+ "清凝": [
+  {
+   "file": "chars/temp/heads_v4/0105_2_1.jpg",
+   "score": 6.0,
+   "page": 105,
+   "desc": "黑色齐刘海短发，蓝绿色大眼，无配饰",
+   "why": [
+    "齐刘海",
+    "大眼",
+    "刘海",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0048_4_1.jpg",
+   "score": 5.0,
+   "page": 48,
+   "desc": "黑色齐肩短发双马尾，蓝瞳，浅灰围巾",
+   "why": [
+    "马尾",
+    "双马尾",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0017_3_2.jpg",
+   "score": 4.0,
+   "page": 17,
+   "desc": "深棕齐刘海短发，蓝绿色眼，双马尾小辫",
+   "why": [
+    "齐刘海",
+    "马尾",
+    "刘海",
+    "双马尾"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0108_3_1.jpg",
+   "score": 4.0,
+   "page": 108,
+   "desc": "黑色双髻短发，蓝瞳，浅蓝衣领与发绳",
+   "why": [
+    "双髻",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0126_5_1.jpg",
+   "score": 4.0,
+   "page": 126,
+   "desc": "黑色齐刘海双马尾，蓝瞳，浅绿衣领",
+   "why": [
+    "齐刘海",
+    "马尾",
+    "刘海",
+    "双马尾"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0134_4_1.jpg",
+   "score": 4.0,
+   "page": 134,
+   "desc": "黑色齐刘海双马尾，蓝瞳，浅蓝衣领",
+   "why": [
+    "齐刘海",
+    "马尾",
+    "刘海",
+    "双马尾"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0169_2_2.jpg",
+   "score": 4.0,
+   "page": 169,
+   "desc": "深棕短发扎双髻，浅绿瞳，戴白色发饰",
+   "why": [
+    "双髻",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0170_2_2.jpg",
+   "score": 4.0,
+   "page": 170,
+   "desc": "深棕双髻发，浅绿眼，银色发饰",
+   "why": [
+    "双髻",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0286_4_2.jpg",
+   "score": 4.0,
+   "page": 286,
+   "desc": "黑色齐刘海短发，双马尾，笑眼，浅绿背心",
+   "why": [
+    "齐刘海",
+    "马尾",
+    "刘海",
+    "双马尾"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0643_4_2.jpg",
+   "score": 4.0,
+   "page": 643,
+   "desc": "黑色齐刘海短发，双马尾，蓝瞳，绿黄相间衣领",
+   "why": [
+    "齐刘海",
+    "马尾",
+    "刘海",
+    "双马尾"
+   ],
+   "confirmed_panel": false
+  }
+ ],
+ "老君": [
+  {
+   "file": "chars/temp/heads_v4/0177_3_1.jpg",
+   "score": 7.0,
+   "page": 177,
+   "desc": "深蓝短发，额带白纹，浅蓝瞳，戴蓝色大耳环，白衣黑内衬",
+   "why": [
+    "额带",
+    "耳环",
+    "白衣",
+    "白纹",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0077_2_1.jpg",
+   "score": 5.0,
+   "page": 77,
+   "desc": "深蓝长发，蓝色眼眸，额间黑色带银饰发带",
+   "why": [
+    "银饰",
+    "银",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0170_3_1.jpg",
+   "score": 4.0,
+   "page": 170,
+   "desc": "蓝紫色长发，额前有黑带，蓝瞳，表情平静",
+   "why": [
+    "黑带",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0187_2_1.jpg",
+   "score": 4.0,
+   "page": 187,
+   "desc": "深蓝长发，浅蓝瞳孔，额前有白带饰",
+   "why": [
+    "白带",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0348_2_2.jpg",
+   "score": 4.0,
+   "page": 348,
+   "desc": "深蓝长发，戴黑带银饰额带，闭眼",
+   "why": [
+    "额带",
+    "黑带",
+    "银饰",
+    "银"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0018_6_1.jpg",
+   "score": 3.0,
+   "page": 18,
+   "desc": "蓝紫色中长发，额带白带，紫耳饰，闭眼微笑",
+   "why": [
+    "额带",
+    "白带",
+    "耳饰"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0066_5_1.jpg",
+   "score": 3.0,
+   "page": 66,
+   "desc": "深蓝短发，额带黑带，蓝瞳，戴蓝色大耳环",
+   "why": [
+    "额带",
+    "黑带",
+    "耳环"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0108_4_2.jpg",
+   "score": 3.0,
+   "page": 108,
+   "desc": "深蓝长发，额带白纹头带，蓝瞳",
+   "why": [
+    "额带",
+    "头带",
+    "白纹"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0127_3_1.jpg",
+   "score": 3.0,
+   "page": 127,
+   "desc": "蓝紫色中长发，大眼，浅色内衬衣领",
+   "why": [
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0133_4_1.jpg",
+   "score": 3.0,
+   "page": 133,
+   "desc": "深蓝长发，额前有白带，蓝瞳，戴大圆耳环",
+   "why": [
+    "白带",
+    "耳环",
+    "大圆耳环"
+   ],
+   "confirmed_panel": false
+  }
+ ],
+ "无限": [
+  {
+   "file": "chars/temp/heads_v4/0223_3_1.jpg",
+   "score": 5.0,
+   "page": 223,
+   "desc": "深灰黑发髻，饰红绳，侧脸有汗珠，浅肤色",
+   "why": [
+    "红绳",
+    "汗",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0921_7_1.jpg",
+   "score": 3.0,
+   "page": 921,
+   "desc": "深蓝长发侧分，蓝瞳，额间银饰，戴大蓝耳环",
+   "why": [
+    "耳环",
+    "银饰",
+    "银"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0921_7_3.jpg",
+   "score": 3.0,
+   "page": 921,
+   "desc": "深蓝长发侧脸，浅瞳，额间银饰，戴大蓝耳环",
+   "why": [
+    "耳环",
+    "银饰",
+    "银"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0956_5_1.jpg",
+   "score": 3.0,
+   "page": 956,
+   "desc": "蓝色长发，额饰银链，深色瞳孔，戴大耳环",
+   "why": [
+    "耳环",
+    "额饰",
+    "银"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0066_4_3.jpg",
+   "score": 2.0,
+   "page": 66,
+   "desc": "深蓝色长发，蓝瞳，额前有黑色发带配银饰",
+   "why": [
+    "银饰",
+    "银"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0208_4_1.jpg",
+   "score": 2.0,
+   "page": 208,
+   "desc": "深蓝长发侧分，浅蓝瞳，戴蓝色大圆耳环",
+   "why": [
+    "耳环",
+    "大圆耳环"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0274_4_2.jpg",
+   "score": 2.0,
+   "page": 274,
+   "desc": "深蓝色长发，侧脸，戴大圆耳环",
+   "why": [
+    "耳环",
+    "大圆耳环"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0277_3_1.jpg",
+   "score": 2.0,
+   "page": 277,
+   "desc": "蓝色中长发，侧脸，浅瞳，戴大圆耳环",
+   "why": [
+    "耳环",
+    "大圆耳环"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0279_2_1.jpg",
+   "score": 2.0,
+   "page": 279,
+   "desc": "深蓝色长发扎马尾，浅色瞳孔，戴大圆耳环",
+   "why": [
+    "耳环",
+    "大圆耳环"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0294_4_1.jpg",
+   "score": 2.0,
+   "page": 294,
+   "desc": "深蓝短发，侧脸，浅色耳饰，脸颊有汗珠",
+   "why": [
+    "汗",
+    "耳饰"
+   ],
+   "confirmed_panel": false
+  }
+ ],
+ "玄离": [
+  {
+   "file": "chars/temp/heads_v4/0157_7_3.jpg",
+   "score": 5.0,
+   "page": 157,
+   "desc": "灰黑蓬松长发，侧脸怒容，尖耳，无配饰",
+   "why": [
+    "蓬松",
+    "灰黑",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0157_7_1.jpg",
+   "score": 4.0,
+   "page": 157,
+   "desc": "灰黑长发，尖耳，戴眼镜，深色衣领",
+   "why": [
+    "灰黑",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0152_4_2.jpg",
+   "score": 3.0,
+   "page": 152,
+   "desc": "深蓝短发微卷，紫瞳，戴红绳项链，尖耳",
+   "why": [
+    "卷",
+    "红绳",
+    "深蓝"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0454_4_2.jpg",
+   "score": 3.0,
+   "page": 454,
+   "desc": "深蓝灰长发，尖耳，红绳项链，戴环形耳饰",
+   "why": [
+    "红绳",
+    "耳饰",
+    "深蓝"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0858_4_1.jpg",
+   "score": 3.0,
+   "page": 858,
+   "desc": "深蓝长发侧分，尖耳，戴金环耳饰",
+   "why": [
+    "金环",
+    "耳饰",
+    "深蓝"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0917_5_2.jpg",
+   "score": 3.0,
+   "page": 917,
+   "desc": "深蓝短发，尖耳，黄瞳，戴金环耳饰",
+   "why": [
+    "金环",
+    "耳饰",
+    "深蓝"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0933_7_1.jpg",
+   "score": 3.0,
+   "page": 933,
+   "desc": "深蓝黑长发，尖耳，紫瞳，戴金环耳饰",
+   "why": [
+    "金环",
+    "耳饰",
+    "深蓝"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0942_6_1.jpg",
+   "score": 3.0,
+   "page": 942,
+   "desc": "深蓝短发，尖耳，紫瞳，戴金环耳饰，露尖牙怒吼",
+   "why": [
+    "金环",
+    "耳饰",
+    "深蓝"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0043_4_1.jpg",
+   "score": 2.0,
+   "page": 43,
+   "desc": "深蓝短发，尖耳，闭眼微笑，红绳项链，白内衫蓝外袍",
+   "why": [
+    "红绳",
+    "深蓝"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0075_1_1.jpg",
+   "score": 2.0,
+   "page": 75,
+   "desc": "深蓝短发，尖耳，红绳项链，浅色衣领",
+   "why": [
+    "红绳",
+    "深蓝"
+   ],
+   "confirmed_panel": false
+  }
+ ]
+}
