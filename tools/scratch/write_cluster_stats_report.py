@@ -83,14 +83,13 @@ L.append('1. 四人一共只占 **%d 个簇 / %.1f%% 的头图**，说明这部�
          '要完整标注，工作量的大头在这 %d 个未确认簇上。'
          % (st['known_clusters'], st['heads_in_known'] / st['n_heads'] * 100,
             st['unknown_clusters']))
-L.append('2. **优先核对规模 ≥11 张的 %d 个簇**（覆盖 %d 张 = %.1f%% 的头图）；'
+L.append('2. **优先核对"未确认且规模 ≥11 张"的 %d 个簇**（覆盖 %d 张 = %.1f%% 的头图，'
+         '清单见 `chars/头图聚类/清单.md`）；已确认的 %d 个同规模簇（%d 张）不用再花时间。'
          '规模 1–5 张的 %d 个簇先放着，投入产出比太低。'
-         % (sum(d['clusters'] for d in st['distribution'] if d['name'] in
-                ('11–30 张', '31–100 张')),
-            sum(d['heads'] for d in st['distribution'] if d['name'] in
-                ('11–30 张', '31–100 张')),
-            sum(d['heads'] for d in st['distribution'] if d['name'] in
-                ('11–30 张', '31–100 张')) / st['n_heads'] * 100,
+         % (st.get('unknown_big_clusters', 22), st.get('unknown_big_heads', 354),
+            st.get('unknown_big_heads', 354) / st['n_heads'] * 100,
+            37 - st.get('unknown_big_clusters', 22),
+            819 - st.get('unknown_big_heads', 354),
             sum(d['clusters'] for d in st['distribution'] if d['name'] in
                 ('1 张', '2 张', '3–5 张'))))
 L.append('3. 每确认一个簇，就用扩充后的真值表重跑一次聚类 —— 类中心越准，'
