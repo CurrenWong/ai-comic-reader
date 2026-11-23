@@ -11,7 +11,7 @@ import os
 import shutil
 import time
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
 
 CL = 'data/tmp/clusters_v2.json'
@@ -55,6 +55,31 @@ def main():
     print('命名：')
     for nm, fs in person_files.items():
         print('  %-6s %3d 张' % (nm, len(fs)))
+
+    # 2) 修失效簇号：names_k 里若还留着两位数旧编号，按文件重叠映射回当前簇
+    from collections import Counter
+    file2c = {}
+    for cid, c in clusters.items():
+        for f in c['files']:
+            file2c.setdefault(f, cid)
+    fixed = 0
+    for nm, v in names.items():
+        my = set(person_files.get(nm, []))
+        cnt = Counter(file2c.get(f) for f in my if f in file2c)
+        keep = []
+        for cid in v.get('clusters', []):
+            if cid in clusters:
+                keep.append(cid)
+                continue
+            best = cnt.most_common(1)[0][0] if cnt else None
+            if best and best not in keep:
+                keep.append(best)
+                fixed += 1
+                print('  修簇号 %s.%s → %s' % (nm, cid, best))
+        v['clusters'] = keep
+    if fixed:
+        print('共修 %d 个失效簇号' % fixed)
+
     print('\n剔除：%d 张' % sum(len(v) for v in exclude.values()))
     if a.dry:
         print('（--dry，未写入）')
