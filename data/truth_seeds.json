@@ -126,99 +126,100 @@
  ],
  "老君": [
   {
-   "file": "chars/temp/heads_v4/0177_3_1.jpg",
-   "score": 7.0,
-   "page": 177,
-   "desc": "深蓝短发，额带白纹，浅蓝瞳，戴蓝色大耳环，白衣黑内衬",
-   "why": [
-    "额带",
-    "耳环",
-    "白衣",
-    "白纹",
-    "确认格"
-   ],
-   "confirmed_panel": true
-  },
-  {
-   "file": "chars/temp/heads_v4/0077_2_1.jpg",
-   "score": 5.0,
-   "page": 77,
-   "desc": "深蓝长发，蓝色眼眸，额间黑色带银饰发带",
-   "why": [
-    "银饰",
-    "银",
-    "确认格"
-   ],
-   "confirmed_panel": true
-  },
-  {
    "file": "chars/temp/heads_v4/0170_3_1.jpg",
-   "score": 4.0,
+   "score": 5.0,
    "page": 170,
    "desc": "蓝紫色长发，额前有黑带，蓝瞳，表情平静",
    "why": [
     "黑带",
+    "蓝瞳",
     "确认格"
    ],
    "confirmed_panel": true
-  },
-  {
-   "file": "chars/temp/heads_v4/0187_2_1.jpg",
-   "score": 4.0,
-   "page": 187,
-   "desc": "深蓝长发，浅蓝瞳孔，额前有白带饰",
-   "why": [
-    "白带",
-    "确认格"
-   ],
-   "confirmed_panel": true
-  },
-  {
-   "file": "chars/temp/heads_v4/0348_2_2.jpg",
-   "score": 4.0,
-   "page": 348,
-   "desc": "深蓝长发，戴黑带银饰额带，闭眼",
-   "why": [
-    "额带",
-    "黑带",
-    "银饰",
-    "银"
-   ],
-   "confirmed_panel": false
-  },
-  {
-   "file": "chars/temp/heads_v4/0018_6_1.jpg",
-   "score": 3.0,
-   "page": 18,
-   "desc": "蓝紫色中长发，额带白带，紫耳饰，闭眼微笑",
-   "why": [
-    "额带",
-    "白带",
-    "耳饰"
-   ],
-   "confirmed_panel": false
   },
   {
    "file": "chars/temp/heads_v4/0066_5_1.jpg",
-   "score": 3.0,
+   "score": 4.0,
    "page": 66,
    "desc": "深蓝短发，额带黑带，蓝瞳，戴蓝色大耳环",
    "why": [
-    "额带",
     "黑带",
-    "耳环"
+    "耳环",
+    "额带",
+    "蓝瞳"
    ],
    "confirmed_panel": false
   },
   {
-   "file": "chars/temp/heads_v4/0108_4_2.jpg",
-   "score": 3.0,
-   "page": 108,
-   "desc": "深蓝长发，额带白纹头带，蓝瞳",
+   "file": "chars/temp/heads_v4/0077_2_1.jpg",
+   "score": 4.0,
+   "page": 77,
+   "desc": "深蓝长发，蓝色眼眸，额间黑色带银饰发带",
    "why": [
+    "银饰",
+    "确认格"
+   ],
+   "confirmed_panel": true
+  },
+  {
+   "file": "chars/temp/heads_v4/0358_3_2.jpg",
+   "score": 4.0,
+   "page": 358,
+   "desc": "深蓝长发，额带黑带，蓝瞳，戴大耳环",
+   "why": [
+    "黑带",
+    "耳环",
     "额带",
+    "蓝瞳"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0415_2_1.jpg",
+   "score": 4.0,
+   "page": 415,
+   "desc": "深蓝色长发，额前有黑带，蓝瞳，戴大圆耳环",
+   "why": [
+    "黑带",
+    "耳环",
+    "大圆耳环",
+    "蓝瞳"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0022_2_1.jpg",
+   "score": 3.0,
+   "page": 22,
+   "desc": "深蓝短发，额前黑带，蓝瞳，戴蓝色耳饰",
+   "why": [
+    "黑带",
+    "耳饰",
+    "蓝瞳"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0102_2_1.jpg",
+   "score": 3.0,
+   "page": 102,
+   "desc": "深蓝短发，额前有黑带，蓝瞳，戴细黑头带",
+   "why": [
+    "黑带",
     "头带",
-    "白纹"
+    "蓝瞳"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0116_6_1.jpg",
+   "score": 3.0,
+   "page": 116,
+   "desc": "蓝紫色中长发，额前有黑带，浅蓝瞳，戴蓝色耳饰",
+   "why": [
+    "黑带",
+    "耳饰",
+    "蓝瞳"
    ],
    "confirmed_panel": false
   },
@@ -233,14 +234,14 @@
    "confirmed_panel": true
   },
   {
-   "file": "chars/temp/heads_v4/0133_4_1.jpg",
+   "file": "chars/temp/heads_v4/0183_4_1.jpg",
    "score": 3.0,
-   "page": 133,
-   "desc": "深蓝长发，额前有白带，蓝瞳，戴大圆耳环",
+   "page": 183,
+   "desc": "深蓝中长发，额前有黑带，蓝瞳，戴蓝色大耳环",
    "why": [
-    "白带",
+    "黑带",
     "耳环",
-    "大圆耳环"
+    "蓝瞳"
    ],
    "confirmed_panel": false
   }
@@ -259,26 +260,38 @@
    "confirmed_panel": true
   },
   {
-   "file": "chars/temp/heads_v4/0921_7_1.jpg",
+   "file": "chars/temp/heads_v4/0018_6_1.jpg",
    "score": 3.0,
-   "page": 921,
-   "desc": "深蓝长发侧分，蓝瞳，额间银饰，戴大蓝耳环",
+   "page": 18,
+   "desc": "蓝紫色中长发，额带白带，紫耳饰，闭眼微笑",
    "why": [
-    "耳环",
-    "银饰",
-    "银"
+    "白带",
+    "耳饰",
+    "额带"
    ],
    "confirmed_panel": false
   },
   {
-   "file": "chars/temp/heads_v4/0921_7_3.jpg",
+   "file": "chars/temp/heads_v4/0133_4_1.jpg",
    "score": 3.0,
-   "page": 921,
-   "desc": "深蓝长发侧脸，浅瞳，额间银饰，戴大蓝耳环",
+   "page": 133,
+   "desc": "深蓝长发，额前有白带，蓝瞳，戴大圆耳环",
    "why": [
+    "白带",
     "耳环",
-    "银饰",
-    "银"
+    "大圆耳环"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0177_3_1.jpg",
+   "score": 3.0,
+   "page": 177,
+   "desc": "深蓝短发，额带白纹，浅蓝瞳，戴蓝色大耳环，白衣黑内衬",
+   "why": [
+    "白纹",
+    "耳环",
+    "额带"
    ],
    "confirmed_panel": false
   },
@@ -288,75 +301,64 @@
    "page": 956,
    "desc": "蓝色长发，额饰银链，深色瞳孔，戴大耳环",
    "why": [
+    "银链",
     "耳环",
-    "额饰",
-    "银"
+    "额饰"
    ],
    "confirmed_panel": false
   },
   {
-   "file": "chars/temp/heads_v4/0066_4_3.jpg",
+   "file": "chars/temp/heads_v4/0035_2_1.jpg",
    "score": 2.0,
-   "page": 66,
-   "desc": "深蓝色长发，蓝瞳，额前有黑色发带配银饰",
+   "page": 35,
+   "desc": "深蓝中长发，额前有白纹，黑瞳，戴蓝色耳饰",
    "why": [
-    "银饰",
-    "银"
-   ],
-   "confirmed_panel": false
-  },
-  {
-   "file": "chars/temp/heads_v4/0208_4_1.jpg",
-   "score": 2.0,
-   "page": 208,
-   "desc": "深蓝长发侧分，浅蓝瞳，戴蓝色大圆耳环",
-   "why": [
-    "耳环",
-    "大圆耳环"
-   ],
-   "confirmed_panel": false
-  },
-  {
-   "file": "chars/temp/heads_v4/0274_4_2.jpg",
-   "score": 2.0,
-   "page": 274,
-   "desc": "深蓝色长发，侧脸，戴大圆耳环",
-   "why": [
-    "耳环",
-    "大圆耳环"
-   ],
-   "confirmed_panel": false
-  },
-  {
-   "file": "chars/temp/heads_v4/0277_3_1.jpg",
-   "score": 2.0,
-   "page": 277,
-   "desc": "蓝色中长发，侧脸，浅瞳，戴大圆耳环",
-   "why": [
-    "耳环",
-    "大圆耳环"
-   ],
-   "confirmed_panel": false
-  },
-  {
-   "file": "chars/temp/heads_v4/0279_2_1.jpg",
-   "score": 2.0,
-   "page": 279,
-   "desc": "深蓝色长发扎马尾，浅色瞳孔，戴大圆耳环",
-   "why": [
-    "耳环",
-    "大圆耳环"
-   ],
-   "confirmed_panel": false
-  },
-  {
-   "file": "chars/temp/heads_v4/0294_4_1.jpg",
-   "score": 2.0,
-   "page": 294,
-   "desc": "深蓝短发，侧脸，浅色耳饰，脸颊有汗珠",
-   "why": [
-    "汗",
+    "白纹",
     "耳饰"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0035_3_1.jpg",
+   "score": 2.0,
+   "page": 35,
+   "desc": "深蓝长发，额前有白纹，蓝瞳，戴耳饰",
+   "why": [
+    "白纹",
+    "耳饰"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0090_5_1.jpg",
+   "score": 2.0,
+   "page": 90,
+   "desc": "深蓝中长发，额前有白带，蓝瞳，戴蓝色大耳环",
+   "why": [
+    "白带",
+    "耳环"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0103_5_1.jpg",
+   "score": 2.0,
+   "page": 103,
+   "desc": "蓝紫色中长发，额前有白带，蓝瞳，戴蓝色耳饰",
+   "why": [
+    "白带",
+    "耳饰"
+   ],
+   "confirmed_panel": false
+  },
+  {
+   "file": "chars/temp/heads_v4/0108_4_2.jpg",
+   "score": 2.0,
+   "page": 108,
+   "desc": "深蓝长发，额带白纹头带，蓝瞳",
+   "why": [
+    "白纹",
+    "额带"
    ],
    "confirmed_panel": false
   }
