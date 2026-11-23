@@ -50,4 +50,10 @@ data/_superseded/*.jsonl
 # 一次性脚本的中间产物
 tools/__pycache__/
 .venv-cv/ 
-models/*.onnx 
+models/*.onnx
+
+# 清理回收站（确认无误后手动删）
+_trash/
+# 真值表配图是交付物，强制入库
+!chars/真值表.png
+!data/refs/*.jpg

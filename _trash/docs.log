@@ -1,4 +1,0 @@
-tools/util/render_truth_md.py → 生成 chars/真值表.md（48 条）
-tools/util/render_truth_final.py → -> chars/真值表.png、data/tmp/truth_final_render.jpg (1932, 1068)
-AGENTS.md 已更新
-REPO.md 已更新
