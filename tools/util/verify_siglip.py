@@ -93,9 +93,10 @@ for p in PEOPLE:
     print('  %-4s %2d 张' % (p, final['person'][p]['n']))
 
 # ---------- 2. 三模型留一 1-NN 验证 ----------
-MODELS = [('CLIP ViT-B/32', 'data/tmp/emb_clipvitbasepatch32'),
-          ('DINOv2-small', 'data/tmp/emb_dinov2small'),
-          ('SigLIP-B/16-224', 'data/tmp/emb_siglipbasepatch16224')]
+MODELS = [('CLIP ViT-B/32', 'data/tmp/emb_clipvitbasepatch32', 'clipvitbasepatch32'),
+          ('DINOv2-small', 'data/tmp/emb_dinov2small', 'dinov2small'),
+          ('SigLIP-B/16-224', 'data/tmp/emb_siglipbasepatch16224',
+           'siglipbasepatch16224')]
 
 anchors = []
 for p in PEOPLE:
@@ -104,9 +105,16 @@ for p in PEOPLE:
 
 report = {}
 cmats = {}
-for name, base in MODELS:
+for name, base, tag in MODELS:
     emb = np.load(base + '.npy')
     files = json.load(open(base + '.json', encoding='utf-8'))
+    # 合并补算的嵌入（chars/heads 旧版图 + 上传参考图）
+    ex_npy = 'data/tmp/emb_extra_%s.npy' % tag
+    if os.path.exists(ex_npy):
+        ex = np.load(ex_npy)
+        exf = json.load(open(ex_npy.replace('.npy', '.json'), encoding='utf-8'))
+        emb = np.vstack([emb, ex])
+        files = files + exf
     idx = {f: i for i, f in enumerate(files)}
     E = emb / np.linalg.norm(emb, axis=1, keepdims=True)
 
