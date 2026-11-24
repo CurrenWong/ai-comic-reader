@@ -61,7 +61,7 @@ for cid, c in v2['clusters'].items():
         'files': [f for f, _ in mem],
     }
     if len(cnt) > 1:
-        conflicts.append((cid, dict(cnt), len(c)))
+        conflicts.append((cid, dict(cnt), v2['clusters'][cid]['size']))
 json.dump(out, io.open('data/truth_v2.json', 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 
