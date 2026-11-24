@@ -4050,24 +4050,22 @@
   "80": {
    "size": 6,
    "files": [
-    "0078_4_2.jpg",
-    "0785_2_1.jpg",
-    "0876_3_1.jpg",
-    "0891_3_3.jpg",
+    "0078_3_3.jpg",
+    "0402_1_1.jpg",
+    "0776_3_1.jpg",
+    "0783_3_2.jpg",
     "0891_4_1.jpg",
-    "0921_2_1.jpg"
+    "0904_2_1.jpg"
    ],
-   "auto_label": "老君",
+   "auto_label": "无限",
    "auto_votes": {
-    "老君": 5,
-    "无限": 1
+    "无限": 6
    },
    "groups": {
-    "老君": 5,
-    "无限": 1
+    "无限": 6
    },
-   "n_groups": 2,
-   "auto_conf": 0.689,
+   "n_groups": 1,
+   "auto_conf": 0.568,
    "confirmed_label": null,
    "confirmed_n": 0
   },
@@ -4473,21 +4471,21 @@
   "99": {
    "size": 5,
    "files": [
-    "0078_3_3.jpg",
-    "0402_1_1.jpg",
-    "0776_3_1.jpg",
-    "0783_3_2.jpg",
-    "0904_2_1.jpg"
+    "0078_4_2.jpg",
+    "0785_2_1.jpg",
+    "0876_3_1.jpg",
+    "0891_3_3.jpg",
+    "0921_2_1.jpg"
    ],
-   "auto_label": "无限",
+   "auto_label": "老君",
    "auto_votes": {
-    "无限": 5
+    "老君": 5
    },
    "groups": {
-    "无限": 5
+    "老君": 5
    },
    "n_groups": 1,
-   "auto_conf": 0.611,
+   "auto_conf": 0.756,
    "confirmed_label": null,
    "confirmed_n": 0
   },
@@ -5772,21 +5770,21 @@
   "162": {
    "size": 3,
    "files": [
-    "0091_4_2.jpg",
     "0099_2_3.jpg",
-    "0236_7_2.jpg"
+    "0636_3_1.jpg",
+    "0931_4_1.jpg"
    ],
-   "auto_label": "老君",
+   "auto_label": "无限",
    "auto_votes": {
-    "老君": 2,
-    "玄离": 1
+    "玄离": 1,
+    "无限": 2
    },
    "groups": {
-    "老君": 2,
+    "无限": 2,
     "玄离": 1
    },
    "n_groups": 2,
-   "auto_conf": 0.642,
+   "auto_conf": 0.589,
    "confirmed_label": null,
    "confirmed_n": 0
   },
@@ -5989,21 +5987,21 @@
   "173": {
    "size": 3,
    "files": [
-    "0023_3_1.jpg",
     "0207_4_2.jpg",
-    "0929_4_1.jpg"
+    "0668_3_1.jpg",
+    "0957_4_3.jpg"
    ],
-   "auto_label": "老君",
+   "auto_label": "玄离",
    "auto_votes": {
-    "老君": 2,
-    "清凝": 1
+    "清凝": 1,
+    "玄离": 2
    },
    "groups": {
     "清凝": 1,
-    "老君": 2
+    "玄离": 2
    },
    "n_groups": 2,
-   "auto_conf": 0.827,
+   "auto_conf": 0.796,
    "confirmed_label": null,
    "confirmed_n": 0
   },
@@ -7667,18 +7665,18 @@
   "263": {
    "size": 2,
    "files": [
-    "0636_3_1.jpg",
-    "0931_4_1.jpg"
+    "0091_4_2.jpg",
+    "0236_7_2.jpg"
    ],
-   "auto_label": "无限",
+   "auto_label": "老君",
    "auto_votes": {
-    "无限": 2
+    "老君": 2
    },
    "groups": {
-    "无限": 2
+    "老君": 2
    },
    "n_groups": 1,
-   "auto_conf": 0.657,
+   "auto_conf": 0.737,
    "confirmed_label": null,
    "confirmed_n": 0
   },
@@ -7829,18 +7827,18 @@
   "272": {
    "size": 2,
    "files": [
-    "0668_3_1.jpg",
-    "0957_4_3.jpg"
+    "0023_3_1.jpg",
+    "0929_4_1.jpg"
    ],
-   "auto_label": "玄离",
+   "auto_label": "老君",
    "auto_votes": {
-    "玄离": 2
+    "老君": 2
    },
    "groups": {
-    "玄离": 2
+    "老君": 2
    },
    "n_groups": 1,
-   "auto_conf": 0.753,
+   "auto_conf": 0.8,
    "confirmed_label": null,
    "confirmed_n": 0
   },

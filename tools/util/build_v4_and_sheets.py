@@ -178,18 +178,19 @@ def render(cid, c, label, files, gidxs):
             t = Image.open(H4 + f_).convert('RGB')
             t.thumbnail((CELL - 6, CELL - 6))
             im.paste(t, (x + 3, y + 2))
+            low = confa[j] < 0.5
+            col = (130, 130, 130) if low else COLOR.get(label, (120, 120, 120))
             if f_ in confirmed:
                 d.rectangle([x + 3, y + 2, x + 3 + t.width, y + 2 + t.height],
                             outline=(0, 170, 0), width=3)
-            d.rectangle([x + 3, y + 2, x + 3 + 34, y + 20],
-                        fill=COLOR.get(label, (120, 120, 120)))
-            d.text((x + 8, y + 3), label[0], fill=(255, 255, 255), font=F_BADGE)
-            d.text((x + 40, y + 3), '%.2f' % confa[j], fill=COLOR.get(label, (120, 120, 120)),
+            d.rectangle([x + 3, y + 2, x + 3 + 34, y + 20], fill=col)
+            d.text((x + 8, y + 3), '?' if low else label[0], fill=(255, 255, 255),
                    font=F_BADGE)
+            d.text((x + 40, y + 3), '%.2f' % confa[j], fill=col, font=F_BADGE)
             d.text((x + 3, y + CELL + 4), os.path.basename(f_)[:9], fill=(90, 90, 90),
                    font=F_CAP)
-            d.text((x + 3, y + CELL + 18), label, fill=COLOR.get(label, (120, 120, 120)),
-                   font=F_CAP)
+            d.text((x + 3, y + CELL + 18), ('低·' if low else '') + label,
+                   fill=col, font=F_CAP)
         base = os.path.join(OUT, '簇%04d_%s_%d张' % (int(cid), label, len(files)))
         path = base + '.jpg' if n_pages == 1 else '%s_p%d.jpg' % (base, i + 1)
         im.save(path, quality=90)
