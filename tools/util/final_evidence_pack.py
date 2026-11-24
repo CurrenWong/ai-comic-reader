@@ -89,7 +89,7 @@ print('待人眼里已确认过的 %d 张（这些是已知的难例）'
 # ---- 带证据的待判卡：最不确定的 24 张 ----
 import textwrap
 
-CELL, ROW = 200, 214
+CELL, TH, ROW = 200, 130, 232
 sel = amb[:24]
 im = Image.new('RGB', (3 * CELL, 8 * ROW + 44), (255, 255, 255))
 d = ImageDraw.Draw(im)
@@ -99,21 +99,19 @@ for i, r in enumerate(sel):
     col, row = i % 3, i // 3
     x, y = col * CELL, 44 + row * ROW
     t = Image.open(H4 + r['file']).convert('RGB')
-    t.thumbnail((CELL - 12, CELL - 12))
+    t.thumbnail((TH, TH))
     im.paste(t, (x + 6, y + 2))
     d.rectangle([x + 6, y + 2, x + 6 + t.width, y + 2 + t.height],
                 outline=COLOR.get(r['label'], (150, 150, 150)), width=2)
-    d.text((x + 6, y + t.height + 6), r['file'][:11], fill=(70, 70, 70), font=F_C)
-    d.text((x + 6, y + t.height + 22), '判 %s（次 %s）' % (r['label'], r['label2']),
+    ty = y + TH + 6
+    d.text((x + 6, ty), r['file'][:11], fill=(70, 70, 70), font=F_C)
+    d.text((x + 6, ty + 16), '判 %s（次 %s）' % (r['label'], r['label2']),
            fill=COLOR.get(r['label'], (0, 0, 0)), font=F_C)
-    d.text((x + 6, y + t.height + 38), 'margin %.3f' % r['margin'],
-           fill=(90, 90, 90), font=F_C)
-    # 证据：缩写成「标签=后验」，逐行换行
+    d.text((x + 6, ty + 32), 'margin %.3f' % r['margin'], fill=(90, 90, 90), font=F_C)
     short = ' '.join(part.split('=')[0] + '=' + part.split('=')[1].split('(')[0]
                      for part in r['evidence'].split('; '))
-    lines = textwrap.wrap(short, width=16)[:4]
-    for k, ln in enumerate(lines):
-        d.text((x + 6, y + t.height + 54 + k * 16), ln, fill=(40, 90, 40), font=F_C)
+    for k, ln in enumerate(textwrap.wrap(short, width=16)[:3]):
+        d.text((x + 6, ty + 48 + k * 16), ln, fill=(40, 90, 40), font=F_C)
 im.save('chars/角色卡/待人眼队列_前24.jpg', quality=92)
 print('-> chars/角色卡/待人眼队列_前24.jpg')
 
