@@ -1,36 +1,53 @@
 # -*- coding: utf-8 -*-
-"""探测当前账号可用的视觉模型。"""
-import os, sys, json
-from openai import OpenAI
-from PIL import Image
-import io, base64
+"""探路：依赖、HF 连通性、候选动漫专用编码器是否存在。"""
+import json
+import urllib.request
+import urllib.error
 
-key = os.environ['DASHSCOPE_API_KEY']
-cli = OpenAI(api_key=key, base_url='https://dashscope.aliyuncs.com/compatible-mode/v1',
-             timeout=60, max_retries=0)
-
-# 极小测试图（120x120 纯色块 + 一个黑点）
-im = Image.new('RGB', (120, 120), (250, 250, 250))
-for x in range(50, 70):
-    for y in range(50, 70):
-        im.putpixel((x, y), (0, 0, 0))
-buf = io.BytesIO(); im.save(buf, format='JPEG', quality=80)
-b64 = base64.b64encode(buf.getvalue()).decode()
-
-CAND = ['qwen-vl-max-latest', 'qwen-vl-max', 'qwen-vl-plus', 'qwen-vl-plus-latest',
-        'qwen2.5-vl-72b-instruct', 'qwen2.5-vl-32b-instruct', 'qwen2.5-vl-7b-instruct',
-        'qwen3-vl-plus', 'qwen3-vl-max', 'qwen3-vl-235b-a22b-instruct',
-        'qwen3-vl-30b-a3b-instruct', 'qwen3-vl-flash', 'qvq-max']
-
-for m in CAND:
+print('--- 依赖 ---')
+for m in ['timm', 'open_clip', 'transformers', 'torch', 'huggingface_hub', 'PIL']:
     try:
-        r = cli.chat.completions.create(
-            model=m, max_tokens=8, temperature=0,
-            messages=[{"role": "user", "content": [
-                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}},
-                {"type": "text", "text": "这张图中间是什么颜色？只答颜色。"}]}])
-        print('OK  ', m, '->', (r.choices[0].message.content or '').strip()[:20])
+        mod = __import__(m)
+        print('  %-18s %s' % (m, getattr(mod, '__version__', '?')))
     except Exception as e:
-        msg = str(e)
-        code = msg.split("'code': '")[-1].split("'")[0] if "'code': '" in msg else msg[:60]
-        print('FAIL', m, '|', code)
+        print('  %-18s MISSING (%s)' % (m, type(e).__name__))
+
+CANDS = [
+    'deepghs/anime_caformer_metered',
+    'deepghs/anime_clip_vit_large_pytorch',
+    'deepghs/anime_clip_vit_h_pytorch',
+    'deepghs/anime_clip_vit_b32_pytorch',
+    'deepghs/anime_bert_base',
+    'google/siglip2-so400m-patch16-224',
+]
+HOSTS = ['https://hf-mirror.com', 'https://huggingface.co']
+print('\n--- 连通性 ---')
+for h in HOSTS:
+    try:
+        r = urllib.request.urlopen(h + '/api/models/deepghs/anime_caformer_metered',
+                                   timeout=25)
+        print('  %-26s HTTP %s' % (h, r.status))
+    except Exception as e:
+        print('  %-26s FAIL %s' % (h, str(e)[:70]))
+
+print('\n--- 候选模型（查 hf-mirror） ---')
+for c in CANDS:
+    ok = False
+    for h in HOSTS:
+        try:
+            r = urllib.request.urlopen(h + '/api/models/' + c, timeout=25)
+            j = json.loads(r.read().decode('utf-8'))
+            files = [(s['rfilename']) for s in j.get('siblings', [])]
+            big = [f for f in files if f.endswith(('.bin', '.safetensors', '.pt', '.pth'))]
+            print('  %-42s OK  下载文件 %d 个  例: %s'
+                  % (c, len(files), ', '.join(big[:3]) if big else '无'))
+            ok = True
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                continue
+            print('  %-42s HTTP %s' % (c, e.code))
+        except Exception as e:
+            print('  %-42s FAIL %s' % (c, str(e)[:60]))
+    if not ok:
+        print('  %-42s 未找到' % c)
