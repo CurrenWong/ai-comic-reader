@@ -4,7 +4,7 @@
 确认无误后可整体删除；代码类归档进 `tools/scratch/`（仓库既定的历史归档位）。
 移动清单（机器可读）在 `data/tmp/cleanup_manifest.json`。
 
-移动工具：`tools/util/cleanup_repo.py`（`--dry` 可预演）、
+移动工具（均已归档到 `tools/scratch/`）：`cleanup_repo.py`（`--dry` 可预演，第一批）、`trash_big_three.py`（第二批：.venv-cv/models/plan，含依赖检查）、
 安全检查 `cleanup_precheck.py`（确认没有在用的脚本 import 了被移走的模块）、
 事后核对 `post_cleanup_check.py`。
 
@@ -56,12 +56,18 @@
 
 | 项 | 大小 | 判断 |
 |---|---|---|
-| `.venv-cv/` | 189.3 MB | 本地虚拟环境（cv2 等），**不是仓库内容**、未跟踪。删了要重装、离线可能装不回 → 留，等你发话 |
+| `.venv-cv/` | 189.3 MB | 本地虚拟环境（cv2 等），**不是仓库内容**、未跟踪。**2026-11-25 用户确认后已移入 `_trash/2026-11-25/local_env/.venv-cv/`**。⚠️ venv 里写死了绝对路径 —— **移回原路径即可恢复**，想用只能移回，别在原地重建同名目录后混用 |
 | `src/` | 64.9 MB | 原书 `book.epub` + 人物关系图，**输入素材** → 留 |
-| `models/` | 48.3 MB | 头盔检测器（yunet/yolov8n-face/head_v20s/lbpcascade）。当前切头走 VLM，**从未被在用脚本引用**；作为备用留下并在 `REPO.md` 登记 → 想省 48 MB 可以让我移进 `_trash` |
-| `plan/` | 6.5 MB | 最初的 16 页方案（历史交付物） → 留 |
+| `models/` | 48.3 MB | 人头检测器（yunet/yolov8n-face/head_v20s/lbpcascade）。当前切头走 VLM，**在用脚本一个都不引用**（只有已归档的 scratch 脚本引用）→ **2026-11-25 用户确认后已移入 `_trash/2026-11-25/models/`** |
+| `plan/` | 6.5 MB | 最初的 16 页方案（`plan.html` + 16 张长图 + `AI漫画解读方案_16页.zip`，历史交付物）→ **2026-11-25 用户确认后已移入 `_trash/2026-11-25/plan/`**（zip 是已交付过的成品，要留存就别清理 `_trash`） |
 | `chapters/` | 0.2 MB | 最终成品 → 留 |
 | `data/anchors.jsonl` | — | 里面有**手写**的几行，重跑会丢 → 留（AGENTS.md 明令别动） |
+
+### 第二批移出（2026-11-25 当天追加，244.1 MB / 2566 文件）
+
+`.venv-cv`（189.3 MB）→ `local_env/`、`models`（48.3 MB）、`plan`（6.5 MB）。
+移出前做了**依赖检查**：`tools/util`、`tools/pipeline` 的在用脚本对这些路径**零引用**
+（唯一命中是检查脚本自己的排除名单）。清单已追加进 `data/tmp/cleanup_manifest.json`。
 
 ---
 

@@ -1,74 +1,62 @@
-# chars/ 说明
+# chars/ 说明（2026-11-25 重写）
 
-这个目录放**人**相关的一切：裁图、图鉴、核对页、人物档案。
-所有图片都是生成物（不进 git），可由 `pages/` + `data/` 重新生成。
+这个目录放**与"人"有关的图像产物**。所有图片都是生成物（除个别交付图外不进 git），
+可由 `pages/` + `data/` + `tools/` 重新生成。目录职责与脚本地图见 `../docs/REPO.md`。
 
-## 一、先看这两份（人看的）
+## 一、现在只剩 7 项
 
-| 文件 | 是什么 | 怎么来的 |
-|---|---|---|
-| `人物档案.md` | 已确认人物的档案例：外观、代表图、出场页、身份证据、人工备注 | `python tools/util/build_profiles.py` |
-| `人物核对.html` | 交互式核对页：看/改名/改描述/剔除错图，导出修正 | `python tools/util/build_viewer.py` |
+| 项 | 是什么 | 怎么来的 | 能不能删 |
+|---|---|---|---|
+| `temp/heads_v4/` | **头图唯一位置**（3414 张，命名 `PAGE_PANEL_HEAD.jpg`） | `tools/pipeline/step06_heads.py --heads-dir chars/temp/heads_v4` | 不能（全库身份工作都基于它） |
+| `真值表.png` | 真值表配图（一人一段，含页码） | `python tools/util/render_truth_final.py` | 能（可重生成），但它是**交付物**、强制入库 |
+| `真值表.md` | 真值表可读版 | `python tools/util/render_truth_md.py` | 能（可重生成） |
+| `真值表验证.png` | 48 锚点轮的模型验证图（历史证据，`docs/FINDINGS.md` 引用） | `tools/scratch/verify_models.py`（已归档） | 建议留 |
+| `新角色/` | 新角色的检索候选、确认图、入表图（如 `明王_*`） | `add_character.py` / `ref_search.py` / 人工拼图 | 确认交付后可按需清 |
+| `refs/` | 35 张手工挑的人物参考图（`abo.jpg`、`axian.jpg`…） | 人工 / 早期 `auto_seed` | 建议留（种子比对用） |
+| `README.md` | 本文件 | — | — |
 
-核对流程：打开 `人物核对.html` → 改 → 「导出修正」→ 存成 `chars/修正.json`
-→ `python tools/util/apply_corrections.py` → 自动重出档案与核对页。
+## 二、已移走的（`_trash/2026-11-25/chars_expired/`，104 MB）
 
-## 二、目录
+2026-11-25 整理时移出：`头图聚类/`（436 项）、`未知池排序/`、`未知角色候选/`、`名字线索/`、
+`角色卡/`、`流程抽查/`、`直给区抽查/`、`红框复核/`、`流程图/`、`img/`、`png/`、
+`头图SigLIP聚类.md+png`、`头图分族统计.md+png`、`新角色/老者*`（12 张，试跑产物）、
+`新角色/明王_检索对照.jpg`、`明王_两路检索对照.jpg`（中间对照图）。
 
-| 目录 | 内容 | 谁生成 |
-|---|---|---|
-| `heads/` | **单个人头裁图**，命名 `p0019_3_1.jpg` = 第 19 页、第 3 格、第 1 个人 | `step06_heads` |
-| `gallery/` | **按簇编号分目录**（`v1c02-24` = 卷一第 2 章第 24 槽位），每个目录里是该簇的裁图副本 | `step19_gallery` |
-| `img/` | **汇总拼图**（人物代表图集合、映射图、小结表），见下节 | `merge_final` / `merge_map` / `person_table` |
-| `refs/` | 手工挑的参考图（35 张），用于种子比对 | 人工 / `auto_seed` |
-| `temp/` | **临时文件，可随时删**，见下 | — |
+其中有些**可以重跑重建**，不要从 `_trash` 里翻：
+- `名字线索/` → `python tools/util/name_clues.py`
+- `npc/候选` 类拼图 → `python tools/util/add_character.py --name X --files …`
+- 报告 PNG → `python tools/util/md2png.py`
 
-## 三、img/ 里的拼图（当前有效）
+清单与理由见 `../docs/CLEANUP.md`，机器可读版 `../data/tmp/cleanup_manifest.json`。
 
-| 文件 | 用途 |
-|---|---|
-| `img/final_清凝.jpg` `img/final_老君.jpg` `img/final_无限.jpg` `img/final_玄离.jpg` `img/final_郑先生.jpg` | 五个人物的代表图集合（每人一张拼图，挑图/复核用） |
-| `img/merge_map.jpg` | 人物 ↔ 簇 的映射可视化，一眼看谁混进了谁 |
-| `img/person_table.jpg` | 人物页数小结表 |
-| `img/cast_sheet.jpg` | 各章人物表拼图 |
+更早的一批（`heads/`、`heads_v2/v3/new/pB`、`gallery/`、`temp/thumbs|sheets`）在 2026-11-23
+就进过 `_trash`；`temp/` 现在只保留 `heads_v4/`。
 
-## 四、temp/ 里是什么
+## 三、⚠️ 头图裁框带黑边（重要，仍然有效）
 
-| 路径 | 内容 | 能不能删 |
-|---|---|---|
-| `temp/thumbs/` | 核对页用的去黑边缩略图（420px），由 `build_viewer.py` 生成 | 能，重跑会重建 |
-| `temp/sheets/` | 早期调试用的一次性拼图：`who_cards`（身份证卡）、`seed_picker_*`、`set_*`、`rule_*`、`named_*`、`q01_vs_q04` 等 | 能，但注意 `named_*.jpg` 是当时的定案图，删了就没了 |
+`heads_v4/` 里的人头裁图**普遍带黑边**（旧统计：平均 37% 纯黑，2103 张 >30%），
+根因是模型返回像素坐标而代码按 0–1000 归一化处理，导致裁框越界。
+详见 `../docs/FINDINGS.md`「坐标越界」一节。
 
-`temp/sheets/` 里值得知道来龙去脉的几张：
+**影响**：人眼看不受影响；但模型比对时有效像素少，是「同一人被拆成多簇」的原因之一。
+**注意**：这个坑在 `step06_heads` 的新口径下是否已修，需要在补跑时先核对
+（已知 `p1026` 等页没有头图，补跑前先看这一节）。
 
-- `who_cards.jpg` —— 最早的身份证卡（头像+两格画面+台词+推测），人工点名的起点
-- `seed_picker_1..4.jpg` —— 标准像挑选候选（Q01–Q08 各 9 张）
-- `q01_vs_q04.jpg` / `q01_q04_qn.jpg` —— 老君 Q01 与 Q04 是否同一人的对比（结论：不同）
-- `rule_老君.jpg` / `rule_无限.jpg` —— 外观规则筛出的命中图
-- `named_老君.jpg` / `named_清凝.jpg` / `named_无限.jpg` —— 全书扫描命中拼图
-
-## 五、已发现的问题（重要）
-
-`heads/` 里的人头裁图**普遍带黑边**（平均 37% 纯黑，2103 张 >30%），
-根因是模型返回像素坐标而代码按 0-1000 归一化处理，导致裁框越界。
-详见 `docs/FINDINGS.md`「坐标越界」一节。
-
-**影响**：核对页已用缩略图去黑边，人眼看不受影响；但模型比对时有效像素少，
-是「同一人被拆成多簇」的原因之一。
-
-## 六、常用命令
+## 四、常用命令
 
 ```bash
-# 重建核对页（含缩略图）
-python tools/util/build_viewer.py
+# 真值表 → 可读版 / 配图 / 交付图
+python tools/util/render_truth_md.py
+python tools/util/render_truth_final.py
+python tools/util/make_truth_delivery.py      # 压到 ~780 KB 的 JPEG 交付图
 
-# 重建人物档案
-python tools/util/build_profiles.py
+# 改完真值表体检
+python tools/util/final_checkup.py
 
-# 写回核对页导出的修正
-python tools/util/apply_corrections.py --dry
-python tools/util/apply_corrections.py
+# 报告 → PNG（交付偏好：发 PNG 不发 md）
+python tools/util/md2png.py docs/FINDINGS.md
 
-# 查看某人出现在哪些页
-python tools/util/merge_final.py
+# 找下一个角色 / 出候选
+python tools/util/name_clues.py
+python tools/util/add_character.py --name 老者 --files 0504_4_2.jpg,0590_2_1.jpg
 ```

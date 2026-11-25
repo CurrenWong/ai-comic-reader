@@ -1,8 +1,31 @@
 # AI 漫画解读实验 · 蓝溪镇
 
-实验目录，样本：《蓝溪镇》全 4 卷（EPUB，102 章 / 1029 页）。
+实验目录，样本：《蓝溪镇》全 4 卷（EPUB，102 章 / 1028 页）。
 
-## 目录导航
+## ⚠️ 当前状态（2026-11-25，先看这段）
+
+下面「目录导航」之后的内容大多是 **2026-11-21 的立项记录**，其中不少命令与路径**已失效**
+（例如 `tools/export_to_name.py`、`tools/s8_gallery.py`、`chars/gallery/`、
+`data/chars/gallery.json` 都已不存在）。**要用请以这几份为准**：
+
+| 想看什么 | 看哪份 |
+|---|---|
+| 目录职责、在用脚本、**加新角色的 SOP** | [`docs/REPO.md`](docs/REPO.md) |
+| 工作规矩、已知坑、收尾清单 | [`AGENTS.md`](AGENTS.md) |
+| 所有实验结论与教训（含失败路线） | [`docs/FINDINGS.md`](docs/FINDINGS.md) |
+| 整理记录（什么被移走、怎么回滚） | [`docs/CLEANUP.md`](docs/CLEANUP.md) |
+| 主线 20 步的输入输出 | [`docs/PIPELINE.md`](docs/PIPELINE.md) |
+
+**现在实际做到哪**：全书 1028 页已拆包、OCR、视觉结构化、气泡挂格、切头（3414 张）；
+**唯一真值表** `data/truth_final.json` 已有 **5 个角色 / 193 条**（清凝 83 / 老君 40 /
+无限 18 / 玄离 22 / 明王 30），人物卡在 `data/characters.json`（含别名，如 狗哥=玄离）；
+章摘要 35 份在 `chapters/`。**卡点仍是「未知角色再识别」**——见
+[`docs/角色标注流程.md`](docs/角色标注流程.md)。
+
+## 目录
+
+> 以下为立项期（2026-11-21）的目录，`probe/` 与 `plan/` 已于 2026-11-25 归档
+> （`tools/scratch/probe/`、`_trash/2026-11-25/plan/`；`models/` 与 `.venv-cv/` 同批移出）。导航
 
 - [`docs/REPO.md`](docs/REPO.md) — **仓库结构说明**：每个目录放什么、作用、哪些是临时脚本、哪些路线已失败
 - [`AGENTS.md`](AGENTS.md) — **工作规则**：硬规矩、脚本命名、已知坑、身份判定优先级、跑批前算账、收尾清单
@@ -28,6 +51,9 @@
 - 2× LANCZOS 放大是必要预处理，直接跑原图会掉字。
 
 ## 目录
+
+> 以下为立项期（2026-11-21）的目录，`probe/` 与 `plan/` 已于 2026-11-25 归档
+> （`tools/scratch/probe/`、`_trash/2026-11-25/plan/`；`models/` 与 `.venv-cv/` 同批移出）。
 
 ```
 plan/plan.html      方案正文（750px 移动端版式）
@@ -65,6 +91,13 @@ chapters/v1-〇一清凝.md  …      逐章：一句话 / 逐页要点 / 存疑
 - 卷末：清凝被称「大人」，确认将随老君远游
 
 ### 人物图鉴（含 unknown，先存图后补名）
+
+> ⚠️ **这一节的路径与命令已失效**（`chars/gallery/`、`data/chars/gallery.json`、
+> `tools/gallery_find.py`、`tools/s8_gallery.py` 均已不存在/未实现）。
+> 当前的人物图鉴与身份库替代方案：
+> `chars/temp/heads_v4/`（头图）+ `data/truth_final.json`（真值表）+
+> `data/characters.json`（人物卡）+ `chars/真值表.png`（可读图），
+> 流程见 [`docs/角色标注流程.md`](docs/角色标注流程.md)。
 
 ```
 data/chars/gallery.json          索引：pid / 章节 / 页 / 外观 / 参考图 / 名字

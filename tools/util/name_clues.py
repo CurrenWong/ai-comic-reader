@@ -112,7 +112,8 @@ DOC = """# 角色标注方法（当前可用流程）
 
 > 结论先行：**这个数据集上"自动分组未知角色"做不到**（原因见下），
 > 所以流程是：**台词词频找线索 → 人工圈种子 → 监督扩样 → 回流**。
-> 四个主角的判定准确率 98.7%（留一验证），可以直接用。
+> 已入表 5 个角色（清凝/老君/无限/玄离/明王）的判定：5 类留一 1-NN **98.9%**
+> （明王 30/30 自洽；详见 `docs/FINDINGS.md` 2026-11-25 那节），可以直接用。
 
 ## 一、为什么不能靠聚类分未知角色
 
@@ -132,7 +133,7 @@ DOC = """# 角色标注方法（当前可用流程）
 
 | 部件 | 用什么 | 留一验证 | 作用 |
 |---|---|---|---|
-| 判定 | SigLIP-B ⊕ EVA02 融合 + 逻辑回归 | **98.7%** | 这张图是谁（四人） |
+| 判定 | SigLIP-B ⊕ EVA02 融合 + 逻辑回归 | 4 类 **98.7%** → 5 类留一 **98.9%** | 这张图是谁（当前 5 人） |
 | 路由 | 原型最近邻的 margin | ≥0.12 → 100%；≥0.04 → 99.3% | 哪些图要人看 |
 | 证据 | Danbooru 标签后验 | 额带→老君 0.46、紫眼→玄离 0.17 | 凭什么这么判 |
 
@@ -177,29 +178,40 @@ DOC = """# 角色标注方法（当前可用流程）
 
 每轮产出：`chars/新角色/<名字>_候选_第N页.jpg`（按置信度排序，72/页）
 + `data/char_ext/<名字>.json`（种子/候选/自检）。自检含：
-① 种子留一 ② 对四人的误伤率。
+① 种子留一 ② 对已入表角色的误伤率。
 
 ## 五、标准操作顺序
 
-1. **看词频榜**（`chars/名字线索/主要角色词频榜.jpg`）选下一个要标的角色；
+1. **看词频榜**（跑 `python tools/util/name_clues.py` 生成 `chars/名字线索/主要角色词频榜.jpg`，
+   数据源 `data/tmp/ocr_words.json`）选下一个要标的角色；
+   > 注：`chars/名字线索/` 的成品图在 2026-11-25 整理时移入 `_trash/2026-11-25/chars_expired/`，
+   > 需要时重跑本脚本即可重建。
 2. **开对应线索卡**（`chars/名字线索/<名字>_种子线索_第N页.jpg`）挑出真正属于他的图；
 3. 跑 `add_character.py` → 出候选卡；
 4. 在候选卡上剔掉不属于他的 → 再跑一轮（收敛 2–3 轮）；
 5. 定稿后并入真值表，四分类器升级为 N 分类器。
 
+有参考图时也可以走参考图路线（先自检，见 `panel_match.py`）：
+`panel_match.py <参考图>` → 与全库 4274 画格做原图匹配（>0.95 才是漫画原格），
+再用 `ref_search.py <参考图> [角色名]` 出全库相似度排序候选。
+
 ## 六、相关文件
 
 | 用途 | 路径 |
 |---|---|
-| 真值表（四人） | `data/truth_final.json` |
+| 真值表（当前 5 人：清凝/老君/无限/玄离/明王；条数以文件 `total` 为准） | `data/truth_final.json` |
+| 人物卡（别名、台词频次、标注状态） | `data/characters.json` |
 | 头图 | `chars/temp/heads_v4/`（3414 张） |
 | 全库特征 | `data/tmp/emb_siglipbasepatch16224.npy`、`data/tmp/emb_eva02_r224.npy` |
 | 标签后验 | `data/tmp/tag_prob_r224.npy`（3414×10861） |
-| 判定 / margin / 证据 | `data/tmp/labeled_with_evidence.json` |
-| 未知池（不似四人） | `data/tmp/new_char_candidates.json`（1101 张） |
-| 排序分页（相似脸相邻） | `chars/未知池排序/未知池_第NN页.jpg`（19 页） |
-| 名字线索 | `chars/名字线索/` |
+| 未知池（不似已入表角色） | `data/tmp/new_char_candidates.json`（1101 张） |
+| 名字出现页/画格 | `data/tmp/name_locations.json`、`name_locations_ocr.json` |
 | 扩样工具 | `tools/util/add_character.py` |
+| 参考图检索 | `tools/util/panel_match.py`、`tools/util/ref_search.py` |
+
+**已移走的旧路径**（需要时从 `_trash/2026-11-25/` 取回，或重跑脚本重建）：
+`chars/名字线索/`、`chars/未知池排序/`、`chars/未知角色候选/`、`data/tmp/labeled_with_evidence.json`。
+
 """
 io.open('docs/角色标注流程.md', 'w', encoding='utf-8').write(DOC)
 print('\n-> docs/角色标注流程.md')

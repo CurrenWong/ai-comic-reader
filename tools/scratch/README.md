@@ -53,6 +53,13 @@
 - quick_preview.py —— 真值表 PNG 压成可发送的预览图
 - show_snippets.py —— 查看文件指定行段的小工具
 
+## 整理脚本（2026-11-25）
+
+- `cleanup_repo.py` —— 第一批移动器（chars/data/tmp 过期产物 + 68 个脚本归档），`--dry` 可预演
+- `trash_big_three.py` —— 第二批：`.venv-cv`/`models`/`plan` 入 `_trash`，先做在用脚本依赖检查
+- `sync_counts.py` / `dehardcode_counts2.py` —— 把文档里硬编码的脚本数量/真值表条数改成动态指向
+- `show_coverage.py` —— 打印文档覆盖与硬写检查的结论
+
 留在 `tools/util/` 的两条可复用流水线（以后加新角色用）：
 - `panel_match.py <参考图>` —— 参考图与全库 4274 画格做原图匹配**自检**
   （>0.95 = 漫画原格；~0.88 = 域外 promo 图，检索不可自证）
@@ -83,4 +90,4 @@
 - 其它：`repo_survey*.py`、`show_snippets.py`、`quick_preview.py`
 - `probe/`（4 个）：第一轮 EPUB/OCR/版面可行性勘察脚本
 
-> 留在 `tools/util/` 的 22 个是**当前流程在用**的，每个在 `docs/REPO.md` 第二节有一句话说明。
+> 留在 `tools/util/` 的 28 个是**当前流程在用**的，每个在 `docs/REPO.md` 第二节有一句话说明。

@@ -31,20 +31,22 @@
 | `pages/` | `v{1-4}/ch{NN}-{章节名}/p{NNNN}.jpg`（1028 张） | 拆包后按卷/章/页重排的页面图 | ❌ |
 | `chapters/` | `v{卷}-{章}.md`（35 份）、概览 | **最终成品**：人可读的逐章速读 | ✅ |
 | `tools/pipeline/` | `step01…step20` + `run_all.py` + `vlm.py` + `coords.py`（23 个） | 主干管线，编号即顺序 | ✅ |
-| `tools/util/` | 25 个**当前在用**脚本（见第二节） | 真值表 / 嵌入 / 新角色 / 命名线索 / 交付渲染 | ✅ |
+| `tools/util/` | **当前在用**脚本（逐个说明见第二节；数量以目录为准，不硬写） | 真值表 / 嵌入 / 新角色 / 命名线索 / 交付渲染 | ✅ |
 | `tools/scratch/` | 264 个被取代或一次性的脚本（含 `probe/`） | **历史归档，不再维护、不要引用** | ✅ |
-| `models/` | `yunet.onnx`、`yolov8n-face.onnx`、`head_v20s*`、`lbpcascade_animeface.xml` | 旧/备用的人头检测器。**当前切头走 VLM**（`step06_heads.py`），这些未被在用脚本引用 | 部分 |
-| `plan/` | `plan.html` + `png/*` + `AI漫画解读方案_16页.zip` | 最初的方案文档（历史交付物） | html ✅ / png ❌ |
+| `models/` | ~~`yunet.onnx`、`yolov8n-face.onnx`、`head_v20s*`、`lbpcascade_animeface.xml`~~ | 旧/备用的人头检测器。**当前切头走 VLM**（`step06_heads.py`），无在用脚本引用 → 2026-11-25 已移入 `_trash/2026-11-25/models/`（可恢复） | ❌ |
+| `plan/` | ~~`plan.html` + `png/*` + `AI漫画解读方案_16页.zip`~~ | 最初的 16 页方案（历史交付物）→ 2026-11-25 已移入 `_trash/2026-11-25/plan/`（可恢复） | ❌ |
 | `chars/` | 见第三节 | 人物图像库与交付图 | 多数 ❌ |
 | `data/` | 见第四节 | 数据层 | 部分 |
 | `docs/` | 本文件 + FINDINGS / PIPELINE / 角色标注流程 / CLEANUP + 渲染 PNG | 文档 | ✅ |
-| `_trash/` | 整理回收站（按日期分桶） | 移走的东西，确认无误后可整体删除 | ❌（已 gitignore） |
+| `_trash/` | 整理回收站（按日期分桶：`chars_expired/`、`data_tmp/`、`data_superseded/`、`probe_samples/`、`root_junk/`、`local_env/`、`models/`、`plan/`） | 移走的东西，确认无误后可整体删除 | ❌（已 gitignore） |
 
 > `probe/` 已在 2026-11-25 整理中移入 `tools/scratch/probe/`，样图进 `_trash/2026-11-25/probe_samples/`。
+> 同一批还移了：`models/`（旧检测器，48 MB）、`plan/`（立项期 16 页方案，6.5 MB）、
+> `.venv-cv/`（本地虚拟环境，189 MB）→ 均在 `_trash/2026-11-25/` 下，理由见 `docs/CLEANUP.md`。
 
 ---
 
-## 二、`tools/util/` —— 当前在用（25 个，每个一句话）
+## 二、`tools/util/` —— 当前在用脚本（每个一句话；数量以目录为准）
 
 ### 真值表（核心，改动后必须重渲染 + 体检）
 | 脚本 | 作用 |
@@ -82,11 +84,13 @@
 | `html2png.py` | 同上，输入直接是 HTML |
 | `make_truth_delivery.py` | 真值表 → 可直接发送的 JPEG 交付图（自动压到 ~780 KB 内） |
 | `smoke_test.py` | **整理/大改后的回归冒烟测试**：全脚本语法、真值表链路、关键资产、工具链 `--help`、`_trash` 未入库 |
+| `doc_link_check.py` | **文档引用体检**：全仓 .md 里提到的路径是否还存在（死引用清单） |
+| `sync_labeling_doc.py` | 把 `name_clues.py` 内嵌的 DOC 同步写出到 `docs/角色标注流程.md`（防两处漂移） |
 | `final_checkup.py` | 改完真值表的体检（见上表） |
 | `stub_torchaudio.py` | 环境里 torchaudio 损坏时的打桩模块（`transformers` 需要它才能 import） |
 | `cleanup_repo.py` / `cleanup_precheck.py` / `post_cleanup_check.py` | 2026-11-25 整理用的移动器与安全检查（一次性，可归档；用法见 `docs/CLEANUP.md`） |
 
-> 当前 `tools/util/` 共 **25 个**脚本，全部在上表有说明。
+> 上表即 `tools/util/` 的**全部**在用脚本，每个都有说明；`ls tools/util/*.py` 应为上表所列（数量会随工作增删，故不在此硬写）。
 
 ---
 
@@ -112,7 +116,7 @@
 ### 4.1 权威与人工维护（**别乱动**）
 | 文件 | 内容 | 谁写 |
 |---|---|---|
-| `truth_final.json` | **唯一真值表**：清凝 83 / 老君 40 / 无限 18 / 玄离 22 / 明王 30 = **193** | 人工确认 + 脚本写入 |
+| `truth_final.json` | **唯一真值表**（当前 5 人：清凝/老君/无限/玄离/明王）——**条数以文件内 `total`/`note` 为准，不在文档硬写** | 人工确认 + 脚本写入 |
 | `characters.json` | 人物卡：角色 / **别名（狗哥=玄离）** / 台词频次 / 相关头图 / 标注状态 / 未标注候选 | 人工 |
 | `user_names.json` | 人工确认的名字映射 | 人工 |
 | `anchors.jsonl` | 「我叫X」姓名锚点（**里面有手写的几行，重跑会丢**） | step11 + 手工 |

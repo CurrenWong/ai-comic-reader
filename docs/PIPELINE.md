@@ -9,7 +9,10 @@ EPUB
  ├─ step02_ocr           → data/ocr.jsonl                      逐页 OCR（本地 CPU）
  ├─ step03_page_vlm      → data/pages.vlm.jsonl                逐页视觉结构化（格/人物/动作）
  ├─ step06_heads         → data/heads.jsonl + chars/heads/     单格切人头（3× 放大后问头）
+ │                          ⚠️ 现在的头图库是 `chars/temp/heads_v4/`（3414 张，用
+ │                          `--heads-dir chars/temp/heads_v4` 跑）；`chars/heads/` 已废弃
  ├─ step04_bubbles       → data/panels.jsonl                   气泡聚类、挂到格上（内部调用 step05 名字校验）
+ │                          step05_name_guard：人名与发色锚点冲突时降级，被 step04 调用
  ├─ step07_head_clusters → data/person_clusters.json           全库人头聚类（发色+发型+直方图）
  ├─ step08_chapter_clusters → data/clusters.json               章内人物质聚类
  ├─ step09_cast          → data/casts2.json                    章节人物表（按强度+锚点强制）
@@ -23,6 +26,8 @@ EPUB
  ├─ step17_summary       → chapters/v*.md                       章摘要（一句话/逐页/存疑/人物）
  ├─ step18_summary_parallel → 同上（并发版，4 章约 35 秒）
  ├─ step19_gallery       → data/chars/gallery.json + chars/gallery/   人物图鉴
+ │                          ⚠️ 这两个产物在 2026-11-23 整理时已移入 `_trash/`（未重建）；
+ │                          当前的人物身份库走「真值表 + 人物卡」路线，见 docs/REPO.md
  └─ step20_scan_named    → data/named_<名>.json                已命名人物全书扫描
 ```
 
@@ -53,18 +58,23 @@ python tools/pipeline/step18_summary_parallel.py --chapters 清凝,无限,医者
 ```bash
 # 出候选表
 python tools/util/export_to_name.py --min-pages 3 --limit 40
-# 看图填名（或直接改 data/user_names.json）
-python tools/util/import_names.py --apply
-# 生效：重挂姓名 + 重出摘要
+# 看图填名 → 旧的 import_names / build_viewer 那套脚本已在 2026-11-23 删除
+# （只能从 git 历史取回）。人工确认现在走「真值表 + 人物卡」路线：
+#   1) 出候选与拼图：tools/util/add_character.py / name_clues.py
+#   2) 人工在图上圈定 → 写进 data/truth_final.json（参考 tools/scratch/add_mingwang_truth.py）
+#   3) 改完必须：tools/util/render_truth_md.py + render_truth_final.py + final_checkup.py
 python tools/pipeline/step16_attach_char_names.py
 python tools/pipeline/step18_summary_parallel.py --chapters <章名>
 ```
 
-人工确认的**唯一权威文件**是 `data/user_names.json`：
+见 [角色标注流程.md](角色标注流程.md)。
+
+人工确认的**唯一权威文件**是 `data/user_names.json`（与 `data/truth_final.json` 各管一段：
+前者管「panels 里的人名」，后者管「头图属于谁」）：
 
 ```json
 {"清凝": {"pids": ["Q05","Q06","Q07"],
-          "extra_members": ["chars/heads/p0205_1_1.jpg"],
+          "extra_members": ["chars/temp/heads_v4/0205_1_1.jpg"],
           "note": "Q05/Q06 用户指认；Q02 簇人工拆分…"}}
 ```
 
@@ -105,13 +115,17 @@ step04 → step14 → step15 → step16 → step08 → step11 → step12 → ste
 ## 健康检查
 
 ```bash
-python tools/util/stats.py        # 覆盖率、token、文件数
-python tools/util/show_facts.py 19,222   # 某页喂给模型的"事实行"，查姓名是否进上下文
-python tools/util/merge_final.py # 重算人物页表
+python tools/util/final_checkup.py   # 真值表一致性 + 关键资产 + 渲染（改完必跑）
+python tools/util/smoke_test.py      # 全脚本语法 + 真值表链路 + 工具链冒烟（大改后跑）
+python tools/util/emb_report.py      # 嵌入模型评估报告
+python tools/util/verify_siglip.py   # N 类留一 1-NN + 混淆矩阵
 ```
+
+> 旧的 `tools/util/stats.py`、`show_facts.py`、`merge_final.py` 已在 2026-11-23 随 167 个
+> 脚本一起删除（git 历史可取回），所以上面三条老的健康检查不再可用。
 
 判断是否健康的三条：
 
-1. `stats.py` 里 OCR 与 VLM 页数应一致
+1. `data/truth_final.json` 的 `total` = Σ`n` = Σ`files`（`final_checkup.py` 会查）
 2. `panels.jsonl` 的 `unattached bubbles` 应 < 2%
 3. 任意章的 `chapters/*.md` 里「存疑」不该全是 `action=unknown`

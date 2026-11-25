@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 - `chars/` 现在只剩 **7 项**：`真值表.md`、`真值表.png`（当前真值表的可读版与配图）、
   `真值表验证.png`（48 锚点轮的历史证据，FINDINGS 引用）、`新角色/`（新角色检索与交付图）、
   `refs/`（参考图）、`temp/heads_v4/`（头图）、`README.md`。
-- `tools/util/` 只留**当前在用的 25 个脚本**（每个一句话见 REPO.md 第二节）；
+- `tools/util/` 只留在用的脚本，**每个都必须在 REPO.md 第二节有一句话说明**（数量不硬写，读目录即知）；
   被取代的一次性分析脚本一律进 `tools/scratch/`（264 个，只查历史，不要引用）。
 - `data/tmp/` 只保留现流程要用的：`heads_full.jsonl`、`emb_*.npy/.json`、
   `emb_extra_*.npy/.json`、`tag_prob_r224.npy`、`panel_emb_siglip.*`、
@@ -43,12 +43,13 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 ## 唯一真值表
 
 - **`data/truth_final.json` 是唯一权威真值表**。**条数以文件内 `total`/`note` 为准，
-  不要在本文件硬写死**（2026-11-25 现值为 193 条：清凝 83 / 老君 40 / 无限 18 /
-  玄离 22 / 明王 30）。改了真值表必须同步重跑渲染脚本。
+  不要在本文件硬写死**（2026-11-25 时的角色名单为：清凝 / 老君 / 无限 / 玄离 / 明王）。
+  改了真值表必须同步重跑渲染脚本。
 - **角色别名：狗哥 = 玄离**（台词里 35 次被叫狗哥、玄离 16 次）。人物卡在
   `data/characters.json`（角色 / 别名 / 台词频次 / 相关头图 / 标注状态）。
 - 明王来源：用户上传社媒风格人物卡 → 卡片直检 top30 → 用户 2026-11-25 确认全对入表
-  （30 张自洽 30/30，见 `data/char_ext/明王_panel.json`、`明王_ref2.json`）。
+  （30 张自洽 30/30，见 `data/char_ext/明王_ref.json`、`明王_ref2.json`；
+  `明王_panel.json` **未生成**——画格反推那一步中途报错，结论改用 ref2 里的三项验证）。
 - 旧的 K 簇真值表、v2/v3 候选表**一律作废**，已挪进 `data/_superseded/`，不要引用。
 - 可读版：`chars/真值表.md`、`chars/真值表.png`；渲染脚本
   `tools/util/render_truth_md.py`、`tools/util/render_truth_final.py`（人物列表已改为
@@ -75,7 +76,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 ## 别动
 
 - `data/user_names.json`（人工结论，没有备份就没了）
-- `epub/`、`pages/`（原始素材）
+- `src/`（原书 `book.epub`）、`pages/`（原始素材）
 - `data/anchors.jsonl` 里手写的那几行
 
 ## 交付偏好：报告发 PNG，不发 md（2026-11-23 用户要求）
