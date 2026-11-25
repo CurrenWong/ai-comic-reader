@@ -2,9 +2,10 @@
 
 这是 AI 漫画解读项目。先读这几份：
 
-- `docs/REPO.md` —— 目录结构、数据在哪、哪些别动
+- `docs/REPO.md` —— 目录结构、数据在哪、哪些别动、**加新角色的 SOP**
 - `docs/PIPELINE.md` —— 主线 20 步，每步输入输出与成本
 - `docs/FINDINGS.md` —— 踩过的坑（**动手前必读**）
+- `docs/CLEANUP.md` —— 整理记录：什么被移走、移到哪、怎么回滚
 
 ## 约定
 
@@ -21,18 +22,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 ```
 
-## 目录与产物（2026-11-23 清理后）
+## 目录与产物（2026-11-25 整理后，详见 docs/REPO.md 与 docs/CLEANUP.md）
 
-- **头图唯一位于 `chars/temp/heads_v4/`**（命名 `PAGE_PANEL_HEAD.jpg`）。
+- **头图唯一位于 `chars/temp/heads_v4/`**（命名 `PAGE_PANEL_HEAD.jpg`，3414 张）。
   旧的 `chars/heads/`、`heads_v2/v3/new/pB`、`chars/gallery/`、`chars/temp/thumbs|sheets`
   已全部移入 `_trash/`（未跟踪目录，确认无误后再删）。
-- `chars/` 现在只剩：`真值表.md`、`真值表.png`（当前真值表的可读版与配图）、
-  `refs/`（参考图）、`temp/heads_v4/`（头图）、`img/`。
-- `data/tmp/` 只保留：`heads_full.jsonl`（每张头图的描述/页码）、
-  `emb_*.npy/.json`（三个模型的嵌入）、`emb_extra_*.npy/.json`（非 heads_v4 样本的补算嵌入）。
-  其余中间产物已清理。
-- `tools/util/` 只留当前在用的 8 个脚本（见 REPO.md）；其余 167 个旧流程脚本已删
-  （git 历史可取回）。一次性脚本一律进 `tools/scratch/`。
+- `chars/` 现在只剩 **7 项**：`真值表.md`、`真值表.png`（当前真值表的可读版与配图）、
+  `真值表验证.png`（48 锚点轮的历史证据，FINDINGS 引用）、`新角色/`（新角色检索与交付图）、
+  `refs/`（参考图）、`temp/heads_v4/`（头图）、`README.md`。
+- `tools/util/` 只留**当前在用的 25 个脚本**（每个一句话见 REPO.md 第二节）；
+  被取代的一次性分析脚本一律进 `tools/scratch/`（264 个，只查历史，不要引用）。
+- `data/tmp/` 只保留现流程要用的：`heads_full.jsonl`、`emb_*.npy/.json`、
+  `emb_extra_*.npy/.json`、`tag_prob_r224.npy`、`panel_emb_siglip.*`、
+  `name_locations*.json`、`prototypes.json`、`pred_*.npy`、`selected_tags.csv`。
+  其使用脚本已归档的中间产物都在 `_trash/2026-11-25/data_tmp/`（含机器可读清单
+  `data/tmp/cleanup_manifest.json`）。
+- 整理记录与回滚方式写在 `docs/CLEANUP.md`；**下次整理照 `tools/util/cleanup_repo.py`
+  的三步走**（`--dry` 预演 → `cleanup_precheck.py` 查依赖 → 移动 → `post_cleanup_check.py`）。
 
 ## 唯一真值表
 
@@ -77,13 +83,13 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 **凡是给用户看的报告，一律渲染成 PNG 再发，不要直接发 .md 文件。**
 
 ```bash
-python tools/util/md2png.py --all              # 渲染 chars/ 与 chars/头图聚类/ 的全部报告
-python tools/util/md2png.py chars/头图聚类/清单.md   # 单个文件
+python tools/util/md2png.py --all              # 渲染仓库内全部 .md 报告
+python tools/util/md2png.py docs/FINDINGS.md   # 单个文件
 ```
 
-- 输出到 md 同级的 **`png/` 子目录**（例如 `chars/头图聚类/png/清单.png`），
+- 输出到 md 同级的 **`png/` 子目录**（例如 `docs/png/FINDINGS.png`），
   **不要**放在 md 旁边 —— 否则会和「图表版 PNG」（`chars/真值表.png`、
-  `chars/头图分族统计.png`、`簇相似度矩阵.png`、`真值表验证.png`）撞名。
+  `chars/真值表验证.png`）撞名。
 - 用系统 Edge/Chrome（Playwright `executable_path`）整页截图，1.5 倍缩放，
   128 色量化压体积（文本文档压缩后通常 100–700 KB）。
 - 超过 Chrome 截图高度上限（约 16000 px）时自动分页为 `_p1/_p2…`；

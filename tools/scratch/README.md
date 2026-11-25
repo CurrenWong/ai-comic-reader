@@ -57,3 +57,30 @@
 - `panel_match.py <参考图>` —— 参考图与全库 4274 画格做原图匹配**自检**
   （>0.95 = 漫画原格；~0.88 = 域外 promo 图，检索不可自证）
 - `ref_search.py <参考图> [角色名]` —— VLM 定位卡面头部 → 同预处理编码 → 全库排序
+
+## 全仓整理：被取代的分析脚本（2026-11-25 归档，共 68 个 + probe 4 个）
+
+`tools/util/` 当时有 86 个脚本，大多是过去几轮的一次性分析，**结论均已写进
+`docs/FINDINGS.md`**，代码移到这里留档。清单与理由见 `docs/CLEANUP.md`：
+
+- 聚类/分族/校准：`cluster_*.py`、`build_v2_clusters.py`、`build_v2_final.py`、
+  `build_v3_clusters.py`、`build_v4_and_sheets.py`、`make_v2_sheets.py`、`make_v4_overview.py`、
+  `improve_cluster.py`、`compare_clustering.py`、`compare_reduce_cluster.py`、
+  `cmp_cluster_quality.py`、`resweep_split*.py`、`cluster_text_hints.py`、`render_cluster_sheet.py`
+- 原型/证据/复核台：`build_prototype_cards.py`、`test_prototypes.py`、`evidence_labels.py`、
+  `final_evidence_pack.py`、`explain_support*.py`、`spotcheck_direct.py`、
+  `dual_signal_spotcheck.py`、`flow_spotcheck.py`、`red_review_cards.py`、
+  `make_minority_review.py`、`make_visual_review.py`、`make_correction.py`、`diag_mode3.py`
+- 编码器/分类器评测：`test_anime_encoder.py`、`eval_anime_encoder.py`、`test_color_and_fast.py`、
+  `test_eva02_res.py`、`verify_models.py`、`calibrate_clf.py`、`recalibrate_clf_primary.py`、
+  `rule_labeler.py`、`supervised_attr.py`、`attr_strata.py`、`tag_attributes.py`、
+  `space_calibration.py`、`fair_reference.py`、`final_calibration.py`、`five_class_test.py`
+- 候选池/优先级：`priority_*.py`、`seed_expand_*.py`、`pool_seriation.py`、`detect_new_characters.py`、
+  `largest_new_char.py`、`list_real_mixed.py`、`char_hypotheses.py`、`find_modes.py`、
+  `make_final_plan.py`、`final_positioning_report.py`、`make_report_encoders.py`、
+  `migrate_truth_to_v2.py`、`validate_v2.py`、`cluster_name_hint.py`、`cluster_guess.py`、
+  `cluster_pair_matrix.py`、`cluster_stats.py`
+- 其它：`repo_survey*.py`、`show_snippets.py`、`quick_preview.py`
+- `probe/`（4 个）：第一轮 EPUB/OCR/版面可行性勘察脚本
+
+> 留在 `tools/util/` 的 22 个是**当前流程在用**的，每个在 `docs/REPO.md` 第二节有一句话说明。

@@ -52,8 +52,14 @@ for p in PEOPLE:
         k = os.path.basename(en['file'].replace('\\', '/'))
         if k in hidx:
             who[k] = p
-pool_files = [x for x in json.load(io.open('data/tmp/new_char_candidates.json',
-                                          encoding='utf-8')) if x not in who]
+_poolp = 'data/tmp/new_char_candidates.json'
+if not os.path.exists(_poolp):
+    raise SystemExit(
+        '缺少候选池 %s（未标注头图候选清单）。\n'
+        '它属于在用数据，若被清理过请从 _trash/ 取回，或由 tools/util/priority_rank.py\n'
+        '（已归档在 tools/scratch/）重建。' % _poolp)
+pool_files = [x for x in json.load(io.open(_poolp, encoding='utf-8'))
+              if x not in who]
 pool = [hidx[x] for x in pool_files]
 
 from sklearn.linear_model import LogisticRegression

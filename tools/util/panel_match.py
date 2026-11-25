@@ -94,9 +94,13 @@ else:
 proc = AutoProcessor.from_pretrained('google/siglip-base-patch16-224')
 model = SiglipModel.from_pretrained('google/siglip-base-patch16-224').eval()
 card = Image.open(REF).convert('RGB')
-crops = {'整卡': card,
-         '头部裁剪': Image.open('data/tmp/ref_crops/best_head.jpg').convert('RGB'),
-         'VLM框': Image.open('data/tmp/ref_crops/head_ref.jpg').convert('RGB')}
+crops = {'整卡': card}
+# 有头部裁剪就用（ref_search.py 会生成；被清理过就只用整卡）
+for nm, p in [('头部裁剪', 'data/tmp/ref_crops/best_head.jpg'),
+              ('VLM框', 'data/tmp/ref_crops/head_ref.jpg')]:
+    if os.path.exists(p):
+        crops[nm] = Image.open(p).convert('RGB')
+print('匹配用图：%s' % list(crops))
 for nm, img in crops.items():
     inp = proc(images=[img], return_tensors='pt')
     with torch.no_grad():
