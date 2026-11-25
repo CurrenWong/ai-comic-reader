@@ -1,0 +1,104 @@
+# -*- coding: utf-8 -*-
+"""把用户上传的人物卡拿去和全库画格做原图匹配：判断它是不是漫画原格/原页。
+① 遍历 panels.jsonl 裁画格 → SigLIP-B 批量编码 → 存矩阵
+② 卡（整卡 + 头部裁剪）与全部画格求相似度 → 报 top20
+"""
+import io
+import json
+import os
+import sys
+
+import numpy as np
+import torch
+from PIL import Image
+
+ROOT = r'D:\Project\AI_comic_reader'
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
+os.chdir(ROOT)
+try:
+    import stub_torchaudio  # noqa
+except Exception:
+    pass
+from transformers import AutoProcessor, SiglipModel  # noqa
+
+REF = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png'
+OUT_NPY = 'data/tmp/panel_emb_siglip.npy'
+OUT_JSN = 'data/tmp/panel_emb_siglip.json'
+
+pages = [json.loads(l) for l in io.open('data/panels.jsonl', encoding='utf-8')]
+panels = [dict(p, file=r['file'], page=r['page'], chapter=r.get('chapter', ''))
+          for r in pages for p in r['panels']]
+print('页 %d，画格 %d' % (len(pages), len(panels)))
+
+if os.path.exists(OUT_NPY) and os.path.exists(OUT_JSN):
+    E = np.load(OUT_NPY)
+    files = json.load(io.open(OUT_JSN, encoding='utf-8'))
+    print('复用已存矩阵 %s' % (E.shape,))
+else:
+    model = SiglipModel.from_pretrained('google/siglip-base-patch16-224').eval()
+    proc = AutoProcessor.from_pretrained('google/siglip-base-patch16-224')
+    cache = {}
+    vecs, files = [], []
+    batch, keys = [], []
+
+    def flush():
+        global batch, keys
+        if not batch:
+            return
+        inp = proc(images=batch, return_tensors='pt')
+        with torch.no_grad():
+            v = model.get_image_features(**inp)
+            if not torch.is_tensor(v):
+                v = v.pooler_output
+            v = (v / v.norm(dim=-1, keepdim=True)).numpy().astype('float32')
+        vecs.extend(v)
+        files.extend(keys)
+        batch, keys = [], []
+
+    for k, p in enumerate(panels):
+        fp = p['file']
+        if fp not in cache:
+            try:
+                cache[fp] = Image.open(fp).convert('RGB')
+            except Exception:
+                cache[fp] = None
+        im = cache[fp]
+        if im is None:
+            continue
+        W, H = im.size
+        x, y, w, h = p['bbox']
+        box = (int(x / 1000 * W), int(y / 1000 * H),
+               int((x + w) / 1000 * W), int((y + h) / 1000 * H))
+        if box[2] - box[0] < 30 or box[3] - box[1] < 30:
+            continue
+        batch.append(im.crop(box))
+        keys.append('%s|p%s#%s' % (fp, p.get('page'), p.get('id')))
+        if len(batch) >= 64:
+            flush()
+        if k % 1000 == 0:
+            print('  %d/%d' % (k, len(panels)))
+    flush()
+    E = np.array(vecs)
+    np.save(OUT_NPY, E)
+    json.dump(files, io.open(OUT_JSN, 'w', encoding='utf-8'), ensure_ascii=False)
+    print('编码完成 %s' % (E.shape,))
+
+# 匹配
+proc = AutoProcessor.from_pretrained('google/siglip-base-patch16-224')
+model = SiglipModel.from_pretrained('google/siglip-base-patch16-224').eval()
+card = Image.open(REF).convert('RGB')
+crops = {'整卡': card,
+         '头部裁剪': Image.open('data/tmp/ref_crops/best_head.jpg').convert('RGB'),
+         'VLM框': Image.open('data/tmp/ref_crops/head_ref.jpg').convert('RGB')}
+for nm, img in crops.items():
+    inp = proc(images=[img], return_tensors='pt')
+    with torch.no_grad():
+        v = model.get_image_features(**inp)
+        if not torch.is_tensor(v):
+            v = v.pooler_output
+        v = (v / v.norm(dim=-1, keepdim=True)).numpy()[0]
+    S = E @ v
+    o = np.argsort(-S)
+    print('\n=== 用「%s」在 %d 个画格里做原图匹配 ===' % (nm, len(E)))
+    for i in o[:12]:
+        print('  %.3f  %s' % (S[i], files[i]))
