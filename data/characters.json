@@ -1,0 +1,76 @@
+{
+ "note": "人物卡：角色名 / 别名 / 台词频次 / 相关头图 / 标注状态",
+ "characters": {
+  "玄离": {
+   "aliases": [
+    "狗哥"
+   ],
+   "dialogue_count": {
+    "玄离": 16,
+    "狗哥": 35
+   },
+   "pages": 39,
+   "related_heads": 211,
+   "note": "台词里常被叫「狗哥」（35 次）；另有「玄离」16 次。用户 2026-11-23 确认二者同一人。",
+   "status": "已标注（真值表 22 张）"
+  },
+  "明王": {
+   "aliases": [],
+   "dialogue_count": {
+    "明王": 19
+   },
+   "pages": 17,
+   "related_heads": 69,
+   "appearance": "红棕长发、高束发髻、黄绿竖瞳、额间朱砂红痣、金色长条耳坠（来自用户上传人物卡的 VLM 读图）",
+   "status": "待确认：参考图检索 top30 已出，但四分类器把 27/30 判成无限 → 需人工判断",
+   "ref_image": "media/59ec4787a867fd5620083abc.png"
+  },
+  "郑先生": {
+   "dialogue_count": {
+    "郑先生": 9
+   },
+   "pages": 8,
+   "related_heads": 48,
+   "status": "待标注"
+  },
+  "索灵": {
+   "dialogue_count": {
+    "索灵": 10
+   },
+   "pages": 7,
+   "related_heads": 28,
+   "status": "待标注"
+  },
+  "老王": {
+   "dialogue_count": {
+    "老王": 5
+   },
+   "pages": 4,
+   "related_heads": 26,
+   "status": "待标注"
+  },
+  "李大夫": {
+   "dialogue_count": {
+    "李大夫": 6
+   },
+   "pages": 4,
+   "related_heads": 24,
+   "status": "待标注"
+  },
+  "炎帝": {
+   "dialogue_count": {
+    "炎帝": 6
+   },
+   "pages": 4,
+   "related_heads": 18,
+   "status": "待标注"
+  }
+ },
+ "not_a_character": [
+  "周汝琦",
+  "孙亚",
+  "潘铁右",
+  "刘瓷",
+  "蓝溪镇"
+ ]
+}
