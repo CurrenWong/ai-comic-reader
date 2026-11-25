@@ -1,7 +1,7 @@
 {
- "built": "2026-11-25 23:10",
+ "built": "2026-11-25 23:13",
  "authoritative": true,
- "note": "唯一真值表（只用 heads_v4 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 / 明王 30 = 193。 | 2026-11-25 用户对无限候选检索(A/B 路)逐张判定已并入：清凝+3、老君+6、无限+27；B 路 0 张判定为非五人已记入 excluded_by_user。 | 2026-11-25 用户更正：0513_5_1.jpg 由「无限」改判「清凝」（p513 上两张头图分别属清凝与原无限）。",
+ "note": "唯一真值表（只用 heads_v4 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 / 明王 30 = 193。 | 2026-11-25 用户对无限候选检索(A/B 路)逐张判定已并入：清凝+3、老君+6、无限+27；B 路 0 张判定为非五人已记入 excluded_by_user。 | 2026-11-25 用户更正：0513_5_1.jpg 由「无限」改判「清凝」（p513 上两张头图分别属清凝与原无限）。 | 2026-11-25 用户按 p513 全页横向顺序判定并全部入表（1老君/2、4无限/3、5、6清凝）。",
  "person": {
   "清凝": {
    "files": [
@@ -91,7 +91,8 @@
     "chars/temp/heads_v4/0513_3_2.jpg",
     "chars/temp/heads_v4/0518_2_1.jpg",
     "chars/temp/heads_v4/0557_4_1.jpg",
-    "chars/temp/heads_v4/0513_5_1.jpg"
+    "chars/temp/heads_v4/0513_5_1.jpg",
+    "chars/temp/heads_v4/0513_4_2.jpg"
    ],
    "entries": [
     {
@@ -789,9 +790,17 @@
      "desc": "黑色中长发带蓝饰，蓝瞳，张嘴惊讶表情",
      "source": "用户更正(2026-11-25：原判无限，实为清凝)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0513_4_2.jpg",
+     "person": "清凝",
+     "page": 513,
+     "desc": "",
+     "source": "用户标注(p513 全页横向顺序第5张，2026-11-25)",
+     "confirmed_panel": true
     }
    ],
-   "n": 87,
+   "n": 88,
    "pages": [
     17,
     48,
@@ -917,7 +926,8 @@
     "chars/temp/heads_v4/0734_2_1.jpg",
     "chars/temp/heads_v4/0308_2_1.jpg",
     "chars/temp/heads_v4/0358_3_2.jpg",
-    "chars/temp/heads_v4/0774_5_1.jpg"
+    "chars/temp/heads_v4/0774_5_1.jpg",
+    "chars/temp/heads_v4/0513_2_1.jpg"
    ],
    "entries": [
     {
@@ -1287,9 +1297,17 @@
      "desc": "",
      "source": "用户标注(候选检索 A 路，max=0.933 votes=2)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0513_2_1.jpg",
+     "person": "老君",
+     "page": 513,
+     "desc": "",
+     "source": "用户标注(p513 全页横向顺序第1张，2026-11-25)",
+     "confirmed_panel": true
     }
    ],
-   "n": 46,
+   "n": 47,
    "pages": [
     18,
     35,
@@ -1316,6 +1334,7 @@
     383,
     411,
     412,
+    513,
     583,
     591,
     609,
@@ -1332,7 +1351,7 @@
     958,
     964
    ],
-   "page_count": 40
+   "page_count": 41
   },
   "无限": {
    "files": [
@@ -1379,7 +1398,9 @@
     "chars/temp/heads_v4/0723_5_1.jpg",
     "chars/temp/heads_v4/0718_1_1.jpg",
     "chars/temp/heads_v4/0959_1_1.jpg",
-    "chars/temp/heads_v4/0735_4_1.jpg"
+    "chars/temp/heads_v4/0735_4_1.jpg",
+    "chars/temp/heads_v4/0513_3_1.jpg",
+    "chars/temp/heads_v4/0513_4_1.jpg"
    ],
    "entries": [
     {
@@ -1733,9 +1754,25 @@
      "desc": "",
      "source": "用户标注(候选检索 B 路，max=0.909 votes=4)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0513_3_1.jpg",
+     "person": "无限",
+     "page": 513,
+     "desc": "",
+     "source": "用户标注(p513 全页横向顺序第2张，2026-11-25)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0513_4_1.jpg",
+     "person": "无限",
+     "page": 513,
+     "desc": "",
+     "source": "用户标注(p513 全页横向顺序第4张，2026-11-25)",
+     "confirmed_panel": true
     }
    ],
-   "n": 44,
+   "n": 46,
    "pages": [
     220,
     228,
@@ -1743,6 +1780,7 @@
     476,
     505,
     506,
+    513,
     515,
     522,
     525,
@@ -1775,7 +1813,7 @@
     986,
     1001
    ],
-   "page_count": 37
+   "page_count": 38
   },
   "玄离": {
    "files": [
@@ -2309,7 +2347,7 @@
    "page_count": 23
   }
  },
- "total": 229,
+ "total": 233,
  "dropped_no_v4": [
   {
    "file": "chars/heads/p0230_2_1.jpg",
