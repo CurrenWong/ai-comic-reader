@@ -16,7 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 os.chdir(ROOT)
 
-PEOPLE = ['清凝', '老君', '无限', '玄离']
+final0 = json.load(open('data/truth_final.json', encoding='utf-8'))
+PEOPLE = list(final0['person'].keys())  # 动态：加角色不用改代码
 COLOR = {'清凝': (59, 130, 246), '老君': (234, 88, 12), '无限': (16, 185, 129),
          '玄离': (168, 85, 247)}
 PER_LINE = 12

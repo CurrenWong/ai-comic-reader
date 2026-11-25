@@ -36,11 +36,23 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 
 ## 唯一真值表
 
-- **`data/truth_final.json` 是唯一权威真值表**（2026-11-23 用户确认，34 条：
-  清凝10 / 老君10 / 玄离10 / 无限4）。
+- **`data/truth_final.json` 是唯一权威真值表**。**条数以文件内 `total`/`note` 为准，
+  不要在本文件硬写死**（2026-11-25 现值为 193 条：清凝 83 / 老君 40 / 无限 18 /
+  玄离 22 / 明王 30）。改了真值表必须同步重跑渲染脚本。
+- **角色别名：狗哥 = 玄离**（台词里 35 次被叫狗哥、玄离 16 次）。人物卡在
+  `data/characters.json`（角色 / 别名 / 台词频次 / 相关头图 / 标注状态）。
+- 明王来源：用户上传社媒风格人物卡 → 卡片直检 top30 → 用户 2026-11-25 确认全对入表
+  （30 张自洽 30/30，见 `data/char_ext/明王_panel.json`、`明王_ref2.json`）。
 - 旧的 K 簇真值表、v2/v3 候选表**一律作废**，已挪进 `data/_superseded/`，不要引用。
-- 生成脚本：`tools/util/make_truth_final.py`；可读版：`chars/真值表.md`。
+- 可读版：`chars/真值表.md`、`chars/真值表.png`；渲染脚本
+  `tools/util/render_truth_md.py`、`tools/util/render_truth_final.py`（人物列表已改为
+  动态读取 `truth_final.json`，加角色不必改代码）。
 - 参考图（用户上传的无限样张）：`data/refs/wuxian_L1..L4.jpg`。
+- ⚠️ `data/heads.jsonl` 只覆盖 298 页（旧版残留）；全量头图信息用
+  `chars/temp/heads_v4/` 的**文件名**解析（`PAGE_PANEL_HEAD.jpg`）。
+- 图像检索的坑：社媒/promo 风格参考图**不能**直接检索（卡面与漫画画风不一致时，
+  画格级原图匹配最高只到 ~0.88，是原格应 >0.95）；参考图检索结果**必须**经用户确认
+  或台词页交叉验证才能入表。
 
 ## 数据
 

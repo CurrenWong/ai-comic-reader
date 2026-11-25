@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 os.chdir(ROOT)
 
-PEOPLE = ['清凝', '老君', '无限', '玄离']
+final0 = json.load(open('data/truth_final.json', encoding='utf-8'))
+PEOPLE = list(final0['person'].keys())  # 动态：加角色不用改代码
 final = json.load(open('data/truth_final.json', encoding='utf-8'))
 
 L = ['# 真值表（唯一版）', '',

@@ -1,7 +1,7 @@
 {
- "built": "2026-11-23 21:29:39",
+ "built": "2026-11-25",
  "authoritative": true,
- "note": "唯一真值表（只用 heads_v4 的 117 条 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 = 163。",
+ "note": "唯一真值表（只用 heads_v4 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 / 明王 30 = 193。",
  "person": {
   "清凝": {
    "files": [
@@ -1645,9 +1645,314 @@
     944
    ],
    "page_count": 18
+  },
+  "明王": {
+   "files": [
+    "chars/temp/heads_v4/0399_4_1.jpg",
+    "chars/temp/heads_v4/0400_3_1.jpg",
+    "chars/temp/heads_v4/0400_5_1.jpg",
+    "chars/temp/heads_v4/0469_4_1.jpg",
+    "chars/temp/heads_v4/0498_4_3.jpg",
+    "chars/temp/heads_v4/0585_1_1.jpg",
+    "chars/temp/heads_v4/0588_3_1.jpg",
+    "chars/temp/heads_v4/0589_1_1.jpg",
+    "chars/temp/heads_v4/0815_4_1.jpg",
+    "chars/temp/heads_v4/0817_4_1.jpg",
+    "chars/temp/heads_v4/0884_1_1.jpg",
+    "chars/temp/heads_v4/0888_2_1.jpg",
+    "chars/temp/heads_v4/0889_3_1.jpg",
+    "chars/temp/heads_v4/0898_6_2.jpg",
+    "chars/temp/heads_v4/0903_4_1.jpg",
+    "chars/temp/heads_v4/0903_4_2.jpg",
+    "chars/temp/heads_v4/0903_5_1.jpg",
+    "chars/temp/heads_v4/0910_2_1.jpg",
+    "chars/temp/heads_v4/0912_2_2.jpg",
+    "chars/temp/heads_v4/0912_5_1.jpg",
+    "chars/temp/heads_v4/0921_6_1.jpg",
+    "chars/temp/heads_v4/0935_2_1.jpg",
+    "chars/temp/heads_v4/0935_3_1.jpg",
+    "chars/temp/heads_v4/0935_8_1.jpg",
+    "chars/temp/heads_v4/0936_5_1.jpg",
+    "chars/temp/heads_v4/0957_6_1.jpg",
+    "chars/temp/heads_v4/0957_6_2.jpg",
+    "chars/temp/heads_v4/0976_6_1.jpg",
+    "chars/temp/heads_v4/0996_5_1.jpg",
+    "chars/temp/heads_v4/1015_6_1.jpg"
+   ],
+   "pages": [
+    399,
+    400,
+    469,
+    498,
+    585,
+    588,
+    589,
+    815,
+    817,
+    884,
+    888,
+    889,
+    898,
+    903,
+    910,
+    912,
+    921,
+    935,
+    936,
+    957,
+    976,
+    996,
+    1015
+   ],
+   "source": "用户上传人物卡（media/2207131ceb7a45cc00887751.png 确认）→ 卡片直检 top30，用户 2026-11-25 确认全对",
+   "confirmed": "2026-11-25",
+   "entries": [
+    {
+     "file": "chars/temp/heads_v4/0399_4_1.jpg",
+     "person": "明王",
+     "page": 399,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0400_3_1.jpg",
+     "person": "明王",
+     "page": 400,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0400_5_1.jpg",
+     "person": "明王",
+     "page": 400,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0469_4_1.jpg",
+     "person": "明王",
+     "page": 469,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0498_4_3.jpg",
+     "person": "明王",
+     "page": 498,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0585_1_1.jpg",
+     "person": "明王",
+     "page": 585,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0588_3_1.jpg",
+     "person": "明王",
+     "page": 588,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0589_1_1.jpg",
+     "person": "明王",
+     "page": 589,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0815_4_1.jpg",
+     "person": "明王",
+     "page": 815,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0817_4_1.jpg",
+     "person": "明王",
+     "page": 817,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0884_1_1.jpg",
+     "person": "明王",
+     "page": 884,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0888_2_1.jpg",
+     "person": "明王",
+     "page": 888,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0889_3_1.jpg",
+     "person": "明王",
+     "page": 889,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0898_6_2.jpg",
+     "person": "明王",
+     "page": 898,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0903_4_1.jpg",
+     "person": "明王",
+     "page": 903,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0903_4_2.jpg",
+     "person": "明王",
+     "page": 903,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0903_5_1.jpg",
+     "person": "明王",
+     "page": 903,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0910_2_1.jpg",
+     "person": "明王",
+     "page": 910,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0912_2_2.jpg",
+     "person": "明王",
+     "page": 912,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0912_5_1.jpg",
+     "person": "明王",
+     "page": 912,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0921_6_1.jpg",
+     "person": "明王",
+     "page": 921,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0935_2_1.jpg",
+     "person": "明王",
+     "page": 935,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0935_3_1.jpg",
+     "person": "明王",
+     "page": 935,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0935_8_1.jpg",
+     "person": "明王",
+     "page": 935,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0936_5_1.jpg",
+     "person": "明王",
+     "page": 936,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0957_6_1.jpg",
+     "person": "明王",
+     "page": 957,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0957_6_2.jpg",
+     "person": "明王",
+     "page": 957,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0976_6_1.jpg",
+     "person": "明王",
+     "page": 976,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/0996_5_1.jpg",
+     "person": "明王",
+     "page": 996,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    },
+    {
+     "file": "chars/temp/heads_v4/1015_6_1.jpg",
+     "person": "明王",
+     "page": 1015,
+     "desc": "",
+     "source": "卡片直检top30(用户2207131ceb确认)",
+     "confirmed_panel": false
+    }
+   ],
+   "n": 30,
+   "page_count": 23
   }
  },
- "total": 163,
+ "total": 193,
  "dropped_no_v4": [
   {
    "file": "chars/heads/p0230_2_1.jpg",
