@@ -1,7 +1,7 @@
 {
- "built": "2026-11-25",
+ "built": "2026-11-25 22:59",
  "authoritative": true,
- "note": "唯一真值表（只用 heads_v4 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 / 明王 30 = 193。",
+ "note": "唯一真值表（只用 heads_v4 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 / 明王 30 = 193。 | 2026-11-25 用户对无限候选检索(A/B 路)逐张判定已并入：清凝+3、老君+6、无限+27；B 路 0 张判定为非五人已记入 excluded_by_user。",
  "person": {
   "清凝": {
    "files": [
@@ -87,7 +87,10 @@
     "chars/temp/heads_v4/0841_9_1.jpg",
     "chars/temp/heads_v4/0858_4_2.jpg",
     "chars/temp/heads_v4/0891_4_2.jpg",
-    "chars/temp/heads_v4/0945_2_1.jpg"
+    "chars/temp/heads_v4/0945_2_1.jpg",
+    "chars/temp/heads_v4/0513_3_2.jpg",
+    "chars/temp/heads_v4/0518_2_1.jpg",
+    "chars/temp/heads_v4/0557_4_1.jpg"
    ],
    "entries": [
     {
@@ -753,9 +756,33 @@
      "desc": "",
      "source": "用户确认(簇1294未显示3张)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0513_3_2.jpg",
+     "person": "清凝",
+     "page": 513,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.969 votes=1)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0518_2_1.jpg",
+     "person": "清凝",
+     "page": 518,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.937 votes=1)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0557_4_1.jpg",
+     "person": "清凝",
+     "page": 557,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.933 votes=2)",
+     "confirmed_panel": true
     }
    ],
-   "n": 83,
+   "n": 86,
    "pages": [
     17,
     48,
@@ -810,9 +837,12 @@
     492,
     493,
     494,
+    513,
+    518,
     524,
     552,
     556,
+    557,
     563,
     616,
     624,
@@ -829,7 +859,7 @@
     891,
     945
    ],
-   "page_count": 71
+   "page_count": 74
   },
   "老君": {
    "files": [
@@ -872,7 +902,13 @@
     "chars/temp/heads_v4/0900_6_2.jpg",
     "chars/temp/heads_v4/0948_6_1.jpg",
     "chars/temp/heads_v4/0958_3_1.jpg",
-    "chars/temp/heads_v4/0964_4_3.jpg"
+    "chars/temp/heads_v4/0964_4_3.jpg",
+    "chars/temp/heads_v4/0591_4_1.jpg",
+    "chars/temp/heads_v4/0239_4_1.jpg",
+    "chars/temp/heads_v4/0734_2_1.jpg",
+    "chars/temp/heads_v4/0308_2_1.jpg",
+    "chars/temp/heads_v4/0358_3_2.jpg",
+    "chars/temp/heads_v4/0774_5_1.jpg"
    ],
    "entries": [
     {
@@ -1194,9 +1230,57 @@
      "desc": "深蓝长发飘逸，额有白带，黑瞳，侧脸",
      "source": "用户确认(簇1346)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0591_4_1.jpg",
+     "person": "老君",
+     "page": 591,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.939 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0239_4_1.jpg",
+     "person": "老君",
+     "page": 239,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.937 votes=3)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0734_2_1.jpg",
+     "person": "老君",
+     "page": 734,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.937 votes=1)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0308_2_1.jpg",
+     "person": "老君",
+     "page": 308,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.937 votes=1)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0358_3_2.jpg",
+     "person": "老君",
+     "page": 358,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.934 votes=3)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0774_5_1.jpg",
+     "person": "老君",
+     "page": 774,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.933 votes=2)",
+     "confirmed_panel": true
     }
    ],
-   "n": 40,
+   "n": 46,
    "pages": [
     18,
     35,
@@ -1210,21 +1294,27 @@
     177,
     187,
     236,
+    239,
     256,
     257,
     275,
     305,
+    308,
     347,
     348,
     352,
+    358,
     383,
     411,
     412,
     583,
+    591,
     609,
     643,
     651,
+    734,
     739,
+    774,
     876,
     892,
     897,
@@ -1233,7 +1323,7 @@
     958,
     964
    ],
-   "page_count": 34
+   "page_count": 40
   },
   "无限": {
    "files": [
@@ -1254,7 +1344,34 @@
     "data/refs/wuxian_L1.jpg",
     "data/refs/wuxian_L2.jpg",
     "data/refs/wuxian_L3.jpg",
-    "data/refs/wuxian_L4.jpg"
+    "data/refs/wuxian_L4.jpg",
+    "chars/temp/heads_v4/0691_5_1.jpg",
+    "chars/temp/heads_v4/0986_3_2.jpg",
+    "chars/temp/heads_v4/0705_4_1.jpg",
+    "chars/temp/heads_v4/0704_5_1.jpg",
+    "chars/temp/heads_v4/0753_1_1.jpg",
+    "chars/temp/heads_v4/0706_5_2.jpg",
+    "chars/temp/heads_v4/0809_5_1.jpg",
+    "chars/temp/heads_v4/0747_3_2.jpg",
+    "chars/temp/heads_v4/0506_5_2.jpg",
+    "chars/temp/heads_v4/0505_6_1.jpg",
+    "chars/temp/heads_v4/0736_5_1.jpg",
+    "chars/temp/heads_v4/0808_5_1.jpg",
+    "chars/temp/heads_v4/0701_4_1.jpg",
+    "chars/temp/heads_v4/0541_5_2.jpg",
+    "chars/temp/heads_v4/0525_3_1.jpg",
+    "chars/temp/heads_v4/1001_3_1.jpg",
+    "chars/temp/heads_v4/0522_2_1.jpg",
+    "chars/temp/heads_v4/0476_5_1.jpg",
+    "chars/temp/heads_v4/0295_6_1.jpg",
+    "chars/temp/heads_v4/0541_2_1.jpg",
+    "chars/temp/heads_v4/0515_3_1.jpg",
+    "chars/temp/heads_v4/0949_6_1.jpg",
+    "chars/temp/heads_v4/0986_5_2.jpg",
+    "chars/temp/heads_v4/0723_5_1.jpg",
+    "chars/temp/heads_v4/0718_1_1.jpg",
+    "chars/temp/heads_v4/0959_1_1.jpg",
+    "chars/temp/heads_v4/0735_4_1.jpg"
    ],
    "entries": [
     {
@@ -1400,25 +1517,266 @@
      "desc": "用户上传的无限参考图",
      "source": "用户上传",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0691_5_1.jpg",
+     "person": "无限",
+     "page": 691,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.961 votes=6)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0986_3_2.jpg",
+     "person": "无限",
+     "page": 986,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.955 votes=3)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0705_4_1.jpg",
+     "person": "无限",
+     "page": 705,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.954 votes=6)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0704_5_1.jpg",
+     "person": "无限",
+     "page": 704,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.953 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0753_1_1.jpg",
+     "person": "无限",
+     "page": 753,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.952 votes=1)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0706_5_2.jpg",
+     "person": "无限",
+     "page": 706,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.949 votes=5)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0809_5_1.jpg",
+     "person": "无限",
+     "page": 809,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.948 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0747_3_2.jpg",
+     "person": "无限",
+     "page": 747,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.946 votes=2)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0506_5_2.jpg",
+     "person": "无限",
+     "page": 506,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.943 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0505_6_1.jpg",
+     "person": "无限",
+     "page": 505,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.942 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0736_5_1.jpg",
+     "person": "无限",
+     "page": 736,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.942 votes=7)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0808_5_1.jpg",
+     "person": "无限",
+     "page": 808,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.941 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0701_4_1.jpg",
+     "person": "无限",
+     "page": 701,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.938 votes=2)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0541_5_2.jpg",
+     "person": "无限",
+     "page": 541,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.936 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0525_3_1.jpg",
+     "person": "无限",
+     "page": 525,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.936 votes=3)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/1001_3_1.jpg",
+     "person": "无限",
+     "page": 1001,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.935 votes=2)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0522_2_1.jpg",
+     "person": "无限",
+     "page": 522,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.933 votes=1)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0476_5_1.jpg",
+     "person": "无限",
+     "page": 476,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.932 votes=2)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0295_6_1.jpg",
+     "person": "无限",
+     "page": 295,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.932 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0541_2_1.jpg",
+     "person": "无限",
+     "page": 541,
+     "desc": "",
+     "source": "用户标注(候选检索 A 路，max=0.931 votes=2)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0515_3_1.jpg",
+     "person": "无限",
+     "page": 515,
+     "desc": "",
+     "source": "用户标注(候选检索 B 路，max=0.912 votes=5)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0949_6_1.jpg",
+     "person": "无限",
+     "page": 949,
+     "desc": "",
+     "source": "用户标注(候选检索 B 路，max=0.928 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0986_5_2.jpg",
+     "person": "无限",
+     "page": 986,
+     "desc": "",
+     "source": "用户标注(候选检索 B 路，max=0.922 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0723_5_1.jpg",
+     "person": "无限",
+     "page": 723,
+     "desc": "",
+     "source": "用户标注(候选检索 B 路，max=0.923 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0718_1_1.jpg",
+     "person": "无限",
+     "page": 718,
+     "desc": "",
+     "source": "用户标注(候选检索 B 路，max=0.915 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0959_1_1.jpg",
+     "person": "无限",
+     "page": 959,
+     "desc": "",
+     "source": "用户标注(候选检索 B 路，max=0.912 votes=4)",
+     "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0735_4_1.jpg",
+     "person": "无限",
+     "page": 735,
+     "desc": "",
+     "source": "用户标注(候选检索 B 路，max=0.909 votes=4)",
+     "confirmed_panel": true
     }
    ],
-   "n": 18,
+   "n": 45,
    "pages": [
     220,
     228,
+    295,
+    476,
+    505,
+    506,
     513,
+    515,
+    522,
+    525,
     540,
+    541,
     542,
+    691,
+    701,
+    704,
+    705,
+    706,
     707,
     708,
+    718,
+    723,
+    735,
+    736,
+    747,
     748,
     749,
     750,
+    753,
     785,
+    808,
+    809,
+    949,
+    959,
     960,
-    964
+    964,
+    986,
+    1001
    ],
-   "page_count": 13
+   "page_count": 38
   },
   "玄离": {
    "files": [
@@ -1952,7 +2310,7 @@
    "page_count": 23
   }
  },
- "total": 193,
+ "total": 229,
  "dropped_no_v4": [
   {
    "file": "chars/heads/p0230_2_1.jpg",
@@ -2014,6 +2372,71 @@
   {
    "file": "chars/temp/heads_v4/1013_2_2.jpg",
    "note": "用户指认簇1153中不是玄离"
+  },
+  {
+   "file": "chars/temp/heads_v4/0265_4_1.jpg",
+   "page": 265,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B1）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0775_4_1.jpg",
+   "page": 775,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B2）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0867_5_1.jpg",
+   "page": 867,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B3）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0286_4_1.jpg",
+   "page": 286,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B4）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0941_5_2.jpg",
+   "page": 941,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B6）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0448_4_2.jpg",
+   "page": 448,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B9）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0921_7_1.jpg",
+   "page": 921,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B10）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0751_5_1.jpg",
+   "page": 751,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B11）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0097_1_1.jpg",
+   "page": 97,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B12）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0423_4_1.jpg",
+   "page": 423,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B14）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0671_4_1.jpg",
+   "page": 671,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B15）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0433_4_1.jpg",
+   "page": 433,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B16）"
+  },
+  {
+   "file": "chars/temp/heads_v4/0355_1_1.jpg",
+   "page": 355,
+   "reason": "用户判定：非五人中任何一人（候选检索 B 路复核，B20）"
   }
  ]
 }
