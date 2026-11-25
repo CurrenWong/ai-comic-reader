@@ -21,7 +21,14 @@ except Exception:
     pass
 from transformers import AutoProcessor, SiglipModel  # noqa
 
-REF = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png'
+REF = (sys.argv[1] if len(sys.argv) > 1 else
+       r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png')
+if not os.path.exists(REF):
+    raise SystemExit('用法：python tools/util/panel_match.py <参考图路径>\n'
+                     '（把参考图与全库 4274 个画格做原图匹配，自检它是不是本库画格：\n'
+                     ' 若 >0.95 说明是原格，能定位；只有 ~0.88 说明是域外 promo 图，\n'
+                     ' 检索结果不可自证。还需要头像裁剪时见 tools/util/ref_search.py）')
+print('参考图：%s' % REF)
 OUT_NPY = 'data/tmp/panel_emb_siglip.npy'
 OUT_JSN = 'data/tmp/panel_emb_siglip.json'
 

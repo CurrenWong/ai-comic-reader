@@ -80,7 +80,7 @@ if missing:
     pg = sorted({e['page'] for e in cur if e['page']})
     final['person']['无限']['pages'] = pg
     final['person']['无限']['page_count'] = len(pg)
-    final['total'] = sum(final['person'][p]['n'] for p in PEOPLE)
+    final['total'] = sum(v['n'] for v in final['person'].values())  # 动态求和
     json.dump(final, open('data/truth_final.json', 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
 

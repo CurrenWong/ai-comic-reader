@@ -22,7 +22,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 os.chdir(r'D:\Project\AI_comic_reader')
 H4 = 'chars/temp/heads_v4/'
-PEOPLE = ['清凝', '老君', '无限', '玄离']
+PEOPLE = list(json.load(io.open('data/truth_final.json',
+                               encoding='utf-8'))['person'].keys())
+# ↑ 动态取已入表角色（含后来加入的明王等），否则新角色的误伤统计会把明王当"未知名"
 BG_N = 60
 
 heads = sorted(H4 + os.path.basename(p) for p in os.listdir(H4) if p.endswith('.jpg'))

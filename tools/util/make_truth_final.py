@@ -15,6 +15,7 @@ import io
 import json
 import os
 import shutil
+import sys
 import time
 from collections import Counter
 
@@ -22,6 +23,18 @@ from PIL import Image, ImageDraw, ImageFont
 
 os.chdir(r'D:\Project\AI_comic_reader')
 PEOPLE = ['清凝', '老君', '无限', '玄离']
+
+# ⚠️ 防误删护栏（2026-11-25 加）：本脚本只重建"4 人种子版"，
+# 而现行真值表是靠用户逐次确认增量长出来的（清凝簇 1294、明王 30 等）。
+# 直接跑会把增量全部抹掉 → 已存在时默认拒绝执行。
+if '--force' not in sys.argv and os.path.exists('data/truth_final.json'):
+    _t = json.load(open('data/truth_final.json', encoding='utf-8'))
+    raise SystemExit(
+        '拒绝执行：data/truth_final.json 已存在（%d 条）。\n'
+        '本脚本只重建 4 人种子版，直接跑会抹掉后续增量（明王 30 等）。\n'
+        '要重建请先备份、再显式加 --force。\n当前：%s'
+        % (_t.get('total'), _t.get('note', '')[:160]))
+
 
 seeds = json.load(open('data/tmp/seeds_preswap.json', encoding='utf-8'))
 desc_of, page_of = {}, {}

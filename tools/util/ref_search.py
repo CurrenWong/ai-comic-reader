@@ -25,8 +25,14 @@ except Exception:
     pass
 
 REF = r'C:\Users\curre\.conda\envs\..\..\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png'
-REF = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png'
-NAME = '明王'
+REF = (sys.argv[1] if len(sys.argv) > 1 else
+       r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png')
+NAME = sys.argv[2] if len(sys.argv) > 2 else '明王'
+if not os.path.exists(REF):
+    raise SystemExit('用法：python tools/util/ref_search.py <参考图路径> [角色名]\n'
+                     '（VLM 定位卡面头部 → 裁头 → 与头图库同预处理编码 → 全库排序；\n'
+                     ' 注意：社媒风格参考图不可自证，结果必须人工确认，'
+                     '先用 panel_match.py 做画格级自检）')
 H4 = 'chars/temp/heads_v4/'
 os.makedirs('data/tmp/ref_crops', exist_ok=True)
 

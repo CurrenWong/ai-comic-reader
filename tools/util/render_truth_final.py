@@ -82,10 +82,10 @@ d = ImageDraw.Draw(sheet)
 
 d.rectangle([0, 0, W, HEAD], fill=(17, 24, 39))
 d.text((PAD, 16), '人物真值表（唯一版）', fill=(255, 255, 255), font=f_title)
-d.text((PAD, 50), '清凝 %d · 老君 %d · 无限 %d · 玄离 %d ＝ 共 %d 条 ｜ %s'
-       % (final['person']['清凝']['n'], final['person']['老君']['n'],
-          final['person']['无限']['n'], final['person']['玄离']['n'],
-          final['total'], final['built']), fill=(156, 163, 175), font=f_sub)
+d.text((PAD, 50), ' · '.join('%s %d' % (p, final['person'][p]['n'])
+                             for p in PEOPLE)
+       + ' ＝ 共 %d 条 ｜ %s' % (final['total'], final['built']),
+       fill=(156, 163, 175), font=f_sub)
 
 y = HEAD
 for p in ROWS:

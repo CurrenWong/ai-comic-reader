@@ -52,12 +52,12 @@ q['files'] = [e['file'] for e in q['entries']]
 q['n'] = len(q['entries'])
 q['pages'] = sorted({e['page'] for e in q['entries']})
 q['page_count'] = len(q['pages'])
-final['total'] = sum(final['person'][p]['n'] for p in PEOPLE)
+final['total'] = sum(v['n'] for v in final['person'].values())  # 动态求和
 final['pending_confirm'] = []
-final['note'] = ('唯一真值表（只用 heads_v4 的 117 条 + 4 张上传参考图）：'
-                 '清凝 %d / 老君 %d / 无限 %d / 玄离 %d = %d。'
-                 % (q['n'], final['person']['老君']['n'], final['person']['无限']['n'],
-                    final['person']['玄离']['n'], final['total']))
+final['note'] = ('唯一真值表（只用 heads_v4 + 上传参考图）：'
+                 + ' / '.join('%s %d' % (k, v['n'])
+                              for k, v in final['person'].items())
+                 + ' = %d。' % final['total'])
 json.dump(final, io.open('data/truth_final.json', 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 print('补进清凝 %d 张 → 清凝 %d 张，真值表共 %d 条' % (added, q['n'], final['total']))

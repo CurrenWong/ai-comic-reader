@@ -53,6 +53,12 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 - 图像检索的坑：社媒/promo 风格参考图**不能**直接检索（卡面与漫画画风不一致时，
   画格级原图匹配最高只到 ~0.88，是原格应 >0.95）；参考图检索结果**必须**经用户确认
   或台词页交叉验证才能入表。
+- **改完真值表必须做两件事**：① 重跑 `render_truth_md.py` + `render_truth_final.py`；
+  ② 跑 `tools/util/final_checkup.py` 体检（total=Σn 一致性、跨人物重复、entries 对齐、
+  渲染是否成功）。
+- **读真值表的脚本一律别硬编码人物列表**：加角色时会静默少算或把 `total` 写坏。
+  已知踩过坑并已修：`make_truth_final.py`（加 `--force` 护栏）、`verify_siglip.py`、
+  `cluster_stats.py`（`total` 改动态求和）、`render_*.py`、`add_character.py`（改动态读取）。
 
 ## 数据
 
