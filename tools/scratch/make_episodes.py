@@ -49,17 +49,21 @@ CN = {'〇': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七
 
 
 def cn2int(s):
+    """话号是逐位数字写法：〇一=1、一〇=10、二八=28、九六=96。"""
     if not s:
         return 0
-    if s == '十':
-        return 10
-    if '十' in s:
-        a, b = s.split('十')
-        return (CN.get(a, 0) or 1) * 10 + (CN.get(b, 0) if b else 0)
-    return CN.get(s, 0)
+    try:
+        return int(''.join(str(CN[c]) for c in s))
+    except KeyError:
+        return 0
 
 
-chaps = sorted(chapters.items(), key=lambda x: ch_key(x[0]))
+items = []
+for ch, pgs in sorted(chapters.items(), key=lambda x: ch_key(x[0])):
+    num, title = talk_title(ch)
+    items.append((cn2int(num), ch, title, pgs))
+items.sort(key=lambda x: (x[0], x[1]))
+chaps = [(ch, pgs) for _n, ch, _t, pgs in items]   # 按话号顺序
 names = json.load(io.open('data/tmp/ocr_words.json', encoding='utf-8'))['names']
 TOP = [k for k, v in sorted(names.items(), key=lambda x: -x[1]) if v >= 3][:30]
 FIVE = ['清凝', '老君', '无限', '玄离', '明王']
@@ -70,7 +74,7 @@ md = ['# 逐话梗概（机器抽取稿）', '',
       '> **这是"挑重点台词"，不是我写的故事**——每话 4-6 句原话 + 页码，人可直接复核。',
       '> 排序按全书页序；括号里是页码。', '']
 
-for ch, pgs in chaps:
+for _num, ch, _title, pgs in items:
     lines = []
     for pg in pgs:
         for t in page_text.get(pg, []):
@@ -120,8 +124,8 @@ for ch, pgs in chaps:
         pick.append((pg, t))
     pick.sort(key=lambda x: x[0])
 
-    num, title = talk_title(ch)
-    md.append('## 第%s话《%s》（p%d-%d）' % (num, title, pgs[0], pgs[-1]))
+    num, title = _num, _title
+    md.append('## 第%d话《%s》（p%d-%d）' % (num, title, pgs[0], pgs[-1]))
     md.append('- 在场（真值表覆盖）：%s' % ('、'.join(who) or '—'))
     if nm:
         md.append('- 具名提及：%s' % '  '.join('%s×%d' % (k, v) for k, v in nm.most_common(6)))
@@ -130,7 +134,7 @@ for ch, pgs in chaps:
     md.append('')
 
 io.open('docs/逐话梗概.md', 'w', encoding='utf-8').write('\n'.join(md))
-print('写出 docs/逐话梗概.md：%d 话，%d 行' % (len(chaps), len(md)))
+print('写出 docs/逐话梗概.md：%d 话，%d 行' % (len(items), len(md)))
 # 打印几话样例
 txt = '\n'.join(md)
 i = txt.find('## 第〇〇话')
