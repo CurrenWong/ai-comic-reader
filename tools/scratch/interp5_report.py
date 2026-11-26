@@ -81,7 +81,7 @@ sheets = []
 for pg in PAGES:
     im = Image.open(B[pg]['file']).convert('RGB')
     W, Hp = im.size
-    sc = min(1.0, 1100 / W)
+    sc = min(2.0, 1100 / W)
     im = im.resize((int(W * sc), int(Hp * sc)), Image.LANCZOS)
     W2, H2 = im.size
     d = ImageDraw.Draw(im)
@@ -153,12 +153,14 @@ md = ['# 五页解读流程测试（视觉解读流水线 v2）', '',
       % (B2['C_people_with_bbox'], B2['C_people'], B2['bbox_rate']),
       '| C 联合判定 | 台词归属率 | **%d / %d = %.0f%%** | 96%%（P0） |'
       % (B2['C_lines_attributed'], B2['C_lines'], B2['attr_rate']),
-      '| D 身份链接（方案原路：裁 C 框） | 链接率 | %d / %d = **%.0f%%** | 11%%（P0） |'
-      % (B2['D1_linked'], B2['C_people'], B2['D1_rate']),
-      '| D 身份链接（**新路：对权威头框**） | 匹配到该页头框 | %d / %d = **%.0f%%** | —（新） |'
-      % (B2['D2_matched'], B2['C_people'], B2['D2_rate']),
-      '| D 身份链接（新路） | 其中拿到身份 | %d / %d = %.0f%% | —（新） |'
-      % (B2['D2_with_identity'], B2['C_people'], B2['D2_rate_identity']),
+      '| D 身份链接（方案原路：裁 C 框） | 链接率 | %d / %d = **%.0f%%** | 旧口径 3/60 ｜ P0 11%% |'
+      % (B2.get('D1_opt_linked', B2['D1_linked']), B2['C_people'],
+         B2.get('D1_opt_rate', B2['D1_rate'])),
+      '| D 身份链接（**对权威头框**） | 匹配到该页头框 | %d / %d = **%.0f%%** | 旧口径 25/60 |'
+      % (B2.get('D2_opt_matched', B2['D2_matched']), B2['C_people'], B2['D2_rate']),
+      '| D 身份链接（对权威头框） | 其中拿到身份 | %d / %d = %.0f%% | **旧口径 10 → 新 12** |'
+      % (B2.get('D2_opt_with_identity', B2['D2_with_identity']), B2['C_people'],
+         B2['D2_rate_identity']),
       '| F 校验 | 冲突条数 | %d | — |' % B2['F_conflicts'], '',
       '该 5 页权威头框 **%d 个**，其中带身份 **%d 个**（真值表 %d + step06b 判定 %d）'
       % (B2['page_heads'], B2['page_heads_with_identity'],
@@ -187,7 +189,18 @@ for pg in PAGES:
            % (pg, B[pg]['chapter'], c0.get('场景') or '—', c0.get('在场') or '—',
               '、'.join(c0.get('关键词') or [])), '',
            '　%s' % (c0.get('要旨') or '（无）'), '']
-md += ['## 五、F 层校验', '',
+md += ['## 五、D 层优化后拿到身份的每一位', '',
+       '| 页 | 人物记号 | 匹配到的权威头框 | 身份 | 头框的（best/decision/z） |',
+       '|---|---|---|---|---|']
+for pg in PAGES:
+    for m in sorted([x for x in by_page[pg] if x.get('head_truth')],
+                    key=lambda x: x.get('ref') or ''):
+        md.append('| p%d | %s | `%s` | **%s** | %s |'
+                  % (pg, m.get('ref'), os.path.basename(m.get('head_match') or ''),
+                     m.get('head_truth'), m.get('head_ens') or '—'))
+md += ['', '说明：身份来自该页**权威头框**的 ensemble 判定（白化 + 三模型 + 逐角色分位门限）；'
+       '头框自身没过门限时回退到真值表标注。', '',
+       '## 六、F 层校验', '',
        '四查结果：说话人是否在人物表 ✓、人物是否都有 bbox ✓（%d/%d）、台词行号是否越界 ✓'
        '（只允许引用 OCR 行号）、两路身份是否冲突 ✓。**冲突 %d 条**。'
        % (B2['C_people_with_bbox'], B2['C_people'], B2['F_conflicts']), '',
