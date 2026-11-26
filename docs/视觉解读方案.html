@@ -2,257 +2,232 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>漫画视觉解读流水线 · 方案设计</title>
+<title>漫画视觉解读流水线 · 方案 v2（按实测家底修正）</title>
 <style>
-  :root{
-    --ink:#16202c; --sub:#5b6b7d; --line:#e3e8ef; --bg:#ffffff;
-    --blue:#2f6fd0; --blue-l:#eaf1fc; --amber:#b8791b; --amber-l:#fdf4e3;
-    --green:#2f7d55; --green-l:#eaf6ef; --red:#c0442e; --red-l:#fdeeeb;
-    --violet:#6b4bb5; --violet-l:#f1ecfb;
-  }
+  :root{--ink:#16202c;--sub:#5b6b7d;--line:#e3e8ef;--blue:#2f6fd0;--blue-l:#eaf1fc;
+  --amber:#b8791b;--amber-l:#fdf4e3;--green:#2f7d55;--green-l:#eaf6ef;
+  --red:#c0442e;--red-l:#fdeeeb;--violet:#6b4bb5;--violet-l:#f1ecfb}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:15px/1.72 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;}
+  body{margin:0;background:#fff;color:var(--ink);font:15px/1.72 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
   .wrap{max-width:1080px;margin:0 auto;padding:44px 48px 64px}
-  h1{font-size:30px;line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
-  .sub{color:var(--sub);font-size:15px;margin:0 0 4px}
-  .rule{height:3px;background:linear-gradient(90deg,var(--blue),#7fb0f0 40%,transparent);margin:18px 0 30px;border-radius:2px}
-  h2{font-size:21px;margin:38px 0 14px;padding-left:12px;border-left:4px solid var(--blue);line-height:1.35}
-  h3{font-size:17px;margin:24px 0 10px;color:#22344a}
-  h4{font-size:15px;margin:16px 0 8px;color:var(--sub);text-transform:none}
-  p{margin:9px 0}
-  ul,ol{margin:8px 0 8px 22px;padding:0}
-  li{margin:5px 0}
+  h1{font-size:29px;line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
+  .sub{color:var(--sub);font-size:14.5px;margin:0 0 4px}
+  .rule{height:3px;background:linear-gradient(90deg,var(--blue),#7fb0f0 40%,transparent);margin:16px 0 28px;border-radius:2px}
+  h2{font-size:21px;margin:36px 0 14px;padding-left:12px;border-left:4px solid var(--blue);line-height:1.35}
+  h3{font-size:17px;margin:22px 0 9px;color:#22344a}
+  p{margin:9px 0} ul,ol{margin:8px 0 8px 22px;padding:0} li{margin:5px 0}
   code{background:#f3f5f8;border:1px solid var(--line);border-radius:4px;padding:1px 5px;
     font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;color:#0b4a8f}
-  pre{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--blue);
-    border-radius:6px;padding:12px 14px;overflow:auto;font-family:"Cascadia Mono",Consolas,monospace;
-    font-size:12.5px;line-height:1.6;color:#22344a}
+  pre{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;
+    padding:12px 14px;overflow:auto;font-family:"Cascadia Mono",Consolas,monospace;font-size:12.5px;line-height:1.6;color:#22344a}
   table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
   th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
   th{background:#f5f8fc;font-weight:600;color:#22344a}
-  .box{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0;background:#fcfdff}
+  .box{border:1px solid var(--line);border-radius:8px;padding:13px 16px;margin:13px 0;background:#fcfdff}
   .warn{background:var(--amber-l);border-color:#f0dcb4;border-left:4px solid var(--amber)}
   .good{background:var(--green-l);border-color:#c9e4d6;border-left:4px solid var(--green)}
   .bad{background:var(--red-l);border-color:#f2cfc7;border-left:4px solid var(--red)}
   .info{background:var(--blue-l);border-color:#cddff8;border-left:4px solid var(--blue)}
-  .vio{background:var(--violet-l);border-color:#d9cff2;border-left:4px solid var(--violet)}
   .t{font-weight:600;display:block;margin-bottom:4px}
-  .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;margin-right:4px}
-  .p-new{background:var(--red-l);color:var(--red);border:1px solid #f0c9c0}
-  .p-has{background:var(--green-l);color:var(--green);border:1px solid #c2e0d0}
-  .p-fix{background:var(--amber-l);color:var(--amber);border:1px solid #eeddb8}
-  .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
-
-  /* 流水线图 */
-  .pipe{display:flex;flex-direction:column;gap:0;margin:18px 0 6px}
-  .stage{display:grid;grid-template-columns:52px 1fr;gap:0;border:1px solid var(--line);
-    border-radius:9px;background:#fff;overflow:hidden}
-  .stage .lvl{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;
-    color:#fff;background:var(--blue);padding:10px 0}
-  .stage.new .lvl{background:var(--red)} .stage.fix .lvl{background:var(--amber)}
-  .stage.has .lvl{background:var(--green)}
-  .stage .body{padding:10px 14px}
-  .stage .nm{font-weight:600;font-size:15.5px;margin-bottom:3px}
+  .pipe{display:flex;flex-direction:column;gap:0;margin:16px 0 4px}
+  .stage{display:grid;grid-template-columns:52px 1fr;border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}
+  .stage .lvl{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;background:var(--blue);padding:9px 0}
+  .stage.new .lvl{background:var(--red)} .stage.fix .lvl{background:var(--amber)} .stage.has .lvl{background:var(--green)}
+  .stage .body{padding:9px 14px}
+  .stage .nm{font-weight:600;font-size:15.5px;margin-bottom:2px}
   .stage .ds{color:var(--sub);font-size:13.5px}
   .arrow{text-align:center;color:#9db4cd;font-size:17px;line-height:1;margin:3px 0}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .mini{border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#fcfdff;font-size:13.5px}
   .mini .t{font-size:14px;color:#22344a}
-  .vote{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
-  .vote .v{border:1px solid var(--line);border-radius:7px;padding:10px;text-align:center;background:#fff}
-  .vote .v .w{font-weight:700;font-size:14px}
-  .vote .v .d{color:var(--sub);font-size:12.5px;margin-top:3px}
-  .vote .v.on{border-color:var(--green);background:var(--green-l)}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  .kpi .k{border:1px solid var(--line);border-radius:8px;padding:11px 12px;text-align:center;background:#fff}
+  .kpi .k b{display:block;font-size:21px;color:var(--blue);line-height:1.25}
+  .kpi .k span{font-size:12.5px;color:var(--sub)}
+  .kpi .k.g b{color:var(--green)} .kpi .k.r b{color:var(--red)} .kpi .k.a b{color:var(--amber)}
+  .foot{margin-top:42px;padding-top:13px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+  .fn{font-size:12px;color:var(--sub);margin-left:6px}
   .bar{height:9px;background:#eef2f7;border-radius:5px;overflow:hidden;margin-top:4px}
   .bar i{display:block;height:100%;background:var(--blue)}
   .bar i.g{background:var(--green)} .bar i.a{background:var(--amber)} .bar i.r{background:var(--red)}
-  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-  .kpi .k{border:1px solid var(--line);border-radius:8px;padding:11px 12px;text-align:center;background:#fff}
-  .kpi .k b{display:block;font-size:22px;color:var(--blue);line-height:1.25}
-  .kpi .k span{font-size:12.5px;color:var(--sub)}
-  .foot-no{font-size:12px;color:var(--sub)}
-  .tag{font-size:12px;color:var(--sub);margin-left:6px}
+  .lg{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11.5px;font-weight:600;margin-right:5px}
+  .lg.h{background:var(--green-l);color:var(--green);border:1px solid #c2e0d0}
+  .lg.f{background:var(--amber-l);color:var(--amber);border:1px solid #eeddb8}
+  .lg.n{background:var(--red-l);color:var(--red);border:1px solid #f0c9c0}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<h1>漫画视觉解读流水线 · 方案设计</h1>
-<p class="sub">从「捞到字」到「知道谁在说什么、在干什么」——基于 <code>D:\Project\AI_comic_reader</code> 现有资产的增量方案</p>
+<h1>漫画视觉解读流水线 · 方案 v2</h1>
+<p class="sub">按<b>实测家底</b>修正后的版本 —— 上一版有两处判断错了，这版用数据改掉</p>
 <div class="rule"></div>
 
 <div class="box bad">
-  <span class="t">先承认现状：现有解读是粗糙的</span>
-  之前交付的《故事主线》《逐话梗概》，本质是 <b>把 OCR 文本和 96 个话名重新排了一遍</b>。
-  <b>「这句话是谁说的」「他们正在干什么」一条都没解出来</b>——因为：
-  <ul style="margin-bottom:0">
-    <li>页级 VLM 摘要写的是「一群逃难村民…」，<b>没有落到具体的人和格</b>（<code>characters</code> 字段 0 条）</li>
-    <li>气泡与格、格与人的归属关系<b>从未建立</b>（<code>bubbles.jsonl</code> 不存在）</li>
-    <li>所以人物线只能靠「名字出现在哪一页」推断——<b>人名 ≠ 画里那个人</b>，我在《故事主线.md》里也标了这条边界</li>
-  </ul>
+  <span class="t">上一版我判断错了两处，现在用数据纠正</span>
+  <b>❌ 错误1：</b>我说「格级人物列表 0 条，L3 要从零建」——<b>其实早就有</b>：<code>pages.vlm.jsonl</code> 的
+  <code>panels[i].chars</code> 里已经有 <b>7803 条</b>人物条目（appearance/pose/emotion/conf），
+  格级还有 <code>action</code>、<code>text_in_panel</code>、<code>shot</code>（景别）。我上次查的是顶层
+  <code>characters</code>，字段名看错了。
+  <br><b>❌ 错误2：</b>我把成本估成「900–1400 次格级调用、1.5–2.5 小时」——真实需求只有
+  <b>3047 个有台词的格</b>（而且其中 96% 格内已有人物描述），<b>约 1000–1500 次调用、30–60 分钟</b>。
+  <br><b>结论：真正的缺口不是「认画面」，是「认人」和「认谁在说」。</b>
 </div>
 
-<h2>一、目标与验收（先把"看懂"定义成可测的）</h2>
+<h2>一、真实家底（全量实测，1028 页）</h2>
 <div class="kpi">
-  <div class="k"><b>≥85%</b><span>句级说话人归属准确率</span></div>
-  <div class="k"><b>≥90%</b><span>格级人物身份正确率</span></div>
-  <div class="k"><b>≥80%</b><span>格级动作/事件抽取可用率</span></div>
-  <div class="k"><b>0</b><span>「人名=画中人」未标注残留</span></div>
+  <div class="k g"><b>94%</b><span>格已有 chars（4023/4274）</span></div>
+  <div class="k g"><b>7803</b><span>人物条目（appearance/pose/emotion）</span></div>
+  <div class="k r"><b>87%</b><span>人物名是 unknown_*（6779 条）</span></div>
+  <div class="k r"><b>0 条</b><span>chars 带位置坐标 → 几何尾巴失效</span></div>
 </div>
-<p class="foot-no">验收方式：对每层做<b>盲抽 200 格 + 人工标注对照</b>（沿用我们这几轮「你逐张判定」的机制），指标写进 <code>data/quality/*.json</code>，不达标不进入下一层。</p>
+<table>
+  <tr><th>已有（可直接用）</th><th>实测值</th></tr>
+  <tr><td>格 bbox + 景别 shot</td><td>4274 格；中景1633 / 特写1170 / 近景1012 / 远景299 / 全景120</td></tr>
+  <tr><td>格级动作 action + 文本 text_in_panel</td><td>4274 格全覆盖</td></tr>
+  <tr><td>人物 appearance / pose / emotion / conf</td><td>7803 条，平均 1.9 人/格，平均置信度 0.78</td></tr>
+  <tr><td>VLM 叫得出名字的角色</td><td>23 种：罗小白260 · 无限246 · 老君152 · 罗小黑87 · 谛听74 · 阿根67 · 山新58 · 清凝26 · 破老9 · 青丘8 · 若水7 · 玄离6 · 比丢6 · 鹤老4 · 皇受2 …</td></tr>
+  <tr><td>OCR 文本 + 归一化坐标</td><td>7461 行（试点实测 211/213 行可落进格内，**99%**）</td></tr>
+  <tr><td>头图 + 已命名锚点</td><td>3414 张 / 233 条已命名（6.8%）</td></tr>
+</table>
+<div class="box warn">
+  <span class="t">两个硬约束（决定方案形状）</span>
+  <b>① chars 没有坐标</b> → 「气泡尾巴指向谁」这条路<b>暂时走不通</b>（除非新增一次「在图上标人」的调用，
+  本方案把它并进联合调用）。<br>
+  <b>② appearance 文本匹配不可靠</b>：把 VLM 的 <code>appearance</code> 和真值表 135 条外貌描述做字符串相似度，
+  最佳只有 <b>0.22–0.51</b>（"光头老者、头顶小发髻…" 最像 "蓝色长发披肩，额前有白带"）。
+  → <b>身份链接必须走视觉，不能走文本。</b>
+</div>
 
-<h2>二、总体架构（10 层，红色为本方案新增，黄色为修补，绿色为已有可复用）</h2>
+<h2>二、修正后的架构（7 层，缺口只剩 3 层）</h2>
 <div class="pipe">
-
-  <div class="stage has"><div class="lvl">L0</div><div class="body">
-    <div class="nm">资产层：图 + 字 + 格 + 脸</div>
-    <div class="ds">1028 页原图 ｜ OCR 7461 行（带归一化坐标 box）｜ VLM 页级结构化 1028 页（panels 4274 格 + page_summary）｜ 头图 3414 张 ｜ SigLIP 嵌入（头图 3414 / 面板 4274）｜ 人物真值表 233 条</div>
+  <div class="stage has"><div class="lvl">A</div><div class="body">
+    <div class="nm">已有资产层</div>
+    <div class="ds">1028 页图 ｜ OCR 7461 行(带坐标) ｜ <b>格级结构化 4274 格</b>（bbox/shot/action/text_in_panel/chars 7803） ｜ 头图 3414 ｜ SigLIP 嵌入 ｜ 真值表 233 ｜ qwen3-vl-plus 封装</div>
   </div></div><div class="arrow">▼</div>
 
-  <div class="stage fix"><div class="lvl">L1</div><div class="body">
-    <div class="nm">格层：把文字挂到格上</div>
-    <div class="ds">用 <code>panels</code> 的 bbox 做空间归属 → 每条 OCR 行落进哪一格（<b>同一页的多栏排版必须按格分开，不能按行序</b>）。产出 <code>panel_text[page][panel]</code></div>
+  <div class="stage fix"><div class="lvl">B</div><div class="body">
+    <div class="nm">台词层（本地，0 成本）：格 ↔ 气泡 ↔ 行</div>
+    <div class="ds">用格 bbox 把 OCR 行装进格（试点实测 99% 命中）→ 按行距/字号把行聚成<b>气泡</b>（117 个/30 页）→ 每气泡得到 <code>(格, 文本, 框)</code>；<b>此时还不知道谁说的</b></div>
   </div></div><div class="arrow">▼</div>
 
-  <div class="stage fix"><div class="lvl">L2</div><div class="body">
-    <div class="nm">气泡层：框 → 气泡 → 尾巴</div>
-    <div class="ds">把格内 OCR 行按空白/字号/标点聚成<b>气泡</b>（现成脚本 <code>step04_bubbles.py</code>，但从未落盘）；用气泡<b>外轮廓的尖角方向</b>估计说话人指向的格内位置 → 得到候选说话人 <code>speaker_hint</code></div>
+  <div class="stage new"><div class="lvl">C</div><div class="body">
+    <div class="nm">联合判定（新增，1 次调用解决 4 件事）</div>
+    <div class="ds">对<b>有台词的格</b>（3047 个）一次 VLM 调用，输入：<b>该格裁图 + 该格 OCR 文本 + 该格已有 chars 的 appearance</b>，一次问出：
+    ①<b>每句台词的说话人</b>（要求回标人物框 bbox）② 场景地点/时间 ③ 每人此刻动作 ④ 事件三元组。
+    <br>按页批量（每页 2–4 格）→ <b>约 1000–1500 次调用</b></div>
   </div></div><div class="arrow">▼</div>
 
-  <div class="stage new"><div class="lvl">L3</div><div class="body">
-    <div class="nm">人物层：格里有谁，长什么样，在哪</div>
-    <div class="ds">对<b>有对话/有戏的格</b>跑 VLM：输出「人物列表 + 头部 bbox + 发色/发饰/瞳色/衣着 + 站位」；与真值表 233 条锚点做 <b>SigLIP 检索 + 外貌描述文本比对</b> → 身份标签（已知 5 人 / 其他候选 / 未识别）</div>
+  <div class="stage new"><div class="lvl">D</div><div class="body">
+    <div class="nm">身份链接（新增，本地 SigLIP，0 API 成本）</div>
+    <div class="ds">格内人物 crop（用联合调用回标的 bbox 裁）→ SigLIP 检索 233 锚点 + 与 anchor 的外貌描述比对 →
+    <b>unknown_1 → 老君</b>；再用 names 白名单（VLM 已叫出 23 个名字）做反向校验。
+    <br>顺带解决<b>3181 张未命名头图</b>：把链接上的身份回写进头图目录 → 覆盖率从 6.8% 往上走</div>
   </div></div><div class="arrow">▼</div>
 
-  <div class="stage new"><div class="lvl">L4</div><div class="body">
-    <div class="nm">说话人判定：三路投票</div>
-    <div class="ds">几何（尾巴方向）× 视觉（谁的脸匹配锚点）× VLM 直问（「这句台词是谁说的？给出气泡坐标与人物 bbox」）→ 加权投票 + 置信度；<b>三路冲突一律进「待定池」</b>，不硬猜</div>
+  <div class="stage new"><div class="lvl">E</div><div class="body">
+    <div class="nm">叙事层（新增，文本模型，便宜）</div>
+    <div class="ds">格序(右→左上→下) → 场景切分(地点+时间连续) → 情节单元 beat(目标-冲突-结果) → <b>话级剧情卡 v2</b>（带说话人/动作/地点/在场者）→ 人物线聚合（首次登场/转折/结局/关系）</div>
   </div></div><div class="arrow">▼</div>
 
-  <div class="stage new"><div class="lvl">L5</div><div class="body">
-    <div class="nm">动作层：他们在干什么</div>
-    <div class="ds">格级 VLM 结构化：景别/视角 + 场景地点 + 时间 + 每人动作 + 情绪 + 道具 → 事件三元组 <code>(主体, 动作, 客体, 地点, 时间)</code>；页级已有摘要作对照，<b>不一致的页标出来人工看</b></div>
+  <div class="stage new"><div class="lvl">F</div><div class="body">
+    <div class="nm">校验层（新增，决定可信度）</div>
+    <div class="ds">四查：名字↔脸 · 台词↔说话人框 · 页级 page_summary ↔ 格级事件 · 在场者↔说话者；
+    冲突清单 + <b>人工抽检接触印像</b>（沿用这几轮「你逐张判定」）→ 回灌真值表并重测指标</div>
   </div></div><div class="arrow">▼</div>
 
-  <div class="stage new"><div class="lvl">L6</div><div class="body">
-    <div class="nm">叙事层：格 → 场景 → 情节单元</div>
-    <div class="ds">按阅读序（右→左、上→下）排格；<b>场景切分</b>（地点+时间连续性突变）→ <b>情节单元 beat</b>（目标-冲突-结果）→ 话级剧情卡 v2（带说话人、动作、地点、在场者）</div>
-  </div></div><div class="arrow">▼</div>
-
-  <div class="stage new"><div class="lvl">L7</div><div class="body">
-    <div class="nm">人物层聚合：谁的故事</div>
-    <div class="ds">按人物聚合事件流 → 首次登场 / 转折 / 高潮 / 结局 / 关系变化 → 人物档案页 + 关系图 + 时间线（每条都可点回原页原格）</div>
-  </div></div><div class="arrow">▼</div>
-
-  <div class="stage new"><div class="lvl">L8</div><div class="body">
-    <div class="nm">校验层：让结果可信（关键）</div>
-    <div class="ds">四路交叉验证 + 冲突清单 + 人工抽检界面（接触印像 + 一键确认/纠正）</div>
-  </div></div><div class="arrow">▼</div>
-
-  <div class="stage has"><div class="lvl">L9</div><div class="body">
+  <div class="stage has"><div class="lvl">G</div><div class="body">
     <div class="nm">产出层</div>
-    <div class="ds">逐话剧情卡（HTML/PDF）· 人物页 · 关系图 · 时间线 · 全文可检索索引 · 真相表（唯一真值表继续当唯一权威）</div>
+    <div class="ds">逐话剧情卡 v2（带说话人）· 人物页 · 关系图 · 时间线 · 全文检索 · 唯一真值表继续当唯一权威</div>
   </div></div>
-
 </div>
 
-<h2>三、L3+L4 详解：怎么把「谁在说」判出来</h2>
-<div class="vote">
-  <div class="v on"><div class="w">几何证据</div><div class="d">气泡尾巴尖角 → 指向格内某个头<br><b>成本≈0</b>，但低清扫描件尾巴常糊</div></div>
-  <div class="v on"><div class="w">视觉证据</div><div class="d">格内头部 crop → SigLIP 检索 233 锚点 + 外貌文本比对<br><b>复用现有嵌入</b>，零额外算力</div></div>
-  <div class="v on"><div class="w">VLM 直问</div><div class="d">「这句台词是谁说的？标出气泡 bbox 与人物 bbox」<br>qwen3-vl-plus 已在用</div></div>
-</div>
-<table>
-  <tr><th>一致情况</th><th>处理</th><th>预期占比（试点后校准）</th></tr>
-  <tr><td>三路全指同一人</td><td>直接采信，置信度 高</td><td>约 55–65%</td></tr>
-  <tr><td>两路一致、一路沉默</td><td>采信两路，标 中置信度</td><td>约 20–25%</td></tr>
-  <tr><td>三路互相矛盾</td><td><b>进待定池</b>，人工/二轮 VLM 裁决</td><td>约 10–15%</td></tr>
-  <tr><td>气泡尾巴缺失</td><td>用「视线朝向 + 距离最近 + 对话轮次」补，再不行进待定池</td><td>约 15%</td></tr>
-</table>
-
-<h3>数据契约（每格一条，这是整条流水线的骨架）</h3>
-<pre>{
-  "page": 513, "panel": 2, "bbox": [x,y,w,h],
-  "scene": {"place": "老君山·庭院", "time": "夜", "shot": "中景"},
-  "characters": [
-    {"bbox":[...], "head_bbox":[...],
-     "desc": "深蓝中长发，额前白带，紫耳饰",
-     "identity": {"name": "老君", "status": "known", "anchor_hit": "0123_5_1.jpg",
-                  "sim": 0.93},
-     "action": "抬手拦在清凝身前", "emotion": "警觉"}
+<h2>三、C 层：一次调用问四件事（关键的 prompt 设计）</h2>
+<pre>输入：[该格裁图] + [该格 OCR 原文] + [该格已有 chars: appearance/pose/emotion]
+输出(JSON)：
+{
+  "place": "老君山·庭院", "time": "夜",
+  "people": [
+    {"ref": "unknown_1", "bbox": [x0,y0,x1,y2],     // 必须回标，缺它就无法做视觉身份链接
+     "speaking": true, "line_ref": 0, "action": "抬手拦住清凝", "emotion": "警觉"}
   ],
-  "bubbles": [
-    {"text": "别过去！", "bbox":[...], "tail_dir": "down-left",
-     "speaker": {"name": "老君", "confidence": 0.86,
-                 "votes": {"geom": 1, "vision": 1, "vlm": 1}}}
+  "lines": [
+    {"text": "别过去！", "speaker_ref": "unknown_1", "confidence": 0.86}
   ],
-  "events": [{"subject":"老君","action":"拦住","object":"清凝","place":"庭院"}],
-  "flags": ["低清", "尾巴缺失", "多气泡重叠"]
+  "events": [{"subject":"unknown_1","action":"拦住","object":"unknown_2","place":"庭院"}]
 }</pre>
-
-<h2>四、L8 校验层：四个必须做的交叉检查</h2>
-<div class="grid2">
-  <div class="mini"><span class="t">① 名字 ↔ 脸</span>说话人姓名必须能落到一个已锚定人物；出现无锚点的人名 → 进「待命名角色池」（这也顺手解决 3181 张未命名头图）。</div>
-  <div class="mini"><span class="t">② 台词 ↔ 气泡几何</span>尾巴方向与判定说话人矛盾时降级为「待定」，不硬写。</div>
-  <div class="mini"><span class="t">③ 页级摘要 ↔ 格级事件</span>已有的 1028 条 <code>page_summary</code> 当参照系；格级事件与页级摘要冲突 → 标 <code>conflict</code>，人工抽检。</div>
-  <div class="mini"><span class="t">④ 在场者 ↔ 说话者</span>被指为说话人的人物必须真在这一格；不在场 → 直接判错，进纠错样本集。</div>
+<div class="grid3">
+  <div class="mini"><span class="t">为什么要 bbox</span>没有框就退化成"文字猜测"，有了框才能<b>裁出人物 crop 做 SigLIP 身份链接</b>，并让「校验层」能核对"说话人是否真在画面里"。</div>
+  <div class="mini"><span class="t">为什么要喂已有 chars</span>让模型在<b>同一套指称</b>上标注（避免它重新起名），也让它能引用已给出的 pose/emotion，减少幻觉。</div>
+  <div class="mini"><span class="t">为什么要原文</span>OCR 可能有错字，但模型看图能<b>纠正</b>；模型也能把「这句在画面里没有对应口型」的情况标出来 → 变旁白而非台词。</div>
 </div>
-<p class="foot-no">人工抽检沿用本轮模式：每个角色/每种判定出一张<b>接触印像</b>（原图 + 候选人物 + 判定框 + 置信度），你逐张点「对/错/改名」，回灌真值表并重测指标。</p>
 
-<h2>五、成本、工期与降本</h2>
+<h2>四、D 层：身份链接（本地 SigLIP，0 成本）</h2>
+<div class="grid2">
+  <div class="mini"><span class="t">链路</span>
+    格内人物 crop → SigLIP 余弦检索 233 锚点（头图 3414 嵌入已存在，不重算）→ Top-1/Top-3 候选<br>
+    → 与锚点的 <code>desc</code> 文本二次比对 → <b>综合判定身份 + 置信度</b><br>
+    → 与 VLM 的名字（白名单 23 个）交叉校验，冲突进待定池</div>
+  <div class="mini"><span class="t">顺手解决的大问题</span>
+    3414 张头图只有 233 张有身份（6.8%）。链接完成后，<b>格内出现的角色可以批量回写头图</b>，
+    覆盖率能从 6.8% 拉到 30%+，并且——<b>老君↔无限那对天花板也随锚点增加而缓解</b>。</div>
+</div>
+
+<h2>五、成本与工期（按实测数重算）</h2>
 <table>
-  <tr><th>层</th><th>新增调用量（qwen3-vl-plus）</th><th>估算</th><th>说明</th></tr>
-  <tr><td>L1–L2 格/气泡</td><td>0</td><td>—</td><td>纯几何 + 已有 OCR/panels</td></tr>
-  <tr><td>L3 格级人物+动作</td><td>约 900–1400 次（每页 3–5 格批量）</td><td>并发 4、~4–8 s/次 → <b>约 1.5–2.5 小时</b></td><td>先只跑「有气泡或有脸」的格</td></tr>
-  <tr><td>L4 说话人裁决</td><td>约 1500–2500 次（仅争议格二次问）</td><td>约 1–2 小时</td><td>三路一致的不用问</td></tr>
-  <tr><td>L6–L7 叙事聚合</td><td>纯文本模型，约 200–400 次</td><td>约 20–40 分钟</td><td>输入是结构化 JSON，很便宜</td></tr>
+  <tr><th>层</th><th>调用量</th><th>方式</th><th>估算</th></tr>
+  <tr><td>B 台词层</td><td>0</td><td>纯本地几何</td><td>分钟级</td></tr>
+  <tr><td>C 联合判定</td><td><b>约 1000–1500</b></td><td>每页 2–4 格批量；只跑<b>有台词的 3047 格</b></td><td>并发 4、~4–8 s/次 → <b>30–60 分钟</b></td></tr>
+  <tr><td>D 身份链接</td><td>0 API</td><td>SigLIP 检索（嵌入已在库）</td><td>CPU 分钟级</td></tr>
+  <tr><td>E 叙事/人物线</td><td>200–400</td><td>纯文本模型，输入结构化 JSON</td><td>20–40 分钟</td></tr>
+  <tr><td>F 人工抽检</td><td>你</td><td>接触印像逐张点「对/错/改名」</td><td>每轮 10–20 分钟</td></tr>
 </table>
-<p><b>降本三招</b>：① <b>试点先行</b>——先做 3 话（p10-20 / p37-46 / p222-230）跑通全链并测指标，达标再全量；② 已有 <code>page_summary</code> 的页不重复算，格级只补「谁+做什么」；③ 沿用 <code>run_all.py</code> 的 <code>sha1/file</code> 判重断点续跑，**中断不丢进度**。</p>
+<p><b>降本/加速三招</b>：① <b>P0 先做 3 话</b>（30 页，122 格，117 个气泡，实测已跑通 B 层）→ 约 <b>150 次调用、15 分钟</b>；
+② 无台词的纯画面格（4274−3047=1227 格）只在需要时再补；③ 沿用 <code>run_all.py</code> 的 <code>sha1/file</code> 判重断点续跑，中断不丢。</p>
 
-<h2>六、里程碑</h2>
+<h2>六、里程碑与验收</h2>
 <table>
   <tr><th>阶段</th><th>产出</th><th>通过标准</th></tr>
-  <tr><td><b>P0 试点（3 话）</b></td><td>格级 JSON + 接触印像抽检页 + 说话人准确率报告</td><td>说话人 ≥80%、人物 ≥85%、动作可用 ≥75%</td></tr>
-  <tr><td><b>P1 全量格级</b></td><td>1028 页 / 4274 格的 JSONL（含人物、动作、气泡）</td><td>覆盖率 ≥95% 页，无解析失败</td></tr>
-  <tr><td><b>P2 说话人全量</b></td><td>每句台词带说话人与置信度</td><td>盲抽 200 句 ≥85%</td></tr>
-  <tr><td><b>P3 叙事/人物线</b></td><td>话级剧情卡 v2、人物页、关系图、时间线</td><td>与人工读后复述的要点重合 ≥80%</td></tr>
-  <tr><td><b>P4 角色扩面</b></td><td>未命名头图聚类→新角色→真值表</td><td>覆盖率从 6.8% 提升到目标值</td></tr>
+  <tr><td><b>P0 试点 3 话</b></td><td>122 格 JSON + 抽检接触印像 + 说话人/身份准确率报告</td><td>说话人 ≥80%、身份链接 ≥80%、bbox 回标 ≥90%</td></tr>
+  <tr><td><b>P1 全量 C+D</b></td><td>3047 格带说话人/场景/时间/事件；头图身份回写</td><td>覆盖率 ≥95% 有台词格；头图命名 ≥25%</td></tr>
+  <tr><td><b>P2 叙事 v2</b></td><td>话级剧情卡（带说话人）+ 人物页 + 关系图 + 时间线</td><td>与人工复述要点重合 ≥80%</td></tr>
+  <tr><td><b>P3 校验闭环</b></td><td>冲突清单 + 人工回灌 + 指标重测</td><td>盲抽 200 句说话人 ≥85%</td></tr>
 </table>
 
 <h2>七、风险与兜底</h2>
 <div class="box warn">
-  <span class="t">三个真风险</span>
   <ul style="margin-bottom:0">
-    <li><b>气泡尾巴不可靠</b>（扫描质量）→ 兜底：VLM 直问为主，几何只当弱证据；争议格进待定池</li>
-    <li><b>VLM 把人认错/编名字</b> → 兜底：真值表 233 锚点做白名单，越界名字一律拦下（仓库里 <code>step05_name_guard.py</code> 已有先例：VLM 把伤员叫「阿根」、把猫叫「皇受」）</li>
-    <li><b>成本失控</b> → 兜底：P0 试点先量真实单价与耗时，再决定是否降采样（优先保「有台词的格」）</li>
+    <li><b>VLM 编名字</b>（把伤员叫「阿根」、把猫叫「皇受」，仓库里 <code>step05_name_guard.py</code> 有先例）→ 名字白名单 + 233 锚点双向拦截，越界即拦</li>
+    <li><b>bbox 回标不准</b>（模型框位漂）→ bbox 只用于"裁 crop 检索身份"，最终身份以 SigLIP 检索结果为准，bbox 错不致命</li>
+    <li><b>OCR 错字导致台词错</b> → 模型看图能纠；但仍保留 OCR 原文做对照，两者不一致的句子单独标记</li>
+    <li><b>成本/耗时超预期</b> → P0 先量真实单价与吞吐，再决定是否降采样（保"有台词的格"优先）</li>
   </ul>
 </div>
 
 <h2>八、可以直接复用的现有件</h2>
 <table>
   <tr><th>件</th><th>用途</th></tr>
-  <tr><td><code>tools/pipeline/vlm.py</code></td><td>DashScope OpenAI 兼容封装：<code>ask_img / ask_imgs / ask_text</code>，模型默认 <code>qwen3-vl-plus</code>，支持 json_only</td></tr>
-  <tr><td><code>step03_page_vlm.py</code></td><td>页级结构化（已有 1028 页产出，抽 prompt 改造成格级即可）</td></tr>
-  <tr><td><code>step04_bubbles.py</code></td><td>气泡聚类（需补落盘与尾巴提取）</td></tr>
-  <tr><td><code>step05_name_guard.py</code></td><td>名字白名单守卫（防 VLM 编名）</td></tr>
-  <tr><td><code>step06_heads.py</code></td><td>头部检测 + 外貌描述（真值表 135 条描述的来源）</td></tr>
-  <tr><td><code>step20_scan_named.py</code></td><td>「页图 + 头图」多图交叉确认的范式，可直接用于说话人判定</td></tr>
-  <tr><td><code>data/tmp/emb_siglipbasepatch16224.npy</code> 等</td><td>头图 3414 / 面板 4274 嵌入 → 身份检索不必重算</td></tr>
-  <tr><td><code>tools/util/md2png.py</code></td><td>成品转图（剧情卡出图用）</td></tr>
+  <tr><td><code>tools/pipeline/vlm.py</code></td><td>DashScope 封装 <code>ask_img / ask_imgs / ask_text</code>，默认 <code>qwen3-vl-plus</code>，支持 json_only —— 联合判定直接用它</td></tr>
+  <tr><td><code>data/pages.vlm.jsonl</code></td><td><b>已产出 1028 页</b>：格 bbox/shot/action/text_in_panel/chars(appearance,pose,emotion,conf) —— C 层的输入主体</td></tr>
+  <tr><td><code>step04_bubbles.py</code></td><td>气泡聚类（需补落盘 + 改用格内坐标）</td></tr>
+  <tr><td><code>step05_name_guard.py</code></td><td>名字白名单守卫</td></tr>
+  <tr><td><code>step06_heads.py</code></td><td>头部检测 + 外貌描述（真值表 135 条描述来源）</td></tr>
+  <tr><td><code>step20_scan_named.py</code></td><td>「页图 + 头图」多图交叉确认范式 —— 可直接改造用于身份链接</td></tr>
+  <tr><td><code>data/tmp/emb_siglipbasepatch16224.npy</code></td><td>头图 3414 嵌入 → 身份检索不必重算</td></tr>
+  <tr><td><code>tools/util/html2png.py</code> / <code>md2png.py</code></td><td>成品出图</td></tr>
 </table>
 
-<div class="box info" style="margin-top:26px">
-  <span class="t">一句话总结</span>
-  现在这套是「<b>读书</b>」——把字串起来；要「<b>看剧</b>」，缺的是把<b>格、气泡、人、动作</b>四件事对齐到同一个坐标系。
-  仓库里图、字、格、脸、嵌入、模型封装**全都现成**，真正缺的只有三件事：
-  <b>①格级人物/动作抽取 ②气泡→说话人三路投票 ③八层校验与人工回灌</b>。
-  先做 P0 三话试点，用数据证明准确率，再决定是否全量——这比直接铺 1028 页稳妥。
+<div class="box info" style="margin-top:24px">
+  <span class="t">一句话总结（v2）</span>
+  v1 说"缺格级人物与动作"——<b>错了，那层早跑完了</b>（4274 格 / 7803 人物条目）。
+  真正的缺口是<b>两个</b>：<b>①87% 的人物没有身份（unknown_*）②3047 个有台词的格不知道谁在说</b>。
+  补法也变简单了：<b>一次联合 VLM 调用</b>（说话人+场景+时间+事件+人物 bbox）约 1000–1500 次、30–60 分钟；
+  <b>身份链接走本地 SigLIP</b>（0 成本）并顺带把头图覆盖率从 6.8% 拉起来。
+  先用 3 话、约 150 次调用、15 分钟把准确率量出来，再决定是否铺全量。
 </div>
 
-<div class="foot">方案设计于 2026-11-26 · 数据源 <code>data/pages.vlm.jsonl</code>(1028 页) · <code>data/ocr.jsonl</code>(7461 行) · <code>data/truth_final.json</code>(233 条) · 成本与准确率为估算，需 P0 试点校准</div>
+<div class="foot">方案 v2 于 2026-11-26 · 全部数字来自本地实测（<code>pages.vlm.jsonl</code> 1028 页 / <code>ocr.jsonl</code> 7461 行 / <code>truth_final.json</code> 233 条 / <code>tools/scratch/survey_panel_chars.py</code> + <code>pilot_l1_l2.py</code>）；成本为估算，需 P0 试点校准</div>
 
 </div>
 </body>
