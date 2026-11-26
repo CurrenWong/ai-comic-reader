@@ -32,13 +32,9 @@ for m in P:
     items.append({**m, 'file': cand[0],
                   'h': int(re.search(r'_h(\d+)\.jpg$', cand[0]).group(1))})
 
-# V3 标签：未知簇 → 簇N
+# V3 标签：直接用实验里存好的判定（锚点胜 → p1；簇胜 → 未知簇N）
 for x in items:
-    if x.get('v1') and x.get('cluster') is not None:
-        x['v3'] = x['v1'] if (x.get('v1_margin') or 0) >= 0.35 else '未知簇%d' % x['cluster']
-    else:
-        x['v3'] = '未知簇%d' % (x.get('cluster') or 0)
-# 但 variants.json 里已按"锚点胜/簇胜"判定过；用 dist 的一致性校验
+    x['v3'] = x.get('v3') or '未知'
 cnt = Counter(x['v3'] for x in items)
 print('V3 分布：%s' % dict(cnt))
 

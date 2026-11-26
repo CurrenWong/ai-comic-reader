@@ -226,6 +226,10 @@ for i, p in enumerate(P):
     p['v0'], p['v1'] = p0, p1
     p['v1_margin'] = round(float(mg1), 2)
     p['cluster'] = k_cluster
+    p['v3'] = ('未知簇%d' % k_cluster) if bc > best_anchor else (p1 or '未知')
+    p['v3_kind'] = '簇胜' if bc > best_anchor else '锚点胜'
+    p['best_anchor_sim'] = round(best_anchor, 3)
+    p['best_cluster_sim'] = round(bc, 3)
 for v in ['V0', 'V1', 'V3']:
     print('  %s: %s' % (v, dict(dist[v])))
 
