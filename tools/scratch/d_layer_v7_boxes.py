@@ -42,6 +42,25 @@ for line in io.open('data/heads.jsonl', encoding='utf-8'):
             descmap[fn] = hd.get('desc') or ''
 print('坐标条目 %d（含按文件名的键）' % len(boxmap))
 
+# 第二坐标源：heads_full.jsonl（heads_v4 很可能出自这一批）
+if os.path.exists('data/heads_full.jsonl'):
+    add = 0
+    for line in io.open('data/heads_full.jsonl', encoding='utf-8'):
+        r = json.loads(line)
+        pg2, pn2 = r.get('page'), r.get('panel')
+        for hd in r.get('heads') or []:
+            i2 = hd.get('i')
+            b2 = hd.get('bbox_in_panel') or hd.get('bbox')
+            if i2 is None or not b2:
+                continue
+            fn2 = (hd.get('file') or '').split('/')[-1].replace('.jpg', '').lstrip('p')
+            if fn2 and fn2 not in boxmap:
+                boxmap[fn2] = b2
+                add += 1
+            if (pg2, pn2, i2) not in boxmap:
+                boxmap[(pg2, pn2, i2)] = b2
+    print('heads_full.jsonl 补入 %d 条，总计 %d' % (add, len(boxmap)))
+
 
 def identity_of(path):
     i = hidx[path]
