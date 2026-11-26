@@ -58,17 +58,17 @@ corows.append('</table>')
 
 html = """<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <title>五人出场页清单（ensemble 口径）</title><style>
- body{font-family:"Microsoft YaHei",sans-serif;color:#202124;margin:0;padding:26px 32px;width:1040px}
- h1{font-size:24px;margin:0 0 6px} h2{font-size:17px;margin:22px 0 8px;border-left:5px solid #1e6fd9;padding-left:10px}
- .sub{color:#5f6368;font-size:13px;line-height:1.7;margin-bottom:10px}
- .key{background:#eef4ff;border:1px solid #c9dcff;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.75}
- .warnbox{background:#fdecea;border:1px solid #f5c2bd;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.75;margin-top:10px}
- table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
- th,td{border:1px solid #dcdfe4;padding:6px 8px;text-align:center}
- th{background:#f4f6f8} tr.warn td{background:#fdecea;font-weight:600}
- tr.sum td{background:#f4f6f8;font-weight:600}
- code{background:#f4f6f8;padding:1px 5px;border-radius:4px;font-size:12px}
- ul{font-size:13px;line-height:1.85} .foot{color:#80868b;font-size:12px;margin-top:18px;border-top:1px solid #e8eaed;padding-top:8px}
+ body{{font-family:"Microsoft YaHei",sans-serif;color:#202124;margin:0;padding:26px 32px;width:1040px}}
+ h1{{font-size:24px;margin:0 0 6px}} h2{{font-size:17px;margin:22px 0 8px;border-left:5px solid #1e6fd9;padding-left:10px}}
+ .sub{{color:#5f6368;font-size:13px;line-height:1.7;margin-bottom:10px}}
+ .key{{background:#eef4ff;border:1px solid #c9dcff;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.75}}
+ .warnbox{{background:#fdecea;border:1px solid #f5c2bd;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.75;margin-top:10px}}
+ table{{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}}
+ th,td{{border:1px solid #dcdfe4;padding:6px 8px;text-align:center}}
+ th{{background:#f4f6f8}} tr.warn td{{background:#fdecea;font-weight:600}}
+ tr.sum td{{background:#f4f6f8;font-weight:600}}
+ code{{background:#f4f6f8;padding:1px 5px;border-radius:4px;font-size:12px}}
+ ul{{font-size:13px;line-height:1.85}} .foot{{color:#80868b;font-size:12px;margin-top:18px;border-top:1px solid #e8eaed;padding-top:8px}}
 </style></head><body>
 <h1>五人出场页清单 · 同框关系（ensemble 口径，全库）</h1>
 <div class="sub">来源：<code>data/tmp/id_ens.jsonl</code>（白化+三模型+逐角色分位门限，3388 头）

@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>五人出场页清单（ensemble 口径）</title><style>
+ body{font-family:"Microsoft YaHei",sans-serif;color:#202124;margin:0;padding:26px 32px;width:1040px}
+ h1{font-size:24px;margin:0 0 6px} h2{font-size:17px;margin:22px 0 8px;border-left:5px solid #1e6fd9;padding-left:10px}
+ .sub{color:#5f6368;font-size:13px;line-height:1.7;margin-bottom:10px}
+ .key{background:#eef4ff;border:1px solid #c9dcff;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.75}
+ .warnbox{background:#fdecea;border:1px solid #f5c2bd;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.75;margin-top:10px}
+ table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+ th,td{border:1px solid #dcdfe4;padding:6px 8px;text-align:center}
+ th{background:#f4f6f8} tr.warn td{background:#fdecea;font-weight:600}
+ tr.sum td{background:#f4f6f8;font-weight:600}
+ code{background:#f4f6f8;padding:1px 5px;border-radius:4px;font-size:12px}
+ ul{font-size:13px;line-height:1.85} .foot{color:#80868b;font-size:12px;margin-top:18px;border-top:1px solid #e8eaed;padding-top:8px}
+</style></head><body>
+<h1>五人出场页清单 · 同框关系（ensemble 口径，全库）</h1>
+<div class="sub">来源：<code>data/tmp/id_ens.jsonl</code>（白化+三模型+逐角色分位门限，3388 头）
+＋ 真值表已确认条目。<b>「模型新增页」未经你确认，仅作候选。</b></div>
+<div class="key"><b>怎么读：</b>"合计页"=该角色出现在多少页；"模型新增页"=当前锚点之外、模型认为还有它出现的页数。
+这是解读要用的原料（谁在哪几页、谁和谁同框），不是最终结论。</div>
+<h2>一、出场页</h2>
+<table><tr><th>角色</th><th>已确认页</th><th>模型新增页</th><th>合计页</th><th>模型新认出头数</th></tr>
+<tr><td>清凝</td><td>74</td><td>170</td><td><b>244</b></td><td>203</td></tr>
+<tr><td>老君</td><td>41</td><td>151</td><td><b>192</b></td><td>166</td></tr>
+<tr><td>无限</td><td>38</td><td>87</td><td><b>125</b></td><td>104</td></tr>
+<tr><td>玄离</td><td>18</td><td>159</td><td><b>177</b></td><td>168</td></tr>
+<tr><td>明王</td><td>23</td><td>93</td><td><b>116</b></td><td>103</td></tr>
+<tr class="warn"><td>未知角色</td><td>5</td><td>212</td><td><b>217</b></td><td>214</td></tr>
+<tr class="sum"><td>合计（去重前）</td><td>199</td><td>872</td><td>—</td><td>—</td></tr></table>
+<h2>二、同框（共享页数 top12）</h2>
+<table><tr><th>角色对</th><th>共享页数</th></tr>
+<tr><td>清凝×老君</td><td>72</td></tr>
+<tr><td>老君×玄离</td><td>48</td></tr>
+<tr><td>清凝×未知角色</td><td>47</td></tr>
+<tr><td>清凝×玄离</td><td>44</td></tr>
+<tr><td>玄离×未知角色</td><td>39</td></tr>
+<tr><td>老君×未知角色</td><td>35</td></tr>
+<tr><td>玄离×明王</td><td>28</td></tr>
+<tr><td>无限×未知角色</td><td>25</td></tr>
+<tr><td>明王×未知角色</td><td>25</td></tr>
+<tr><td>清凝×无限</td><td>20</td></tr>
+<tr><td>清凝×明王</td><td>18</td></tr>
+<tr><td>老君×明王</td><td>16</td></tr>
+</table>
+<h2>三、必须说的风险</h2>
+<div class="warnbox"><b>「未知角色」这一类的性质与其它五类不同：</b>它内部并不是同一个人
+（是青丘 / 山新 / 罗小白 / 阿根 等不同角色的合集），所以它更像一个"拒绝类"而不是"某一类"。
+现在它由 9 张确认样本撑起，却认领了 <b>274 个头 / 217 页</b> —— 数量明显偏大，
+<b>必须先用你确认的一批样本核实它的精度</b>，否则它会吞掉本该属于未知/配角的头。<br>
+建议：把「未知角色」拆成按角色命名的桶（青丘、山新、罗小白、阿根…），或把它降级为
+"不入判定的拒绝集"（只在其余五类都没过门限时用来兜底）。</div>
+<h2>四、下一步（等你）</h2>
+<ul>
+<li>这批页清单要不要按章整理成"逐章出场表"（解读文章里能直接用）；</li>
+<li>「未知角色」拆分/降级，二选一；</li>
+<li>#8 与 B 组其余 15 张的确认含义；默认是否切 <code>ensemble</code>；</li>
+<li>画廊（另发一张长图）里若有你一眼认出是五人的，告诉我编号即可入表。</li>
+</ul>
+<div class="foot">2026-11-26 ｜ 脚本 <code>tools/scratch/make_pages5.py</code>、
+<code>make_pages5_img.py</code> ｜ 数据 <code>data/tmp/pages5.json</code> ｜ 全本地，零 API</div>
+</body></html>
