@@ -18,9 +18,13 @@ EPUB
  │                             且混入气泡/整格。历史实现见提交 0da1d6f 的 heads_yolo_verify.py
  ├─ step06b_head_identity → data/head_identity.jsonl            给头判身份（SigLIP top3 均值）
  │                          统计量 = 该类锚点 top3 余弦均值（留一）；门限 τ=0.90
- │                          → 229 条留一：判对 89.5% / 精度 97.1% / 串角色 2.6%
- │                          簇只在已知侧不过关时**兜底**；禁用质心/簇心竞争（召回会掉到 50%）
+ │                          → 239 条留一自检：判对 84.9% / 精度 96.2%
+ │                          **可切更强口径**：`--scorer whiten`（PCA 白化）/`ensemble`
+ │                          （3 模型集成）+ `--thr-mode quantile`（逐角色 FPR 分位门限）
+ │                          → ensemble 自检：判对 **90.8%** / 精度 96.0%（默认仍 top3 不变）
+ │                          ⚠️ 真值表每个键都是一"类"，含 **未知角色**（用户确认的非五人桶）
  │                          锚点 = data/truth_final.json（唯一权威）；嵌入缓存增量维护
+ │                          簇只在已知侧不过关时**兜底**；禁用质心/簇心竞争（召回会掉到 50%）
  ├─ step04_bubbles       → data/panels.jsonl                   气泡聚类、挂到格上（内部调用 step05 名字校验）
  │                          step05_name_guard：人名与发色锚点冲突时降级，被 step04 调用
  ├─ step07_head_clusters → data/person_clusters.json           全库人头聚类（发色+发型+直方图）
