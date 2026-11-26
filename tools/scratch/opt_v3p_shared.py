@@ -164,7 +164,8 @@ for line in io.open('data/pages.vlm.jsonl', encoding='utf-8'):
     for pn in (r.get('vlm') or {}).get('panels') or []:
         names = [c.get('name') for c in (pn.get('chars') or [])
                  if c.get('name') and not str(c['name']).startswith('unknown')]
-        vlm_name_by_panel[(pg, int(pn.get('id') or 0))] = [str(x) for x in names]
+        pid = re.sub(r'\D', '', str(pn.get('id') or '')) or '0'
+        vlm_name_by_panel[(pg, int(pid))] = [str(x) for x in names]
 
 dist = defaultdict(Counter)
 agree = Counter()
