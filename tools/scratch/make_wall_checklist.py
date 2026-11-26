@@ -17,8 +17,31 @@ for r in FIN:
         key = (r['tag'], ln.get('panel'))
         says[key].append(ln)
 GROUPS = ['清凝', '老君', '玄离', '无限', '明王', '未定']
+
+# 头号 h 从文件名推（与 v10 头图墙同一套，保证编号一致）
+import glob
+import re
+FILES = defaultdict(list)
+for p in glob.glob(os.path.join(OUT, 'rerun_*_g*_h*.jpg')):
+    mm = re.match(r'rerun_(.+)_g(\d+)_h(\d+)\.jpg$', os.path.basename(p))
+    if mm:
+        FILES[(mm.group(1), int(mm.group(2)))].append((int(mm.group(3)), p))
+for k in FILES:
+    FILES[k].sort()
+used = set()
+PAIRS = []
+for m in META:
+    k = (m['tag'], m['panel'])
+    cand = [p for _, p in FILES.get(k, []) if p not in used]
+    if not cand:
+        PAIRS.append({**m, 'file': '', 'h': 0})
+        continue
+    used.add(cand[0])
+    PAIRS.append({**m, 'file': cand[0],
+                  'h': int(re.search(r'_h(\d+)\.jpg$', cand[0]).group(1))})
+
 byg = defaultdict(list)
-for i, m in enumerate(META, 1):
+for i, m in enumerate(PAIRS, 1):
     byg[m['name'] or '未定'].append((i, m))
 for g in byg:
     byg[g].sort(key=lambda x: -(x[1].get('sim') or 0))
