@@ -67,8 +67,8 @@ for g in GROUPS:
         key = (m['tag'], m['panel'])
         sp = '｜'.join('「%s」' % (x['text'] or '')[:12] for x in says.get(key, [])[:1])
         md.append('| %d-%d | H%03d | %.2f | p%s-%d-%d | %s | %s | %s |'
-                  % (row, col, i, page, m['panel'], m['h'], m['why'],
-                     (m['desc'] or '')[:24], sp or '—'))
+                  % (row, col, i, m['sim'] or 0.0, page, m['panel'], m['h'],
+                     m['why'], (m['desc'] or '')[:24], sp or '—'))
         items.append({'id': 'H%03d' % i, 'group': g, 'pos': '%d-%d' % (row, col),
                       'sim': m['sim'], 'tag': m['tag'], 'page': page,
                       'panel': m['panel'], 'h': m['h'],
