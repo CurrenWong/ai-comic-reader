@@ -54,6 +54,9 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
    **VLM 没提到的候选直接丢弃**
 7. 输出去 `--heads-dir`（权威库 `chars/temp/heads_v4/`，3414 张）+ `--out`（权威记录
    `data/tmp/heads_full.jsonl`）。文件名 `{页:04d}_{格}_{i}.jpg`，**无 p 前缀**
+8. **权威记录 = `data/heads_v4.jsonl`（已入库，4274 格 / 3387 头 / 带 chapter）**；
+   读头记录一律 `from heads_source import resolve`（`tools/pipeline/heads_source.py`），
+   别硬写 `data/heads.jsonl` —— 那份旧记录引用的 `chars/heads/` 已进 `_trash`，**0% 文件存在**
 
 ⚠️ **禁止**用 VLM 直接在格图/整页上切头：5 页实测 VLM 直切 81~97 框 vs 正确 33~35 头，
 框位漂、混入气泡。`data/heads.jsonl`（298 页那份）是旧版 VLM 直切残留，别当权威。

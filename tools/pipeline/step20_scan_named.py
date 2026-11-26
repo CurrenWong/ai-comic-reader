@@ -25,7 +25,10 @@ import vlm  # noqa: E402
 from step07_head_clusters import hair_hist, dist  # noqa: E402
 
 GRAPH = os.path.join(ROOT, 'data', 'person_graph3.json')
-HEADS = os.path.join(ROOT, 'data', 'heads.jsonl')
+# 权威来源 = data/heads_v4.jsonl（step06 产出的全库切头记录，详见 heads_source.py）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import heads_source  # noqa: E402
+HEADS = heads_source.resolve()
 
 PROMPT = """第 1 张是人物 A 的头部特写，第 2 张是漫画里的另一个头部。
 

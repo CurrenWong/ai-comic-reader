@@ -126,10 +126,11 @@
 ### 4.2 管线产物（step01–20）
 `index.json`（页索引）、`ocr.jsonl`（逐页 OCR）、`pages.vlm.jsonl`（逐页视觉结构化）、
 `panels.jsonl`（**主记录**：格+气泡+人物+姓名）、
-`heads.jsonl`（step06 产物；⚠️ 现存的这份**只覆盖 298 页**，是老版 VLM 直切残留。
-全量权威头图库 = `chars/temp/heads_v4/`（3414 张），逐格记录 = `data/tmp/heads_full.jsonl`
-（4274 格 / 3387 头）——两者都由**新版 `step06_heads.py`（YOLO head_v20s + 规则 + VLM 复核）**
-产出，见 `docs/PIPELINE.md`）、
+`heads_v4.jsonl`（★**权威头图记录（已入库）**：4274 格 / **3387 头** / 912 页，带 `chapter`；
+头图在 `chars/temp/heads_v4/`；由 `step06_heads.py` 用专用检测模型切出。**读头记录一律走
+`tools/pipeline/heads_source.py`**）、
+`heads.jsonl`（⚠️ 旧版 VLM 直切残留：只 298 页，且它引用的 `chars/heads/` 已移入 `_trash`
+→ **文件 0% 存在（打开就崩）**，仅在权威缺失时兜底）、
 `head_identity.jsonl`（step06b：每头 → 角色/分数/簇，锚点=真值表）、
 `head_names.json`、`casts2.json`、`person_graph3.json`、`clusters.json`、`clusters/`、
 `rule_<名>.json`、`named_<名>.json`、`head_bbox.json`、`data/chars/`、`data/samples/`。

@@ -21,7 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 
-HEADS = os.path.join(ROOT, 'data', 'heads.jsonl')
+# 权威来源 = data/heads_v4.jsonl（step06 产出的全库切头记录，详见 heads_source.py）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import heads_source  # noqa: E402
+HEADS = heads_source.resolve()
 OUT = os.path.join(ROOT, 'data', 'person_clusters.json')
 
 COLORS = '黑|白|灰|棕|褐|金|红|橙|黄|绿|蓝|紫|粉|青|银'

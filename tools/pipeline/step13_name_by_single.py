@@ -19,7 +19,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 
-HEADS = os.path.join(ROOT, 'data', 'heads.jsonl')
+# 权威来源 = data/heads_v4.jsonl（step06 产出的全库切头记录，详见 heads_source.py）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import heads_source  # noqa: E402
+HEADS = heads_source.resolve()
 PANELS = os.path.join(ROOT, 'data', 'panels.jsonl')
 ROSTER = os.path.join(ROOT, 'data', 'chars', 'roster.json')
 OUT = os.path.join(ROOT, 'data', 'head_names.json')

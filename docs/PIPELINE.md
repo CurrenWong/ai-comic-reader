@@ -43,6 +43,9 @@ EPUB
 
 `run_all.py` 是编排器，按上面顺序串起来，支持断点续跑（按 sha1 / file 判重）。
 `vlm.py` 是唯一的模型客户端（视觉 `qwen3-vl-plus`、文本 `qwen-plus`）。
+`heads_source.py` 是**头图记录的唯一来源解析**：权威 `data/heads_v4.jsonl`（step06 产出，
+4274 格 / 3387 头 / 带 chapter），旧版 `data/heads.jsonl` 只在权威缺失时兜底。
+step07 / 09 / 10 / 13 / 14 / 16 / 20 都经它读头记录，**不要在步骤里硬写路径**。
 
 ---
 

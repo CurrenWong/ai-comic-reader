@@ -20,7 +20,10 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 from step07_head_clusters import hair_of, style_of, hair_hist, dist  # noqa: E402
 
 
-HEADS = os.path.join(ROOT, 'data', 'heads.jsonl')
+# 权威来源 = data/heads_v4.jsonl（step06 产出的全库切头记录，详见 heads_source.py）
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import heads_source  # noqa: E402
+HEADS = heads_source.resolve()
 PANELS = os.path.join(ROOT, 'data', 'panels.jsonl')
 ANCHORS = os.path.join(ROOT, 'data', 'anchors.jsonl')
 OUT = os.path.join(ROOT, 'data', 'casts2.json')
