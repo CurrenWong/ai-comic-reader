@@ -49,7 +49,7 @@ for p in ['chars/真值表.md', 'chars/真值表.png', 'chars/真值表验证.pn
 
 print('\n=== 新角色工具链（--help / 只读路径）===')
 run([PY, 'tools/util/add_character.py', '--help'], 'add_character --help')
-run([PY, 'tools/util/ref_search.py'], 'ref_search 无参应报用法')
+run([PY, 'tools/util/ref_search.py'], 'ref_search（无参：真跑一遍并回写 char_ext/<名>_ref.json，非只打用法）')
 run([PY, 'tools/util/panel_match.py'], 'panel_match 无参应报用法')
 
 print('\n=== 真值表内容复核 ===')

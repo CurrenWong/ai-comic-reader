@@ -40,26 +40,39 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 - 整理记录与回滚方式写在 `docs/CLEANUP.md`；**下次整理照 `tools/util/cleanup_repo.py`
   的三步走**（`--dry` 预演 → `cleanup_precheck.py` 查依赖 → 移动 → `post_cleanup_check.py`）。
 
-## 切头（heads_v4）的正确定义 —— 别再用 VLM 直切
+## 切头与判身份的正确定义 —— 别再用 VLM 直切、别用质心/簇心
 
-`chars/temp/heads_v4/` 由 **`tools/util/heads_yolo_verify.py`** 产出（提交 0da1d6f），管线是：
+### A. 切头：`tools/pipeline/step06_heads.py`（= 原 `tools/util/heads_yolo_verify.py`，现为薄封装）
 
-1. 格来源 = `data/panels.jsonl`，格图 **×3 LANCZOS** 放大
-2. **YOLO 专用头检测模型** `models/head_v20s_model.onnx`（onnxruntime，letterbox 640，大图 640 窗口
-tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
-3. 规则过滤：边长 ≥14、宽高比 ≤2.2、面积占比 ≤0.5、裁剪 ≥12px
-4. **单候选且 score ≥0.5 → 跳过 VLM**（单候选免校验）
-5. 多候选 → VLM 看【图1 整格 + 图2 候选编号网格图】，剔除非头 + 写外貌描述；
+1. 格来源 = `data/panels.jsonl`（**不是** pages.vlm.jsonl，两套格划分不同源）
+2. 格图 **×3 LANCZOS** 放大
+3. **YOLO 专用头检测模型** `models/head_v20s_model.onnx`（onnxruntime，letterbox 640，大图 640
+   窗口 tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
+4. 规则过滤：边长 ≥14、宽高比 ≤2.2、面积占比 ≤0.5、裁剪 ≥12px
+5. **单候选且 score ≥0.5 → 跳过 VLM**（单候选免校验）
+6. 多候选 → VLM 看【图1 整格 + 图2 候选编号网格图】，剔除非头 + 写外貌描述；
    **VLM 没提到的候选直接丢弃**
-6. 输出 `chars/temp/heads_v4/{页:04d}_{格}_{i}.jpg`（**无 p 前缀**）+ 逐格记录 `data/tmp/heads_full.jsonl`
+7. 输出去 `--heads-dir`（权威库 `chars/temp/heads_v4/`，3414 张）+ `--out`（权威记录
+   `data/tmp/heads_full.jsonl`）。文件名 `{页:04d}_{格}_{i}.jpg`，**无 p 前缀**
 
-⚠️ `tools/pipeline/step06_heads.py` 写的是 `data/heads.jsonl` + `chars/heads/p####_...jpg`，
-只覆盖 298 页，是**旧版残留，不是 heads_v4 的来源**。用 VLM 直接在格图/整页上切头会把框数放大
-2～3 倍（5 页实测：VLM 直切 81～97 框 vs 正确 33～35 头）并混入文字框——**不要这么做**。
+⚠️ **禁止**用 VLM 直接在格图/整页上切头：5 页实测 VLM 直切 81~97 框 vs 正确 33~35 头，
+框位漂、混入气泡。`data/heads.jsonl`（298 页那份）是旧版 VLM 直切残留，别当权威。
+`models/head_v20s_model.onnx` **必须保留**（切头内核，2026-11-26 从 _trash 恢复）。
+
+### B. 判身份：`tools/pipeline/step06b_head_identity.py`
+
+- 统计量 = **该类锚点 top3 余弦均值**（SigLIP；查询若属于该类则剔除自身）
+- 门限 = **原始相似度 τ=0.90** → 229 条严格留一：判对 89.5% / 精度 97.1% / 串角色 2.6%
+  （τ=0.93 → 精度 99.4% / 召回 67.2%）
+- 簇只在已知侧不过关时**兜底**；**禁用质心或簇心去竞争**（质心 τ=0.88 召回只有 50%，
+  且会把已知角色吸进簇里 —— 这就是用户看到的"已知角色被分进簇"的真因）
+- 别再用 μ/σ 标准化 + z 门限：等价原始相似度 ≈0.948，召回只剩 38%
+- **自检纪律**：报任何覆盖/准确率数字前，必须严格留一（曾把查询自己算进 top-3 得到虚高
+  92%，属自比渗漏，已撤回）
 
 复现（不覆盖正式目录）：
-`python tools/util/heads_yolo_verify.py --pages 48,236,718,875,957 --workers 4 --outdir chars/temp/pilot5_yolo --out data/tmp/pilot5_heads_yolo.jsonl`
-（`--outdir` / 逗号页列表为本轮新增，默认行为不变）
+`python tools/pipeline/step06_heads.py --pages 48,236,718,875,957 --workers 4 --heads-dir chars/temp/pilot_heads --out data/tmp/pilot_heads.jsonl`
+`python tools/pipeline/step06b_head_identity.py --heads <上面的 out> --emb data/tmp/test_emb --out data/tmp/test_identity.jsonl`
 
 
 ## 唯一真值表
