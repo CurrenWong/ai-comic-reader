@@ -53,7 +53,7 @@ def identity_of(path):
         nn = hf[j]
         if nn in ident:
             return ident[nn], float(s[j]), '直连 ' + os.path.basename(nn)
-        s2 = H[j] @ pool_idx.T
+        s2 = H[j] @ H[pool_idx].T
         k = int(np.argmax(s2))
         if float(s2[k]) >= 0.70:
             return pool_name[k], float(s2[k]), '传播 ' + os.path.basename(nn)
