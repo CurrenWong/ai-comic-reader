@@ -54,6 +54,7 @@
 | `render_truth_md.py` | 真值表 → `chars/真值表.md`（人物列表**动态**读取） |
 | `render_truth_final.py` | 真值表 → `chars/真值表.png`（一人一段 + 页码，可多人跨页折行） |
 | `truth_light.py` | 真值表 → 轻量交付：`chars/真值表.jpg`（整表压缩，~1.3MB）+ `chars/真值表_分角色/<角色>.png`（每人一张，列=序号/文件/页/描述/来源）+ `chars/真值表_分角色.zip` |
+| `html2png.py` | HTML → PNG（Playwright 无头 Chrome，整页截图 + 200 色量化，超高自动分页并打 zip）。用法：`python tools/util/html2png.py docs/xxx.html`。用于方案图/剧情卡出图 |
 | `final_checkup.py` | **改完真值表的体检**：语法、`total=Σn=Σfiles`、跨人物重复、entries 对齐、渲染、旧计数残留 |
 | `make_truth_final.py` | ⚠️ 只重建「4 人种子版」，**有 `--force` 护栏**，直接跑会抹掉后来增量，不要随意执行 |
 

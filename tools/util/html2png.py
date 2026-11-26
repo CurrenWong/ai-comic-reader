@@ -1,57 +1,68 @@
 # -*- coding: utf-8 -*-
-"""任意 HTML → 整页 PNG（系统 Edge/Chrome 无头截图 + 量化）。
-
-用法：python tools/util/html2png.py 文件.html [...]
-输出：与 html 同级的 png/<名字>.png（超高自动分页 _pN）
+"""HTML → PNG（复用 md2png 的浏览器配置），用于方案图/剧情卡出图。
+用法：python tools/util/html2png.py docs/xxx.html [输出名]
 """
+import io
 import os
 import sys
+import zipfile
 
-os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 
-BROWSERS = [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
-            r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
-            r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
-            r'C:\Program Files\Microsoft\Edge\Application\msedge.exe']
+BROWSERS = [
+    r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
+    r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
+    r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+    r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+]
 
 
-def render(html_path, scale=1.5, width=1300, max_css_h=7400):
+def render(html_path, out=None, scale=1.4, page_h=7600):
     from playwright.sync_api import sync_playwright
     from PIL import Image
-    title = os.path.splitext(os.path.basename(html_path))[0]
-    outdir = os.path.join(os.path.dirname(html_path) or '.', 'png')
-    os.makedirs(outdir, exist_ok=True)
-    base = os.path.join(outdir, title)
+    html_path = os.path.abspath(html_path)
+    base = out or os.path.splitext(html_path)[0]
     exe = next((b for b in BROWSERS if os.path.exists(b)), None)
     parts = []
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
-        page = b.new_page(viewport={'width': width, 'height': 1200},
+        page = b.new_page(viewport={'width': 1180, 'height': 1200},
                           device_scale_factor=scale)
-        page.goto('file:///' + os.path.abspath(html_path).replace('\\', '/'))
+        page.goto('file:///' + html_path.replace('\\', '/'))
         page.wait_for_timeout(600)
         total = int(page.evaluate('document.body.scrollHeight'))
-        if total <= max_css_h:
+        if total <= page_h:
             p = base + '.png'
             page.screenshot(path=p, full_page=True)
             parts = [p]
         else:
-            h = 7000
-            n = (total + h - 1) // h
+            n = (total + page_h - 1) // page_h
             for i in range(n):
                 p = '%s_p%d.png' % (base, i + 1)
                 page.screenshot(path=p, full_page=True,
-                                clip={'x': 0, 'y': i * h, 'width': width,
-                                      'height': min(h, total - i * h)})
+                                clip={'x': 0, 'y': i * page_h, 'width': 1180,
+                                      'height': min(page_h, total - i * page_h)})
                 parts.append(p)
         b.close()
     for p in parts:
         im = Image.open(p).convert('RGB')
-        im.quantize(colors=128, method=Image.MEDIANCUT).save(p, optimize=True)
-        print('-> %s  %s  (%.0f KB)' % (p, im.size, os.path.getsize(p) / 1024))
+        im.quantize(colors=200, method=Image.MEDIANCUT).save(p, optimize=True)
+        print('-> %s  %s  (%.0f KB)' % (os.path.relpath(p, ROOT), im.size,
+              os.path.getsize(p) / 1024))
+    if len(parts) > 1:
+        z = base + '_全%d页.zip' % len(parts)
+        with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as f:
+            for p in parts:
+                f.write(p, os.path.basename(p))
+        print('-> %s  (%.0f KB)' % (os.path.relpath(z, ROOT), os.path.getsize(z) / 1024))
+    return parts
 
 
 if __name__ == '__main__':
-    for a in sys.argv[1:]:
+    args = sys.argv[1:]
+    if not args:
+        raise SystemExit('用法: python tools/util/html2png.py <file.html>')
+    for a in args:
         if a.endswith('.html') and os.path.exists(a):
             render(a)
