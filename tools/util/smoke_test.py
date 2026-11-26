@@ -49,8 +49,10 @@ for p in ['chars/真值表.md', 'chars/真值表.png', 'chars/真值表验证.pn
 
 print('\n=== 新角色工具链（--help / 只读路径）===')
 run([PY, 'tools/util/add_character.py', '--help'], 'add_character --help')
-run([PY, 'tools/util/ref_search.py'], 'ref_search（无参：真跑一遍并回写 char_ext/<名>_ref.json，非只打用法）')
-run([PY, 'tools/util/panel_match.py'], 'panel_match 无参应报用法')
+# 注意：ref_search.py 是「名字+参考图写死在脚本里、一跑就执行」的一次性工具，
+# 无参调用 = 真跑一遍并回写 data/char_ext/<名>_ref.json（含 VLM 结果，非只打用法）
+# → 不放进冒烟，避免每次冒烟都改写数据文件。
+run([PY, 'tools/util/panel_match.py'], 'panel_match 无参（只编码画格，写 data/tmp/panel_emb_siglip.*）')
 
 print('\n=== 真值表内容复核 ===')
 t = json.load(io.open('data/truth_final.json', encoding='utf-8'))
