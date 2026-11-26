@@ -36,7 +36,11 @@ for line in io.open('data/heads.jsonl', encoding='utf-8'):
             continue
         boxmap[(pg, pn, i)] = b
         descmap[(pg, pn, i)] = hd.get('desc') or ''
-print('坐标条目 %d' % len(boxmap))
+        fn = (hd.get('file') or '').split('/')[-1].replace('.jpg', '').lstrip('p')
+        if fn:
+            boxmap[fn] = b                 # 按文件名匹配（heads_v4 用同一套编号）
+            descmap[fn] = hd.get('desc') or ''
+print('坐标条目 %d（含按文件名的键）' % len(boxmap))
 
 
 def identity_of(path):
@@ -94,8 +98,8 @@ for r in FIN:
             if not m or int(m.group(1)) != pg or int(m.group(2)) != pi:
                 continue
             idx = int(m.group(3))
-            b = boxmap.get((pg, pi, idx))
             path = 'chars/temp/heads_v4/' + f
+            b = boxmap.get(f.replace('.jpg', '')) or boxmap.get((pg, pi, idx))
             if not b:
                 stats['无坐标'] += 1
                 heads_here.append((None, path, None, None))
