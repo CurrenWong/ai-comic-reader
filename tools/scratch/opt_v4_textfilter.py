@@ -178,32 +178,32 @@ def embed(paths):
 keep = [x for x in items if not x['is_text']]
 Q = embed([x['file'] for x in keep])
 print('保留 %d 张参与身份判定' % len(keep))
+
+# 两边都用「质心」当原型（同一把尺子，避免簇心平均值天然占便宜）
+PROTO = []
+for c in CHARS:
+    v = H[lab_idx[lab_name == c]].mean(0)
+    PROTO.append(v / (np.linalg.norm(v) + 1e-9))
+PROTO = np.vstack(PROTO)                       # 5 × 768
+print('已知侧 5 个角色质心 + 簇心 %d 个' % len(CL))
+
 for x, q in zip(keep, Q):
-    # 已知侧：标准化
-    zk = {}
-    sims = H[lab_idx] @ q
-    for c in CHARS:
-        mask = (lab_name == c)
-        s = float(np.sort(sims[mask])[-3:].mean())
-        zk[c] = (s - mu[c]) / SIG_KNOWN
-    best_c = max(zk, key=zk.get)
-    z_c = zk[best_c]
-    # 簇侧：标准化（相对该簇成员分布）
-    cs = CL @ q
-    k = int(cs.argmax())
-    z_k = (float(cs[k]) - clus_mu.get(k, 0.0)) / SIG_CLUSTER
-    x['z_known'], x['z_cluster'] = round(z_c, 3), round(z_k, 3)
-    x['known_pick'], x['cluster_pick'] = best_c, k
-    # 决策：已知侧门限用留一扫描出的操作点 z≥0.30；簇只有在已知侧不过关时才赢
-    if z_c >= 0.30:
-        x['final'] = best_c
-        x['why'] = '已知 z=%.2f' % z_c
-    elif z_k > 0:
-        x['final'] = '未知簇%d' % k
-        x['why'] = '新角色 z=%.2f（已知侧仅 %.2f）' % (z_k, z_c)
+    sk = PROTO @ q                             # 5 个角色质心
+    sc = CL @ q                                # 40 个簇心
+    vals = np.concatenate([sk, sc])
+    z = (vals - vals.mean()) / (vals.std() + 1e-6)   # 本次查询内部相对标准化
+    order = np.argsort(-z)
+    best, second = int(order[0]), int(order[1])
+    z_b, z_s = float(z[best]), float(z[second])
+    margin = z_b - z_s
+    x['z_best'], x['z_margin'] = round(z_b, 2), round(margin, 2)
+    if margin < 0.35:
+        x['final'], x['why'] = '未知', '分不开 (Δz=%.2f)' % margin
+    elif best < len(CHARS):
+        x['final'], x['why'] = CHARS[best], '已知质心 z=%.2f Δ=%.2f' % (z_b, margin)
     else:
-        x['final'] = '未知'
-        x['why'] = '两侧都不像 z=%.2f/%.2f' % (z_c, z_k)
+        x['final'] = '未知簇%d' % (best - len(CHARS))
+        x['why'] = '新角色质心 z=%.2f Δ=%.2f' % (z_b, margin)
 
 cnt = Counter(x['final'] for x in keep)
 text_cnt = sum(1 for x in items if x['is_text'])
