@@ -30,7 +30,8 @@ from transformers import AutoProcessor, SiglipModel
 
 PAGES = [48, 236, 718, 875, 957]
 OUT = 'data/tmp/pilot5'
-REC = json.load(io.open('data/tmp/pilot5_heads_yolo.jsonl', encoding='utf-8'))
+REC = [json.loads(l) for l in io.open('data/tmp/pilot5_heads_yolo.jsonl',
+                                     encoding='utf-8') if l.strip()]
 rows = [json.loads(l) for l in io.open('data/panels.jsonl', encoding='utf-8') if l.strip()]
 pan = {}
 for r in rows:
@@ -145,11 +146,13 @@ for pg in PAGES:
         box = (int(x / 1000 * W), int(y / 1000 * Hp), int((x + w) / 1000 * W),
                int((y + h) / 1000 * Hp))
         crop = im.crop(box).convert('RGB')
+        S = 2
+        crop = crop.resize((crop.size[0] * S, crop.size[1] * S), Image.LANCZOS)
         d = ImageDraw.Draw(crop)
         for hd in heads:
             if hd['page'] != pg or hd['panel'] != p.get('id'):
                 continue
-            a, b2, c, dd = [float(v) / 3 for v in hd['bbox']]
+            a, b2, c, dd = [float(v) / 3 * S for v in hd['bbox']]
             col = COL.get(hd['final'], (120, 130, 145))
             d.rectangle([a, b2, c, dd], outline=col, width=3)
             tag = '%s %s' % (hd['final'], hd['z_known'])
