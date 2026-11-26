@@ -42,6 +42,14 @@ Xb = np.array([e[idx[h]] for h in heads])
 Xe = np.load('data/tmp/emb_eva02_r224.npy')
 ef = json.load(io.open('data/tmp/emb_eva02_r224.json', encoding='utf-8'))
 eidx = {k: i for i, k in enumerate(ef)}
+# 加固：头图库里有、但某个缓存里没有的（如新补切/新加入的头）→ 跳过而不是崩
+_miss = [h for h in heads if h not in idx or h not in eidx]
+if _miss:
+    print('⚠️ %d 个头图缺嵌入，已跳过：%s'
+          % (len(_miss), [os.path.basename(x) for x in _miss[:3]]))
+    heads = [h for h in heads if h in idx and h in eidx]
+    hidx = {os.path.basename(h): i for i, h in enumerate(heads)}
+    Xb = np.array([e[idx[h]] for h in heads])
 Xe = np.array([Xe[eidx[h]] for h in heads])
 norm = lambda A: A / (np.linalg.norm(A, axis=1, keepdims=True) + 1e-9)
 X = np.hstack([norm(Xb), norm(Xe)])
