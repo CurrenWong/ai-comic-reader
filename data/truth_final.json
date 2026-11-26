@@ -1,7 +1,7 @@
 {
  "built": "2026-11-25 23:13",
  "authoritative": true,
- "note": "唯一真值表（只用 heads_v4 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 / 明王 30 = 193。 | 2026-11-25 用户对无限候选检索(A/B 路)逐张判定已并入：清凝+3、老君+6、无限+27；B 路 0 张判定为非五人已记入 excluded_by_user。 | 2026-11-25 用户更正：0513_5_1.jpg 由「无限」改判「清凝」（p513 上两张头图分别属清凝与原无限）。 | 2026-11-25 用户按 p513 全页横向顺序判定并全部入表（1老君/2、4无限/3、5、6清凝）。",
+ "note": "唯一真值表（只用 heads_v4 + 4 张上传参考图）：清凝 83 / 老君 40 / 无限 18 / 玄离 22 / 明王 30 = 193。 | 2026-11-25 用户对无限候选检索(A/B 路)逐张判定已并入：清凝+3、老君+6、无限+27；B 路 0 张判定为非五人已记入 excluded_by_user。 | 2026-11-25 用户更正：0513_5_1.jpg 由「无限」改判「清凝」（p513 上两张头图分别属清凝与原无限）。 | 2026-11-25 用户按 p513 全页横向顺序判定并全部入表（1老君/2、4无限/3、5、6清凝）。 ｜ 2026-11-26 用户指认 p875：0875_4_1=清凝、0875_5_1=玄离",
  "person": {
   "清凝": {
    "files": [
@@ -92,7 +92,8 @@
     "chars/temp/heads_v4/0518_2_1.jpg",
     "chars/temp/heads_v4/0557_4_1.jpg",
     "chars/temp/heads_v4/0513_5_1.jpg",
-    "chars/temp/heads_v4/0513_4_2.jpg"
+    "chars/temp/heads_v4/0513_4_2.jpg",
+    "chars/temp/heads_v4/0875_4_1.jpg"
    ],
    "entries": [
     {
@@ -798,9 +799,15 @@
      "desc": "",
      "source": "用户标注(p513 全页横向顺序第5张，2026-11-25)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0875_4_1.jpg",
+     "page": 875,
+     "desc": "p875 格4 头（用户指认）",
+     "source": "用户指认(2026-11-26 解读流程 p875)"
     }
    ],
-   "n": 88,
+   "n": 89,
    "pages": [
     17,
     48,
@@ -874,10 +881,11 @@
     828,
     841,
     858,
+    875,
     891,
     945
    ],
-   "page_count": 74
+   "page_count": 75
   },
   "老君": {
    "files": [
@@ -1400,7 +1408,8 @@
     "chars/temp/heads_v4/0959_1_1.jpg",
     "chars/temp/heads_v4/0735_4_1.jpg",
     "chars/temp/heads_v4/0513_3_1.jpg",
-    "chars/temp/heads_v4/0513_4_1.jpg"
+    "chars/temp/heads_v4/0513_4_1.jpg",
+    "chars/temp/heads_v4/0513_5_1.jpg"
    ],
    "entries": [
     {
@@ -1770,9 +1779,17 @@
      "desc": "",
      "source": "用户标注(p513 全页横向顺序第4张，2026-11-25)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0513_5_1.jpg",
+     "person": "无限",
+     "page": 513,
+     "desc": "黑色中长发带蓝饰，蓝瞳，张嘴惊讶表情",
+     "source": "用户点名(heads_v4)",
+     "confirmed_panel": true
     }
    ],
-   "n": 46,
+   "n": 47,
    "pages": [
     220,
     228,
@@ -1838,7 +1855,8 @@
     "chars/temp/heads_v4/0917_5_2.jpg",
     "chars/temp/heads_v4/0933_7_1.jpg",
     "chars/temp/heads_v4/0942_6_1.jpg",
-    "chars/temp/heads_v4/0944_2_1.jpg"
+    "chars/temp/heads_v4/0944_2_1.jpg",
+    "chars/temp/heads_v4/0875_5_1.jpg"
    ],
    "entries": [
     {
@@ -2016,9 +2034,15 @@
      "desc": "深蓝短发，尖耳，浅灰瞳，戴红绳项链",
      "source": "用户确认(簇1153)",
      "confirmed_panel": true
+    },
+    {
+     "file": "chars/temp/heads_v4/0875_5_1.jpg",
+     "page": 875,
+     "desc": "大笑侧脸（用户指认=玄离；整页补切，格划分未覆盖该区域）",
+     "source": "用户指认(2026-11-26 解读流程 p875)"
     }
    ],
-   "n": 22,
+   "n": 23,
    "pages": [
     43,
     75,
@@ -2347,7 +2371,7 @@
    "page_count": 23
   }
  },
- "total": 233,
+ "total": 236,
  "dropped_no_v4": [
   {
    "file": "chars/heads/p0230_2_1.jpg",

@@ -267,25 +267,30 @@ for line in io.open('data/heads_v4.jsonl', encoding='utf-8'):
     for p in (pan_pages.get(r['page'], {}).get('panels') or []):
         if str(p.get('id')) == str(r['panel']) and p.get('bbox'):
             pbox = [float(v) for v in p['bbox']]
-    if not pbox:
-        continue
-    im0 = Image.open(idx[r['page']]['file'])
-    W0, H0 = im0.size
-    pw, ph = pbox[2] / 1000 * W0 * 3, pbox[3] / 1000 * H0 * 3      # 格图（×3）像素尺寸
+    pw = ph = None
+    if pbox:
+        im0 = Image.open(idx[r['page']]['file'])
+        W0, H0 = im0.size
+        pw, ph = pbox[2] / 1000 * W0 * 3, pbox[3] / 1000 * H0 * 3   # 格图（×3）像素尺寸
     for h in r['heads']:
-        bb = h.get('bbox_in_panel')
-        if bb:                                   # 新版 step06：已是格内 0-1000
-            nx0, ny0, nx1, ny1 = [float(v) for v in bb]
-        else:                                    # 旧版记录：×3 格图像素
-            bb = h.get('bbox_px') or h.get('bbox')
-            if not bb:
-                continue
-            nx0, ny0, nx1, ny1 = (float(bb[0]) / pw * 1000, float(bb[1]) / ph * 1000,
-                                  float(bb[2]) / pw * 1000, float(bb[3]) / ph * 1000)
-        gx0 = pbox[0] + nx0 / 1000 * pbox[2]
-        gy0 = pbox[1] + ny0 / 1000 * pbox[3]
-        gx1 = pbox[0] + nx1 / 1000 * pbox[2]
-        gy1 = pbox[1] + ny1 / 1000 * pbox[3]
+        bp = h.get('bbox_page')                  # 整页补切的头：页面归一化 [x,y,w,h]
+        if bp and not pbox:
+            gx0, gy0 = float(bp[0]), float(bp[1])
+            gx1, gy1 = gx0 + float(bp[2]), gy0 + float(bp[3])
+        elif pbox and (h.get('bbox_in_panel') or h.get('bbox_px') or h.get('bbox')):
+            bb = h.get('bbox_in_panel')
+            if bb:                               # 新版 step06：已是格内 0-1000
+                nx0, ny0, nx1, ny1 = [float(v) for v in bb]
+            else:                                # 旧版记录：×3 格图像素
+                bb = h.get('bbox_px') or h.get('bbox')
+                nx0, ny0, nx1, ny1 = (float(bb[0]) / pw * 1000, float(bb[1]) / ph * 1000,
+                                      float(bb[2]) / pw * 1000, float(bb[3]) / ph * 1000)
+            gx0 = pbox[0] + nx0 / 1000 * pbox[2]
+            gy0 = pbox[1] + ny0 / 1000 * pbox[3]
+            gx1 = pbox[0] + nx1 / 1000 * pbox[2]
+            gy1 = pbox[1] + ny1 / 1000 * pbox[3]
+        else:
+            continue
         ch = ident.get(h['file'])
         src = 'truth' if ch else None
         sc0 = None
