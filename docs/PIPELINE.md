@@ -8,9 +8,19 @@ EPUB
  ├─ step01_unpack        → pages/ + data/index.json            拆包、按卷/章/页重排
  ├─ step02_ocr           → data/ocr.jsonl                      逐页 OCR（本地 CPU）
  ├─ step03_page_vlm      → data/pages.vlm.jsonl                逐页视觉结构化（格/人物/动作）
- ├─ step06_heads         → data/heads.jsonl + chars/heads/     单格切人头（3× 放大后问头）
- │                          ⚠️ 现在的头图库是 `chars/temp/heads_v4/`（3414 张，用
- │                          `--heads-dir chars/temp/heads_v4` 跑）；`chars/heads/` 已废弃
+ ├─ step06_heads         → data/heads.jsonl + chars/heads/     ★单格切人头（专用检测模型）
+ │                          = 格图 ×3 放大 → YOLO `models/head_v20s_model.onnx` 检测
+ │                            → 规则过滤（边长/宽高比/面积）→ 多候选格交 VLM 复核
+ │                              （剔非头 + 写外貌描述；单候选免校验；没提到的候选丢弃）
+ │                          ⚠️ 权威头图库 `chars/temp/heads_v4/`（3414 张）**就是这条管线切的**
+ │                             （逐格记录 `data/tmp/heads_full.jsonl`，4274 格 / 3387 头）。
+ │                             **禁止**再用 VLM 直切：5 页实测 VLM 直切 81~97 框 vs 正确 33~35 头，
+ │                             且混入气泡/整格。历史实现见提交 0da1d6f 的 heads_yolo_verify.py
+ ├─ step06b_head_identity → data/head_identity.jsonl            给头判身份（SigLIP top3 均值）
+ │                          统计量 = 该类锚点 top3 余弦均值（留一）；门限 τ=0.90
+ │                          → 229 条留一：判对 89.5% / 精度 97.1% / 串角色 2.6%
+ │                          簇只在已知侧不过关时**兜底**；禁用质心/簇心竞争（召回会掉到 50%）
+ │                          锚点 = data/truth_final.json（唯一权威）；嵌入缓存增量维护
  ├─ step04_bubbles       → data/panels.jsonl                   气泡聚类、挂到格上（内部调用 step05 名字校验）
  │                          step05_name_guard：人名与发色锚点冲突时降级，被 step04 调用
  ├─ step07_head_clusters → data/person_clusters.json           全库人头聚类（发色+发型+直方图）
@@ -42,6 +52,19 @@ EPUB
 
 ```bash
 python tools/pipeline/run_all.py --vol 2 --upto 28 --workers 3
+```
+
+```bash
+# 切头（专用检测模型；全库权威库 = chars/temp/heads_v4）
+python tools/pipeline/step06_heads.py --heads-dir chars/temp/heads_v4 \
+       --out data/tmp/heads_full.jsonl --workers 4
+# 只重跑几页（不覆盖权威库）
+python tools/pipeline/step06_heads.py --pages 48,236,718,875,957 --workers 4 \
+       --heads-dir chars/temp/pilot_heads --out data/tmp/pilot_heads.jsonl
+
+# 判身份（SigLIP top3 均值，τ=0.90；跑完会打自检：留一判对率/精度）
+python tools/pipeline/step06b_head_identity.py
+python tools/pipeline/step06b_head_identity.py --tau 0.93      # 更保守（精度 99.4%）
 ```
 
 会对该卷每页依次做 OCR + 视觉结构化，然后逐章做后处理与摘要。
@@ -101,7 +124,8 @@ step04 → step14 → step15 → step16 → step08 → step11 → step12 → ste
 | step01 | `pages/` + `index.json` | 秒级 |
 | step02 | `ocr.jsonl` | 本地 CPU 5.5 s/页，全书约 94 分钟 |
 | step03 | `pages.vlm.jsonl` | 1 次/页，约 2.7k in / 1.3k out |
-| step06 | `heads.jsonl` + 裁图 | 1 次/格 ≈ 4 次/页 |
+| step06 | `heads.jsonl` + 裁图 | **0（检测是本地 ONNX）**，仅多候选格 1 次 VLM（单候选免校验） |
+| step06b | `head_identity.jsonl` | 0（本地 embedding + 最近邻；首次跑要编码头图） |
 | step04 | `panels.jsonl` | 毫秒级（纯算法） |
 | step07/08/09 | `person_clusters` / `clusters` / `casts2` | 本地计算 + 少量调用 |
 | step10 | `rule_<名>.json` | 0（纯文本匹配） |

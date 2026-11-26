@@ -33,7 +33,7 @@
 | `tools/pipeline/` | `step01…step20` + `run_all.py` + `vlm.py` + `coords.py`（23 个） | 主干管线，编号即顺序 | ✅ |
 | `tools/util/` | **当前在用**脚本（逐个说明见第二节；数量以目录为准，不硬写） | 真值表 / 嵌入 / 新角色 / 命名线索 / 交付渲染 | ✅ |
 | `tools/scratch/` | 264 个被取代或一次性的脚本（含 `probe/`） | **历史归档，不再维护、不要引用** | ✅ |
-| `models/` | ~~`yunet.onnx`、`yolov8n-face.onnx`、`head_v20s*`、`lbpcascade_animeface.xml`~~ | 旧/备用的人头检测器。**当前切头走 VLM**（`step06_heads.py`），无在用脚本引用 → 2026-11-25 已移入 `_trash/2026-11-25/models/`（可恢复） | ❌ |
+| `models/` | `head_v20s_model.onnx`（+labels/type/threshold）、`yolov8n-face.onnx`、`yunet.onnx`、`lbpcascade_animeface.xml` | **切头用的专用检测模型**。`head_v20s_model.onnx` 是正式管线 `step06_heads.py` 的检测内核 → **必须保留**（2026-11-26 从 `_trash` 恢复）；其余为实验备份 | ✅ |
 | `plan/` | ~~`plan.html` + `png/*` + `AI漫画解读方案_16页.zip`~~ | 最初的 16 页方案（历史交付物）→ 2026-11-25 已移入 `_trash/2026-11-25/plan/`（可恢复） | ❌ |
 | `chars/` | 见第三节 | 人物图像库与交付图 | 多数 ❌ |
 | `data/` | 见第四节 | 数据层 | 部分 |
@@ -125,8 +125,12 @@
 
 ### 4.2 管线产物（step01–20）
 `index.json`（页索引）、`ocr.jsonl`（逐页 OCR）、`pages.vlm.jsonl`（逐页视觉结构化）、
-`panels.jsonl`（**主记录**：格+气泡+人物+姓名）、`heads.jsonl`（⚠️ **只覆盖 298 页**，
-最大页 803；全量请用 `chars/temp/heads_v4/` 的**文件名**解析 `PAGE_PANEL_HEAD`）、
+`panels.jsonl`（**主记录**：格+气泡+人物+姓名）、
+`heads.jsonl`（step06 产物；⚠️ 现存的这份**只覆盖 298 页**，是老版 VLM 直切残留。
+全量权威头图库 = `chars/temp/heads_v4/`（3414 张），逐格记录 = `data/tmp/heads_full.jsonl`
+（4274 格 / 3387 头）——两者都由**新版 `step06_heads.py`（YOLO head_v20s + 规则 + VLM 复核）**
+产出，见 `docs/PIPELINE.md`）、
+`head_identity.jsonl`（step06b：每头 → 角色/分数/簇，锚点=真值表）、
 `head_names.json`、`casts2.json`、`person_graph3.json`、`clusters.json`、`clusters/`、
 `rule_<名>.json`、`named_<名>.json`、`head_bbox.json`、`data/chars/`、`data/samples/`。
 

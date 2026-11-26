@@ -14,7 +14,7 @@ os.chdir(r'D:\Project\AI_comic_reader')
 print('=== ① 语法检查（改动过的脚本）===')
 for p in ['tools/util/make_truth_final.py', 'tools/util/render_truth_md.py',
           'tools/util/render_truth_final.py', 'tools/util/verify_siglip.py',
-          'tools/util/cluster_stats.py']:
+          'tools/scratch/cluster_stats.py']:
     try:
         py_compile.compile(p, doraise=True)
         print('  ok   %s' % p)
