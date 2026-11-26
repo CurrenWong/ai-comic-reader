@@ -7,27 +7,6 @@
 - `docs/FINDINGS.md` —— 踩过的坑（**动手前必读**）
 - `docs/CLEANUP.md` —— 整理记录：什么被移走、移到哪、怎么回滚
 
-## 切头（heads_v4）的正确定义 —— 别再用 VLM 直切
-
-`chars/temp/heads_v4/` 由 **`tools/util/heads_yolo_verify.py`** 产出（提交 0da1d6f），管线是：
-
-1. 格来源 = `data/panels.jsonl`，格图 **×3 LANCZOS** 放大
-2. **YOLO 专用头检测模型** `models/head_v20s_model.onnx`（onnxruntime，letterbox 640，大图 640 窗口
-tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
-3. 规则过滤：边长 ≥14、宽高比 ≤2.2、面积占比 ≤0.5、裁剪 ≥12px
-4. **单候选且 score ≥0.5 → 跳过 VLM**（单候选免校验）
-5. 多候选 → VLM 看【图1 整格 + 图2 候选编号网格图】，剔除非头 + 写外貌描述；
-   **VLM 没提到的候选直接丢弃**
-6. 输出 `chars/temp/heads_v4/{页:04d}_{格}_{i}.jpg`（**无 p 前缀**）+ 逐格记录 `data/tmp/heads_full.jsonl`
-
-⚠️ `tools/pipeline/step06_heads.py` 写的是 `data/heads.jsonl` + `chars/heads/p####_...jpg`，
-只覆盖 298 页，是**旧版残留，不是 heads_v4 的来源**。用 VLM 直接在格图/整页上切头会把框数放大
-2～3 倍（5 页实测：VLM 直切 81～97 框 vs 正确 33～35 头）并混入文字框——**不要这么做**。
-
-复现（不覆盖正式目录）：
-`python tools/util/heads_yolo_verify.py --pages 48,236,718,875,957 --workers 4 --outdir chars/temp/pilot5_yolo --out data/tmp/pilot5_heads_yolo.jsonl`
-（`--outdir` / 逗号页列表为本轮新增，默认行为不变）
-
 ## 约定
 
 - **主线只有一条**：`tools/pipeline/stepNN_*.py`，编号即顺序，`run_all.py` 串起来。
@@ -42,27 +21,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 ```
-
-## 切头（heads_v4）的正确定义 —— 别再用 VLM 直切
-
-`chars/temp/heads_v4/` 由 **`tools/util/heads_yolo_verify.py`** 产出（提交 0da1d6f），管线是：
-
-1. 格来源 = `data/panels.jsonl`，格图 **×3 LANCZOS** 放大
-2. **YOLO 专用头检测模型** `models/head_v20s_model.onnx`（onnxruntime，letterbox 640，大图 640 窗口
-tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
-3. 规则过滤：边长 ≥14、宽高比 ≤2.2、面积占比 ≤0.5、裁剪 ≥12px
-4. **单候选且 score ≥0.5 → 跳过 VLM**（单候选免校验）
-5. 多候选 → VLM 看【图1 整格 + 图2 候选编号网格图】，剔除非头 + 写外貌描述；
-   **VLM 没提到的候选直接丢弃**
-6. 输出 `chars/temp/heads_v4/{页:04d}_{格}_{i}.jpg`（**无 p 前缀**）+ 逐格记录 `data/tmp/heads_full.jsonl`
-
-⚠️ `tools/pipeline/step06_heads.py` 写的是 `data/heads.jsonl` + `chars/heads/p####_...jpg`，
-只覆盖 298 页，是**旧版残留，不是 heads_v4 的来源**。用 VLM 直接在格图/整页上切头会把框数放大
-2～3 倍（5 页实测：VLM 直切 81～97 框 vs 正确 33～35 头）并混入文字框——**不要这么做**。
-
-复现（不覆盖正式目录）：
-`python tools/util/heads_yolo_verify.py --pages 48,236,718,875,957 --workers 4 --outdir chars/temp/pilot5_yolo --out data/tmp/pilot5_heads_yolo.jsonl`
-（`--outdir` / 逗号页列表为本轮新增，默认行为不变）
 
 ## 目录与产物（2026-11-25 整理后，详见 docs/REPO.md 与 docs/CLEANUP.md）
 
@@ -103,6 +61,7 @@ tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
 `python tools/util/heads_yolo_verify.py --pages 48,236,718,875,957 --workers 4 --outdir chars/temp/pilot5_yolo --out data/tmp/pilot5_heads_yolo.jsonl`
 （`--outdir` / 逗号页列表为本轮新增，默认行为不变）
 
+
 ## 唯一真值表
 
 - **`data/truth_final.json` 是唯一权威真值表**。**条数以文件内 `total`/`note` 为准，
@@ -130,80 +89,17 @@ tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
   已知踩过坑并已修：`make_truth_final.py`（加 `--force` 护栏）、`verify_siglip.py`、
   `cluster_stats.py`（`total` 改动态求和）、`render_*.py`、`add_character.py`（改动态读取）。
 
-## 切头（heads_v4）的正确定义 —— 别再用 VLM 直切
-
-`chars/temp/heads_v4/` 由 **`tools/util/heads_yolo_verify.py`** 产出（提交 0da1d6f），管线是：
-
-1. 格来源 = `data/panels.jsonl`，格图 **×3 LANCZOS** 放大
-2. **YOLO 专用头检测模型** `models/head_v20s_model.onnx`（onnxruntime，letterbox 640，大图 640 窗口
-tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
-3. 规则过滤：边长 ≥14、宽高比 ≤2.2、面积占比 ≤0.5、裁剪 ≥12px
-4. **单候选且 score ≥0.5 → 跳过 VLM**（单候选免校验）
-5. 多候选 → VLM 看【图1 整格 + 图2 候选编号网格图】，剔除非头 + 写外貌描述；
-   **VLM 没提到的候选直接丢弃**
-6. 输出 `chars/temp/heads_v4/{页:04d}_{格}_{i}.jpg`（**无 p 前缀**）+ 逐格记录 `data/tmp/heads_full.jsonl`
-
-⚠️ `tools/pipeline/step06_heads.py` 写的是 `data/heads.jsonl` + `chars/heads/p####_...jpg`，
-只覆盖 298 页，是**旧版残留，不是 heads_v4 的来源**。用 VLM 直接在格图/整页上切头会把框数放大
-2～3 倍（5 页实测：VLM 直切 81～97 框 vs 正确 33～35 头）并混入文字框——**不要这么做**。
-
-复现（不覆盖正式目录）：
-`python tools/util/heads_yolo_verify.py --pages 48,236,718,875,957 --workers 4 --outdir chars/temp/pilot5_yolo --out data/tmp/pilot5_heads_yolo.jsonl`
-（`--outdir` / 逗号页列表为本轮新增，默认行为不变）
-
 ## 数据
 
 - 人工确认过的名字只写 `data/user_names.json`，不要改 `head_names.json`（那是机器推断）。
 - `panels.jsonl` 是主记录，但凡是 `step04` 之后新增的字段，重跑 `step04` 会被清空。
 - 生成物（`pages/`、`chars/`、`chapters/`、`ocr.jsonl` 等）不进 git。
 
-## 切头（heads_v4）的正确定义 —— 别再用 VLM 直切
-
-`chars/temp/heads_v4/` 由 **`tools/util/heads_yolo_verify.py`** 产出（提交 0da1d6f），管线是：
-
-1. 格来源 = `data/panels.jsonl`，格图 **×3 LANCZOS** 放大
-2. **YOLO 专用头检测模型** `models/head_v20s_model.onnx`（onnxruntime，letterbox 640，大图 640 窗口
-tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
-3. 规则过滤：边长 ≥14、宽高比 ≤2.2、面积占比 ≤0.5、裁剪 ≥12px
-4. **单候选且 score ≥0.5 → 跳过 VLM**（单候选免校验）
-5. 多候选 → VLM 看【图1 整格 + 图2 候选编号网格图】，剔除非头 + 写外貌描述；
-   **VLM 没提到的候选直接丢弃**
-6. 输出 `chars/temp/heads_v4/{页:04d}_{格}_{i}.jpg`（**无 p 前缀**）+ 逐格记录 `data/tmp/heads_full.jsonl`
-
-⚠️ `tools/pipeline/step06_heads.py` 写的是 `data/heads.jsonl` + `chars/heads/p####_...jpg`，
-只覆盖 298 页，是**旧版残留，不是 heads_v4 的来源**。用 VLM 直接在格图/整页上切头会把框数放大
-2～3 倍（5 页实测：VLM 直切 81～97 框 vs 正确 33～35 头）并混入文字框——**不要这么做**。
-
-复现（不覆盖正式目录）：
-`python tools/util/heads_yolo_verify.py --pages 48,236,718,875,957 --workers 4 --outdir chars/temp/pilot5_yolo --out data/tmp/pilot5_heads_yolo.jsonl`
-（`--outdir` / 逗号页列表为本轮新增，默认行为不变）
-
 ## 别动
 
 - `data/user_names.json`（人工结论，没有备份就没了）
 - `src/`（原书 `book.epub`）、`pages/`（原始素材）
 - `data/anchors.jsonl` 里手写的那几行
-
-## 切头（heads_v4）的正确定义 —— 别再用 VLM 直切
-
-`chars/temp/heads_v4/` 由 **`tools/util/heads_yolo_verify.py`** 产出（提交 0da1d6f），管线是：
-
-1. 格来源 = `data/panels.jsonl`，格图 **×3 LANCZOS** 放大
-2. **YOLO 专用头检测模型** `models/head_v20s_model.onnx`（onnxruntime，letterbox 640，大图 640 窗口
-tiled 检测 + NMS，conf=0.25）——**这是检测器，不是 VLM**
-3. 规则过滤：边长 ≥14、宽高比 ≤2.2、面积占比 ≤0.5、裁剪 ≥12px
-4. **单候选且 score ≥0.5 → 跳过 VLM**（单候选免校验）
-5. 多候选 → VLM 看【图1 整格 + 图2 候选编号网格图】，剔除非头 + 写外貌描述；
-   **VLM 没提到的候选直接丢弃**
-6. 输出 `chars/temp/heads_v4/{页:04d}_{格}_{i}.jpg`（**无 p 前缀**）+ 逐格记录 `data/tmp/heads_full.jsonl`
-
-⚠️ `tools/pipeline/step06_heads.py` 写的是 `data/heads.jsonl` + `chars/heads/p####_...jpg`，
-只覆盖 298 页，是**旧版残留，不是 heads_v4 的来源**。用 VLM 直接在格图/整页上切头会把框数放大
-2～3 倍（5 页实测：VLM 直切 81～97 框 vs 正确 33～35 头）并混入文字框——**不要这么做**。
-
-复现（不覆盖正式目录）：
-`python tools/util/heads_yolo_verify.py --pages 48,236,718,875,957 --workers 4 --outdir chars/temp/pilot5_yolo --out data/tmp/pilot5_heads_yolo.jsonl`
-（`--outdir` / 逗号页列表为本轮新增，默认行为不变）
 
 ## 交付偏好：报告发 PNG，不发 md（2026-11-23 用户要求）
 
