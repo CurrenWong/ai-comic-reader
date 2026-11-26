@@ -25,7 +25,7 @@ rows.append('<tr class="sum"><td>合计</td><td>%d</td><td><b>%d（%.1f%%）</b>
 rows.append('</table>')
 
 thr_rows = ['<table><tr><th>角色</th>%s</tr>' % ''.join('<th>%s</th>' % c for c in CH),
-            '<tr><td>白化集成 z 门限（FPR=5%）</td>%s</tr>'
+            '<tr><td>白化集成 z 门限（FPR=5%%）</td>%s</tr>'
             % ''.join('<td><b>%.2f</b></td>' % THR[c] for c in CH), '</table>']
 
 hard = [('0875_4_1.jpg', '清凝', '老君 0.897 ✗', '清凝 +2.15 ✓', 'ok'),
