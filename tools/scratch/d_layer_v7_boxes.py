@@ -43,9 +43,9 @@ for line in io.open('data/heads.jsonl', encoding='utf-8'):
 print('坐标条目 %d（含按文件名的键）' % len(boxmap))
 
 # 第二坐标源：heads_full.jsonl（heads_v4 很可能出自这一批）
-if os.path.exists('data/heads_full.jsonl'):
+if os.path.exists('data/tmp/heads_full.jsonl'):
     add = 0
-    for line in io.open('data/heads_full.jsonl', encoding='utf-8'):
+    for line in io.open('data/tmp/heads_full.jsonl', encoding='utf-8'):
         r = json.loads(line)
         pg2, pn2 = r.get('page'), r.get('panel')
         for hd in r.get('heads') or []:
