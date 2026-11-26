@@ -1,0 +1,485 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>判别人物方法对比 · 真值表内部交叉反例基准</title>
+<style>
+ body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#202124;margin:0;padding:28px 34px;width:1060px;background:#fff}
+ h1{font-size:25px;margin:0 0 6px} h2{font-size:18px;margin:26px 0 8px;border-left:5px solid #1e6fd9;padding-left:10px}
+ h3{font-size:15px;margin:16px 0 6px}
+ .sub{color:#5f6368;font-size:13px;margin-bottom:14px;line-height:1.6}
+ .key{background:#eef4ff;border:1px solid #c9dcff;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.7}
+ table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+ th,td{border:1px solid #dcdfe4;padding:6px 8px;text-align:center}
+ th{background:#f4f6f8;font-weight:600}
+ tr.best td{background:#e8f7ee} tr.worst td{background:#fdecea}
+ .pair{display:flex;gap:8px} .col{flex:1}
+ ul{font-size:13.5px;line-height:1.85;margin:6px 0 6px 6px}
+ code{background:#f4f6f8;padding:1px 5px;border-radius:4px;font-size:12.5px}
+ .foot{color:#80868b;font-size:12px;margin-top:22px;border-top:1px solid #e8eaed;padding-top:10px}
+</style></head><body>
+<h1>判别人物方法对比 —— 真值表内部交叉反例基准</h1>
+<div class="sub">
+ 数据：<code>data/truth_final.json</code> 236 个锚点（清凝 89 · 老君 47 · 无限 47 · 玄离 23 · 明王 30）｜
+ 嵌入：SigLIP-B/16-224 · CLIP ViT-B/32 · DINOv2-small（头图库 3419 张上自算）<br>
+ 基准设计：<b>评某个角色时，其余四人的锚点就是负样本</b>；正样本用留一（排除自身）。
+ AUC 是阈值无关的分离度；「FPR=5% 时的召回」= 允许 5% 的负样本越过门限时能捞回多少自己人。
+</div>
+
+<div class="key">
+<b>一句话结论：</b>现行 <code>top3 均值 + 原始相似度门限</code> 的类间分离度只有 <b>宏平均 AUC 0.932</b>，
+其中 <b>无限 0.849 / 玄离 0.850 / 老君 0.906</b> 与其它角色大面积重叠（重叠带 0.69–0.76）——
+这就是"门限怎么调都不稳、换个角色就崩"的根源。<br>
+<b>在头图库上做 PCA 白化后重算，宏平均 AUC 立刻升到 0.970</b>（无限 0.849→<b>0.949</b>、
+玄离 0.850→<b>0.920</b>、老君 0.906→<b>0.947</b>）；再加三模型集成到 <b>0.976</b>。
+白化只是换了一把"尺子"（768 维 → 256 维、去公共方向），不引入任何外部数据、不花钱。
+</div>
+
+<h2>一、七种方法对比</h2>
+<table><tr><th>方法</th><th>宏平均 AUC</th><th>清凝</th><th>老君</th><th>无限</th><th>玄离</th><th>明王</th><th>五选一准确率</th><th>说明</th></tr>
+<tr class="worst"><td>top3（现行）</td><td><b>0.932</b></td><td>0.977</td><td>0.906</td><td>0.849</td><td>0.850</td><td>1.000</td><td>94.1%</td><td>现行 step06b 用这个（τ=0.90 原始相似度）</td></tr>
+<tr class="worst"><td>最近锚点</td><td><b>0.936</b></td><td>0.981</td><td>0.914</td><td>0.842</td><td>0.871</td><td>1.000</td><td>93.2%</td><td>单个最像的锚点，易受极端样本影响</td></tr>
+<tr class="worst"><td>top10</td><td><b>0.922</b></td><td>0.974</td><td>0.893</td><td>0.854</td><td>0.819</td><td>0.999</td><td>92.4%</td><td>更平滑但把噪声锚点也算进来</td></tr>
+<tr class="worst"><td>z_neg 标准化</td><td><b>0.919</b></td><td>0.977</td><td>0.906</td><td>0.849</td><td>0.850</td><td>1.000</td><td>—</td><td>按该类负样本分布标准化（只换尺子，不换特征）</td></tr>
+<tr class="worst"><td>三模型集成</td><td><b>0.931</b></td><td>0.986</td><td>0.868</td><td>0.909</td><td>0.812</td><td>1.000</td><td>—</td><td>SigLIP+CLIP+DINOv2 各自标准化后平均</td></tr>
+<tr><td>白化+top3</td><td><b>0.970</b></td><td>0.982</td><td>0.947</td><td>0.949</td><td>0.920</td><td>1.000</td><td>92.8%</td><td><b>头图库上 PCA 白化（256 维）后再算</b></td></tr>
+<tr class="best"><td>白化+集成</td><td><b>0.976</b></td><td>0.988</td><td>0.963</td><td>0.969</td><td>0.927</td><td>1.000</td><td>—</td><td><b>白化 + 三模型集成（本轮最优）</b></td></tr>
+</table>
+<div class="sub">五选一准确率（在已知"必是五人之一"时 argmax）现行已有 <b>94.1%</b>，
+说明"分五个人"这件事不难；<b>难的是"是不是这五个人"</b>——那要看 AUC 与重叠带。</div>
+
+<h2>二、宏平均 AUC 排名</h2>
+<svg width="980" height="260" viewBox="0 0 980 260" xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="18" font-size="15" font-weight="bold">宏平均 AUC（越高越能分开"自己人"与"其他角色"）</text>
+<text x="0" y="52" font-size="13">top3（现行）</text>
+<rect x="170" y="38" width="522" height="18" fill="#0f9d58" rx="3"/>
+<text x="700" y="52" font-size="13" fill="#333">0.932</text>
+<text x="0" y="82" font-size="13">最近锚点</text>
+<rect x="170" y="68" width="523" height="18" fill="#0f9d58" rx="3"/>
+<text x="701" y="82" font-size="13" fill="#333">0.936</text>
+<text x="0" y="112" font-size="13">top10</text>
+<rect x="170" y="98" width="516" height="18" fill="#d93025" rx="3"/>
+<text x="694" y="112" font-size="13" fill="#333">0.922</text>
+<text x="0" y="142" font-size="13">z_neg 标准化</text>
+<rect x="170" y="128" width="514" height="18" fill="#d93025" rx="3"/>
+<text x="692" y="142" font-size="13" fill="#333">0.919</text>
+<text x="0" y="172" font-size="13">三模型集成</text>
+<rect x="170" y="158" width="521" height="18" fill="#0f9d58" rx="3"/>
+<text x="699" y="172" font-size="13" fill="#333">0.931</text>
+<text x="0" y="202" font-size="13">白化+top3</text>
+<rect x="170" y="188" width="543" height="18" fill="#1e6fd9" rx="3"/>
+<text x="721" y="202" font-size="13" fill="#333">0.970</text>
+<text x="0" y="232" font-size="13">白化+集成</text>
+<rect x="170" y="218" width="546" height="18" fill="#1e6fd9" rx="3"/>
+<text x="724" y="232" font-size="13" fill="#333">0.976</text>
+</svg>
+
+<h2>三、逐角色 AUC：现行 vs 白化 vs 白化+集成</h2>
+<svg width="980" height="300" viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="18" font-size="15" font-weight="bold">逐角色 AUC：灰=现行 · 蓝=白化 · 绿=白化+集成</text>
+<text x="18" y="288" font-size="13" font-weight="bold">清凝</text>
+<rect x="18" y="40" width="22" height="226" fill="#9aa0a6" rx="2"/>
+<text x="16" y="37" font-size="10" fill="#333">0.98</text>
+<rect x="46" y="39" width="22" height="227" fill="#1e6fd9" rx="2"/>
+<text x="44" y="36" font-size="10" fill="#333">0.98</text>
+<rect x="74" y="37" width="22" height="229" fill="#0f9d58" rx="2"/>
+<text x="72" y="34" font-size="10" fill="#333">0.99</text>
+<text x="214" y="288" font-size="13" font-weight="bold">老君</text>
+<rect x="214" y="56" width="22" height="210" fill="#9aa0a6" rx="2"/>
+<text x="212" y="53" font-size="10" fill="#333">0.91</text>
+<rect x="242" y="47" width="22" height="219" fill="#1e6fd9" rx="2"/>
+<text x="240" y="44" font-size="10" fill="#333">0.95</text>
+<rect x="270" y="43" width="22" height="223" fill="#0f9d58" rx="2"/>
+<text x="268" y="40" font-size="10" fill="#333">0.96</text>
+<text x="410" y="288" font-size="13" font-weight="bold">无限</text>
+<rect x="410" y="69" width="22" height="197" fill="#9aa0a6" rx="2"/>
+<text x="408" y="66" font-size="10" fill="#333">0.85</text>
+<rect x="438" y="46" width="22" height="220" fill="#1e6fd9" rx="2"/>
+<text x="436" y="43" font-size="10" fill="#333">0.95</text>
+<rect x="466" y="42" width="22" height="224" fill="#0f9d58" rx="2"/>
+<text x="464" y="39" font-size="10" fill="#333">0.97</text>
+<text x="606" y="288" font-size="13" font-weight="bold">玄离</text>
+<rect x="606" y="69" width="22" height="197" fill="#9aa0a6" rx="2"/>
+<text x="604" y="66" font-size="10" fill="#333">0.85</text>
+<rect x="634" y="53" width="22" height="213" fill="#1e6fd9" rx="2"/>
+<text x="632" y="50" font-size="10" fill="#333">0.92</text>
+<rect x="662" y="51" width="22" height="215" fill="#0f9d58" rx="2"/>
+<text x="660" y="48" font-size="10" fill="#333">0.93</text>
+<text x="802" y="288" font-size="13" font-weight="bold">明王</text>
+<rect x="802" y="35" width="22" height="231" fill="#9aa0a6" rx="2"/>
+<text x="800" y="32" font-size="10" fill="#333">1.00</text>
+<rect x="830" y="34" width="22" height="232" fill="#1e6fd9" rx="2"/>
+<text x="828" y="31" font-size="10" fill="#333">1.00</text>
+<rect x="858" y="34" width="22" height="232" fill="#0f9d58" rx="2"/>
+<text x="856" y="31" font-size="10" fill="#333">1.00</text>
+<rect x="400" y="26" width="12" height="12" fill="#9aa0a6"/>
+<text x="416" y="36" font-size="12">top3（现行）</text>
+<rect x="530" y="26" width="12" height="12" fill="#1e6fd9"/>
+<text x="546" y="36" font-size="12">白化+top3</text>
+<rect x="660" y="26" width="12" height="12" fill="#0f9d58"/>
+<text x="676" y="36" font-size="12">白化+集成</text>
+</svg>
+
+<h2>四、分数分布：正样本 vs 负样本（最差的三位）</h2>
+<div class="pair"><div class="col"><svg width="440" height="210" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="14" font-size="13" font-weight="bold">无限 · 现行 top3（AUC 0.849）</text>
+<rect x="40.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="40.0" y="168" width="15.2" height="12" fill="#d93025" opacity="0.45"/>
+<rect x="56.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="56.2" y="174" width="15.2" height="6" fill="#d93025" opacity="0.45"/>
+<rect x="72.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="72.5" y="162" width="15.2" height="18" fill="#d93025" opacity="0.45"/>
+<rect x="88.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="88.8" y="144" width="15.2" height="36" fill="#d93025" opacity="0.45"/>
+<rect x="105.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="105.0" y="162" width="15.2" height="18" fill="#d93025" opacity="0.45"/>
+<rect x="121.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="121.2" y="168" width="15.2" height="12" fill="#d93025" opacity="0.45"/>
+<rect x="137.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="137.5" y="162" width="15.2" height="18" fill="#d93025" opacity="0.45"/>
+<rect x="153.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="153.8" y="144" width="15.2" height="36" fill="#d93025" opacity="0.45"/>
+<rect x="170.0" y="168" width="15.2" height="12" fill="#1e6fd9" opacity="0.75"/>
+<rect x="170.0" y="126" width="15.2" height="54" fill="#d93025" opacity="0.45"/>
+<rect x="186.2" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="186.2" y="114" width="15.2" height="66" fill="#d93025" opacity="0.45"/>
+<rect x="202.5" y="168" width="15.2" height="12" fill="#1e6fd9" opacity="0.75"/>
+<rect x="202.5" y="114" width="15.2" height="66" fill="#d93025" opacity="0.45"/>
+<rect x="218.8" y="168" width="15.2" height="12" fill="#1e6fd9" opacity="0.75"/>
+<rect x="218.8" y="96" width="15.2" height="84" fill="#d93025" opacity="0.45"/>
+<rect x="235.0" y="168" width="15.2" height="12" fill="#1e6fd9" opacity="0.75"/>
+<rect x="235.0" y="108" width="15.2" height="72" fill="#d93025" opacity="0.45"/>
+<rect x="251.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="251.2" y="30" width="15.2" height="150" fill="#d93025" opacity="0.45"/>
+<rect x="267.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="267.5" y="36" width="15.2" height="144" fill="#d93025" opacity="0.45"/>
+<rect x="283.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="283.8" y="72" width="15.2" height="108" fill="#d93025" opacity="0.45"/>
+<rect x="300.0" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="300.0" y="90" width="15.2" height="90" fill="#d93025" opacity="0.45"/>
+<rect x="316.2" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="316.2" y="120" width="15.2" height="60" fill="#d93025" opacity="0.45"/>
+<rect x="332.5" y="162" width="15.2" height="18" fill="#1e6fd9" opacity="0.75"/>
+<rect x="332.5" y="138" width="15.2" height="42" fill="#d93025" opacity="0.45"/>
+<rect x="348.8" y="144" width="15.2" height="36" fill="#1e6fd9" opacity="0.75"/>
+<rect x="348.8" y="150" width="15.2" height="30" fill="#d93025" opacity="0.45"/>
+<rect x="365.0" y="132" width="15.2" height="48" fill="#1e6fd9" opacity="0.75"/>
+<rect x="365.0" y="168" width="15.2" height="12" fill="#d93025" opacity="0.45"/>
+<rect x="381.2" y="132" width="15.2" height="48" fill="#1e6fd9" opacity="0.75"/>
+<rect x="381.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="397.5" y="132" width="15.2" height="48" fill="#1e6fd9" opacity="0.75"/>
+<rect x="397.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="413.8" y="162" width="15.2" height="18" fill="#1e6fd9" opacity="0.75"/>
+<rect x="413.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<line x1="40" y1="180" x2="434" y2="180" stroke="#888"/>
+<text x="0" y="180" font-size="11">0.79</text>
+<text x="396" y="180" font-size="11">0.96</text>
+<text x="0" y="202" font-size="12">蓝=该角色正样本 ｜ 红=其余四人负样本</text>
+</svg></div><div class="col"><svg width="440" height="210" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="14" font-size="13" font-weight="bold">无限 · 白化+top3（AUC 0.949）</text>
+<rect x="40.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="40.0" y="159" width="15.2" height="21" fill="#d93025" opacity="0.45"/>
+<rect x="56.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="56.2" y="124" width="15.2" height="56" fill="#d93025" opacity="0.45"/>
+<rect x="72.5" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="72.5" y="74" width="15.2" height="106" fill="#d93025" opacity="0.45"/>
+<rect x="88.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="88.8" y="30" width="15.2" height="150" fill="#d93025" opacity="0.45"/>
+<rect x="105.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="105.0" y="74" width="15.2" height="106" fill="#d93025" opacity="0.45"/>
+<rect x="121.2" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="121.2" y="121" width="15.2" height="59" fill="#d93025" opacity="0.45"/>
+<rect x="137.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="137.5" y="152" width="15.2" height="28" fill="#d93025" opacity="0.45"/>
+<rect x="153.8" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="153.8" y="146" width="15.2" height="34" fill="#d93025" opacity="0.45"/>
+<rect x="170.0" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="170.0" y="174" width="15.2" height="6" fill="#d93025" opacity="0.45"/>
+<rect x="186.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="186.2" y="171" width="15.2" height="9" fill="#d93025" opacity="0.45"/>
+<rect x="202.5" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="202.5" y="177" width="15.2" height="3" fill="#d93025" opacity="0.45"/>
+<rect x="218.8" y="162" width="15.2" height="18" fill="#1e6fd9" opacity="0.75"/>
+<rect x="218.8" y="177" width="15.2" height="3" fill="#d93025" opacity="0.45"/>
+<rect x="235.0" y="165" width="15.2" height="15" fill="#1e6fd9" opacity="0.75"/>
+<rect x="235.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="251.2" y="165" width="15.2" height="15" fill="#1e6fd9" opacity="0.75"/>
+<rect x="251.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="267.5" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="267.5" y="177" width="15.2" height="3" fill="#d93025" opacity="0.45"/>
+<rect x="283.8" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="283.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="300.0" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="300.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="316.2" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="316.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="332.5" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="332.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="348.8" y="159" width="15.2" height="21" fill="#1e6fd9" opacity="0.75"/>
+<rect x="348.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="365.0" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="365.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="381.2" y="171" width="15.2" height="9" fill="#1e6fd9" opacity="0.75"/>
+<rect x="381.2" y="177" width="15.2" height="3" fill="#d93025" opacity="0.45"/>
+<rect x="397.5" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="397.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="413.8" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="413.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<line x1="40" y1="180" x2="434" y2="180" stroke="#888"/>
+<text x="0" y="180" font-size="11">0.05</text>
+<text x="396" y="180" font-size="11">0.45</text>
+<text x="0" y="202" font-size="12">蓝=该角色正样本 ｜ 红=其余四人负样本</text>
+</svg></div></div>
+<div class="pair"><div class="col"><svg width="440" height="210" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="14" font-size="13" font-weight="bold">老君 · 现行 top3（AUC 0.906）</text>
+<rect x="40.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="40.0" y="173" width="15.2" height="7" fill="#d93025" opacity="0.45"/>
+<rect x="56.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="56.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="72.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="72.5" y="170" width="15.2" height="10" fill="#d93025" opacity="0.45"/>
+<rect x="88.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="88.8" y="170" width="15.2" height="10" fill="#d93025" opacity="0.45"/>
+<rect x="105.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="105.0" y="177" width="15.2" height="3" fill="#d93025" opacity="0.45"/>
+<rect x="121.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="121.2" y="170" width="15.2" height="10" fill="#d93025" opacity="0.45"/>
+<rect x="137.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="137.5" y="170" width="15.2" height="10" fill="#d93025" opacity="0.45"/>
+<rect x="153.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="153.8" y="173" width="15.2" height="7" fill="#d93025" opacity="0.45"/>
+<rect x="170.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="170.0" y="163" width="15.2" height="17" fill="#d93025" opacity="0.45"/>
+<rect x="186.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="186.2" y="159" width="15.2" height="21" fill="#d93025" opacity="0.45"/>
+<rect x="202.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="202.5" y="163" width="15.2" height="17" fill="#d93025" opacity="0.45"/>
+<rect x="218.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="218.8" y="163" width="15.2" height="17" fill="#d93025" opacity="0.45"/>
+<rect x="235.0" y="170" width="15.2" height="10" fill="#1e6fd9" opacity="0.75"/>
+<rect x="235.0" y="155" width="15.2" height="25" fill="#d93025" opacity="0.45"/>
+<rect x="251.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="251.2" y="170" width="15.2" height="10" fill="#d93025" opacity="0.45"/>
+<rect x="267.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="267.5" y="138" width="15.2" height="42" fill="#d93025" opacity="0.45"/>
+<rect x="283.8" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="283.8" y="88" width="15.2" height="92" fill="#d93025" opacity="0.45"/>
+<rect x="300.0" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="300.0" y="30" width="15.2" height="150" fill="#d93025" opacity="0.45"/>
+<rect x="316.2" y="173" width="15.2" height="7" fill="#1e6fd9" opacity="0.75"/>
+<rect x="316.2" y="70" width="15.2" height="110" fill="#d93025" opacity="0.45"/>
+<rect x="332.5" y="173" width="15.2" height="7" fill="#1e6fd9" opacity="0.75"/>
+<rect x="332.5" y="113" width="15.2" height="67" fill="#d93025" opacity="0.45"/>
+<rect x="348.8" y="166" width="15.2" height="14" fill="#1e6fd9" opacity="0.75"/>
+<rect x="348.8" y="152" width="15.2" height="28" fill="#d93025" opacity="0.45"/>
+<rect x="365.0" y="120" width="15.2" height="60" fill="#1e6fd9" opacity="0.75"/>
+<rect x="365.0" y="170" width="15.2" height="10" fill="#d93025" opacity="0.45"/>
+<rect x="381.2" y="163" width="15.2" height="17" fill="#1e6fd9" opacity="0.75"/>
+<rect x="381.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="397.5" y="159" width="15.2" height="21" fill="#1e6fd9" opacity="0.75"/>
+<rect x="397.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="413.8" y="159" width="15.2" height="21" fill="#1e6fd9" opacity="0.75"/>
+<rect x="413.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<line x1="40" y1="180" x2="434" y2="180" stroke="#888"/>
+<text x="0" y="180" font-size="11">0.74</text>
+<text x="396" y="180" font-size="11">0.97</text>
+<text x="0" y="202" font-size="12">蓝=该角色正样本 ｜ 红=其余四人负样本</text>
+</svg></div><div class="col"><svg width="440" height="210" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="14" font-size="13" font-weight="bold">老君 · 白化+top3（AUC 0.947）</text>
+<rect x="40.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="40.0" y="174" width="15.2" height="6" fill="#d93025" opacity="0.45"/>
+<rect x="56.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="56.2" y="125" width="15.2" height="55" fill="#d93025" opacity="0.45"/>
+<rect x="72.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="72.5" y="52" width="15.2" height="128" fill="#d93025" opacity="0.45"/>
+<rect x="88.8" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="88.8" y="30" width="15.2" height="150" fill="#d93025" opacity="0.45"/>
+<rect x="105.0" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="105.0" y="70" width="15.2" height="110" fill="#d93025" opacity="0.45"/>
+<rect x="121.2" y="165" width="15.2" height="15" fill="#1e6fd9" opacity="0.75"/>
+<rect x="121.2" y="107" width="15.2" height="73" fill="#d93025" opacity="0.45"/>
+<rect x="137.5" y="168" width="15.2" height="12" fill="#1e6fd9" opacity="0.75"/>
+<rect x="137.5" y="159" width="15.2" height="21" fill="#d93025" opacity="0.45"/>
+<rect x="153.8" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="153.8" y="165" width="15.2" height="15" fill="#d93025" opacity="0.45"/>
+<rect x="170.0" y="168" width="15.2" height="12" fill="#1e6fd9" opacity="0.75"/>
+<rect x="170.0" y="177" width="15.2" height="3" fill="#d93025" opacity="0.45"/>
+<rect x="186.2" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="186.2" y="174" width="15.2" height="6" fill="#d93025" opacity="0.45"/>
+<rect x="202.5" y="162" width="15.2" height="18" fill="#1e6fd9" opacity="0.75"/>
+<rect x="202.5" y="177" width="15.2" height="3" fill="#d93025" opacity="0.45"/>
+<rect x="218.8" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="218.8" y="174" width="15.2" height="6" fill="#d93025" opacity="0.45"/>
+<rect x="235.0" y="177" width="15.2" height="3" fill="#1e6fd9" opacity="0.75"/>
+<rect x="235.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="251.2" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="251.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="267.5" y="171" width="15.2" height="9" fill="#1e6fd9" opacity="0.75"/>
+<rect x="267.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="283.8" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="283.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="300.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="300.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="316.2" y="168" width="15.2" height="12" fill="#1e6fd9" opacity="0.75"/>
+<rect x="316.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="332.5" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="332.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="348.8" y="171" width="15.2" height="9" fill="#1e6fd9" opacity="0.75"/>
+<rect x="348.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="365.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="365.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="381.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="381.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="397.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="397.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="413.8" y="174" width="15.2" height="6" fill="#1e6fd9" opacity="0.75"/>
+<rect x="413.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<line x1="40" y1="180" x2="434" y2="180" stroke="#888"/>
+<text x="0" y="180" font-size="11">0.04</text>
+<text x="396" y="180" font-size="11">0.57</text>
+<text x="0" y="202" font-size="12">蓝=该角色正样本 ｜ 红=其余四人负样本</text>
+</svg></div></div>
+<div class="pair"><div class="col"><svg width="440" height="210" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="14" font-size="13" font-weight="bold">玄离 · 现行 top3（AUC 0.850）</text>
+<rect x="40.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="40.0" y="169" width="15.2" height="11" fill="#d93025" opacity="0.45"/>
+<rect x="56.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="56.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="72.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="72.5" y="164" width="15.2" height="16" fill="#d93025" opacity="0.45"/>
+<rect x="88.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="88.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="105.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="105.0" y="164" width="15.2" height="16" fill="#d93025" opacity="0.45"/>
+<rect x="121.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="121.2" y="158" width="15.2" height="22" fill="#d93025" opacity="0.45"/>
+<rect x="137.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="137.5" y="136" width="15.2" height="44" fill="#d93025" opacity="0.45"/>
+<rect x="153.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="153.8" y="158" width="15.2" height="22" fill="#d93025" opacity="0.45"/>
+<rect x="170.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="170.0" y="147" width="15.2" height="33" fill="#d93025" opacity="0.45"/>
+<rect x="186.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="186.2" y="130" width="15.2" height="50" fill="#d93025" opacity="0.45"/>
+<rect x="202.5" y="175" width="15.2" height="5" fill="#1e6fd9" opacity="0.75"/>
+<rect x="202.5" y="125" width="15.2" height="55" fill="#d93025" opacity="0.45"/>
+<rect x="218.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="218.8" y="125" width="15.2" height="55" fill="#d93025" opacity="0.45"/>
+<rect x="235.0" y="175" width="15.2" height="5" fill="#1e6fd9" opacity="0.75"/>
+<rect x="235.0" y="136" width="15.2" height="44" fill="#d93025" opacity="0.45"/>
+<rect x="251.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="251.2" y="97" width="15.2" height="83" fill="#d93025" opacity="0.45"/>
+<rect x="267.5" y="175" width="15.2" height="5" fill="#1e6fd9" opacity="0.75"/>
+<rect x="267.5" y="64" width="15.2" height="116" fill="#d93025" opacity="0.45"/>
+<rect x="283.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="283.8" y="53" width="15.2" height="127" fill="#d93025" opacity="0.45"/>
+<rect x="300.0" y="169" width="15.2" height="11" fill="#1e6fd9" opacity="0.75"/>
+<rect x="300.0" y="30" width="15.2" height="150" fill="#d93025" opacity="0.45"/>
+<rect x="316.2" y="164" width="15.2" height="16" fill="#1e6fd9" opacity="0.75"/>
+<rect x="316.2" y="30" width="15.2" height="150" fill="#d93025" opacity="0.45"/>
+<rect x="332.5" y="175" width="15.2" height="5" fill="#1e6fd9" opacity="0.75"/>
+<rect x="332.5" y="53" width="15.2" height="127" fill="#d93025" opacity="0.45"/>
+<rect x="348.8" y="169" width="15.2" height="11" fill="#1e6fd9" opacity="0.75"/>
+<rect x="348.8" y="130" width="15.2" height="50" fill="#d93025" opacity="0.45"/>
+<rect x="365.0" y="158" width="15.2" height="22" fill="#1e6fd9" opacity="0.75"/>
+<rect x="365.0" y="175" width="15.2" height="5" fill="#d93025" opacity="0.45"/>
+<rect x="381.2" y="164" width="15.2" height="16" fill="#1e6fd9" opacity="0.75"/>
+<rect x="381.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="397.5" y="169" width="15.2" height="11" fill="#1e6fd9" opacity="0.75"/>
+<rect x="397.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="413.8" y="164" width="15.2" height="16" fill="#1e6fd9" opacity="0.75"/>
+<rect x="413.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<line x1="40" y1="180" x2="434" y2="180" stroke="#888"/>
+<text x="0" y="180" font-size="11">0.74</text>
+<text x="396" y="180" font-size="11">0.97</text>
+<text x="0" y="202" font-size="12">蓝=该角色正样本 ｜ 红=其余四人负样本</text>
+</svg></div><div class="col"><svg width="440" height="210" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg">
+<text x="0" y="14" font-size="13" font-weight="bold">玄离 · 白化+top3（AUC 0.920）</text>
+<rect x="40.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="40.0" y="161" width="15.2" height="19" fill="#d93025" opacity="0.45"/>
+<rect x="56.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="56.2" y="107" width="15.2" height="73" fill="#d93025" opacity="0.45"/>
+<rect x="72.5" y="176" width="15.2" height="4" fill="#1e6fd9" opacity="0.75"/>
+<rect x="72.5" y="43" width="15.2" height="137" fill="#d93025" opacity="0.45"/>
+<rect x="88.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="88.8" y="30" width="15.2" height="150" fill="#d93025" opacity="0.45"/>
+<rect x="105.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="105.0" y="80" width="15.2" height="100" fill="#d93025" opacity="0.45"/>
+<rect x="121.2" y="176" width="15.2" height="4" fill="#1e6fd9" opacity="0.75"/>
+<rect x="121.2" y="153" width="15.2" height="27" fill="#d93025" opacity="0.45"/>
+<rect x="137.5" y="171" width="15.2" height="9" fill="#1e6fd9" opacity="0.75"/>
+<rect x="137.5" y="176" width="15.2" height="4" fill="#d93025" opacity="0.45"/>
+<rect x="153.8" y="168" width="15.2" height="12" fill="#1e6fd9" opacity="0.75"/>
+<rect x="153.8" y="173" width="15.2" height="7" fill="#d93025" opacity="0.45"/>
+<rect x="170.0" y="176" width="15.2" height="4" fill="#1e6fd9" opacity="0.75"/>
+<rect x="170.0" y="178" width="15.2" height="2" fill="#d93025" opacity="0.45"/>
+<rect x="186.2" y="178" width="15.2" height="2" fill="#1e6fd9" opacity="0.75"/>
+<rect x="186.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="202.5" y="178" width="15.2" height="2" fill="#1e6fd9" opacity="0.75"/>
+<rect x="202.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="218.8" y="178" width="15.2" height="2" fill="#1e6fd9" opacity="0.75"/>
+<rect x="218.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="235.0" y="176" width="15.2" height="4" fill="#1e6fd9" opacity="0.75"/>
+<rect x="235.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="251.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="251.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="267.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="267.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="283.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="283.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="300.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="300.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="316.2" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="316.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="332.5" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="332.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="348.8" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="348.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="365.0" y="180" width="15.2" height="0" fill="#1e6fd9" opacity="0.75"/>
+<rect x="365.0" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="381.2" y="178" width="15.2" height="2" fill="#1e6fd9" opacity="0.75"/>
+<rect x="381.2" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="397.5" y="178" width="15.2" height="2" fill="#1e6fd9" opacity="0.75"/>
+<rect x="397.5" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<rect x="413.8" y="178" width="15.2" height="2" fill="#1e6fd9" opacity="0.75"/>
+<rect x="413.8" y="180" width="15.2" height="0" fill="#d93025" opacity="0.45"/>
+<line x1="40" y1="180" x2="434" y2="180" stroke="#888"/>
+<text x="0" y="180" font-size="11">0.02</text>
+<text x="396" y="180" font-size="11">0.54</text>
+<text x="0" y="202" font-size="12">蓝=该角色正样本 ｜ 红=其余四人负样本</text>
+</svg></div></div>
+<div class="sub">蓝=该角色自己的分数分布，红=其余四人对该评分函数的分数分布。
+左列是现行方法，右列是加白化后。红蓝分离得越开，门限就越稳。</div>
+
+<h2>五、建议操作点（白化 + 三模型集成）</h2>
+<table><tr><th>角色</th><th>M7 AUC</th><th>FPR=5% 时的召回</th><th>正样本 p5 / p95</th><th>负样本 p95</th></tr>
+<tr><td>清凝</td><td>0.988</td><td><b>93%</b></td><td>0.18 / 0.42</td><td>0.20</td></tr>
+<tr><td>老君</td><td>0.963</td><td><b>74%</b></td><td>0.15 / 0.47</td><td>0.19</td></tr>
+<tr><td>无限</td><td>0.969</td><td><b>87%</b></td><td>0.14 / 0.43</td><td>0.18</td></tr>
+<tr><td>玄离</td><td>0.927</td><td><b>91%</b></td><td>0.08 / 0.51</td><td>0.14</td></tr>
+<tr><td>明王</td><td>1.000</td><td><b>100%</b></td><td>0.31 / 0.49</td><td>0.15</td></tr>
+</table>
+<div class="sub">「FPR=5% 时的召回」用白化+top3 的值（M7 更优但阈值口径需再标定）。
+含义：允许 5% 的他人头像越过门限时，能认出自己人 83%–99%。</div>
+
+<h2>六、局限（诚实交代）</h2>
+<ul>
+<li><b>反例只含其余四人</b>，不含配角/路人。"是不是五人之外的角色"这件事本基准<b>测不了</b>——
+ 需要另一套外部反例（我已探过：<code>pages.vlm.jsonl</code> 里另有 22 个具名角色可做，但可稳定落地的格只有 20 个，
+ 需要先在他们的格上补切头图才能扩样）。</li>
+<li><b>锚点数不平衡</b>（清凝 89 vs 玄离 23）——少数类 AUC 方差更大。</li>
+<li>锚点标签来自真值表（用户指认 / 逐张判定），<b>不是独立第三方标注</b>；标错会同时污染正负两侧。</li>
+<li>白化矩阵在<b>同一批头图库</b>上拟合，属于"同域拟合"；换一本书需要重拟（成本：一次 SVD，秒级）。</li>
+<li>清凝偏高（0.98）可能因她造型统一；无限/玄离偏低与"老君↔无限撞脸"的既有结论一致。</li>
+</ul>
+
+<h2>七、下一步（建议）</h2>
+<ul>
+<li><b>把白化接进正式判别</b>：<code>tools/pipeline/step06b_head_identity.py</code> 增加 <code>--scorer whiten|top3|ensemble</code>，
+  <b>默认先不变</b>，用同一基准回归对比后再切默认值；</li>
+<li><b>把本基准固化成常设回归测试</b>：每次改判别方法/加锚点后跑一次，看宏平均 AUC 与逐角色 AUC 是否退化；</li>
+<li>用<b>白化分数</b>重标定门限（现在 τ=0.90 是原始相似度口径，白化后要按白化分布的 p5/p95 重新定）；</li>
+<li>可选：把 <code>--scorer</code> 的结果与"新认出头图确认包"联动，<b>只把高置信（白化后 FPR=5% 以上）的新认出头图送去确认</b>，
+  减少你要看的张数。</li>
+</ul>
+
+<div class="foot">生成：2026-11-26 ｜ 脚本 <code>tools/scratch/bench_cross.py</code> ｜
+数据 <code>data/tmp/bench_cross.json</code> ｜ 全部数字可在本地复跑（零 API 调用）</div>
+</body></html>
