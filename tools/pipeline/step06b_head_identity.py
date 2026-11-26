@@ -74,6 +74,12 @@ def embed_paths(paths, files, H, prefix):
     todo = [p for p in paths if p not in set(files)]
     if not todo:
         return files, H
+    miss = [p for p in todo if not os.path.exists(p)]
+    if miss:                                   # 文件不在（被清/改名）→ 跳过，不整脚本崩
+        print('  ⚠️ 跳过 %d 个不存在的头图（例：%s）' % (len(miss), miss[0]))
+        todo = [p for p in todo if os.path.exists(p)]
+    if not todo:
+        return files, H
     proc = AutoProcessor.from_pretrained(MODEL)
     model = SiglipModel.from_pretrained(MODEL)
     model.eval()
