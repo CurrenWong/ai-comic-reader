@@ -281,9 +281,9 @@ for pg in PAGES:
            '── 人物框清单 ' + ' ｜ '.join(
                '%s=%s' % (m.get('ref'), (m.get('label') or '未认出')) for m in by_page[pg]),
            ] + [
-           '⚠ 裁图参考与头框结论不一致（口径A：裁图不作结论，仅列此对照）：' + ' ｜ '.join(
-               '%s 裁图曾判=%s ≠ 头框=%s' % (m.get('ref'), m.get('crop_char'), m.get('identity'))
-               for m in by_page[pg] if m.get('conflict'))] * (
+           '⚠ 旧口径（按人物框裁图）的猜测**已废弃、图上不采用**：%d 人与现结论不同'
+           '（明细见 d_layer.json 的 crop_char）' % sum(1 for m in by_page[pg]
+                                                    if m.get('conflict'))] * (
                1 if any(m.get('conflict') for m in by_page[pg]) else 0) + [
            '※ 一个框里有多个头（身份取离头部最近的，需人工确认）：' + ' ｜ '.join(
                '%s 框内 %s' % (m.get('ref'), ','.join(h['tag'] for h in (m.get('heads_inside') or [])))
