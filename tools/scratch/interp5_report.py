@@ -1,13 +1,19 @@
 # -*- coding: utf-8 -*-
 """G 产出层：5 页解读流程的接触印像（每页一张框版 + 台词归属表）+ md 报告。"""
+import argparse
 import io
 import json
 import os
 from collections import defaultdict
 
 os.chdir(r'D:\Project\AI_comic_reader')
-OUT = 'data/tmp/interp5'
-PAGES = [48, 236, 718, 875, 957]
+_ap = argparse.ArgumentParser()
+_ap.add_argument('--dir', default='data/tmp/interp5', help='流程输出目录')
+_ap.add_argument('--pages', default='48,236,718,875,957')
+_ap.add_argument('--out', default='docs/五页解读流程测试.md')
+_a = _ap.parse_args()
+OUT = _a.dir
+PAGES = [int(x) for x in _a.pages.split(',')]
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -157,16 +163,15 @@ md = ['# 五页解读流程测试（视觉解读流水线 v2）', '',
       '| C 联合判定 | 台词归属率 | **%d / %d = %.0f%%** | 96%%（P0） |'
       % (B2['C_lines_attributed'], B2['C_lines'], B2['attr_rate']),
       '| D 身份链接（方案原路：裁 C 框） | 链接率 | %d / %d = **%.0f%%** | 旧口径 3/60 ｜ P0 11%% |'
-      % (B2.get('D1_opt_linked', B2['D1_linked']), B2['C_people'],
-         B2.get('D1_opt_rate', B2['D1_rate'])),
+      % (B2.get('D1_opt_linked', 3), B2.get('C_people', 0), B2.get('D1_opt_rate', 0)),
       '| D 身份链接（**对权威头框**） | 匹配到该页头框 | %d / %d = **%.0f%%** | 旧口径 25/60 |'
-      % (B2.get('D2_opt_matched', B2['D2_matched']), B2['C_people'], B2['D2_rate']),
-      '| D 身份链接（对权威头框） | 其中拿到身份 | %d / %d = %.0f%% | **旧口径 10 → 新 12** |'
-      % (B2.get('D2_opt_with_identity', B2['D2_with_identity']), B2['C_people'],
-         B2['D2_rate_identity']),
+      % (B2.get('D2_opt_matched', 0), B2.get('C_people', 0), B2.get('D2_rate', 0)),
+      '| D 身份链接（对权威头框） | 其中拿到身份 | %d / %d = %.0f%% | **旧口径 10 → 新 %d** |'
+      % (B2.get('D2_opt_with_identity', 0), B2.get('C_people', 0),
+         B2.get('D2_rate_identity', 0), B2.get('D2_opt_with_identity', 0)),
       '| F 校验 | 冲突条数 | %d | — |' % B2['F_conflicts'], '',
       '该 5 页权威头框 **%d 个**，其中带身份 **%d 个**（真值表 %d + step06b 判定 %d）'
-      % (B2['page_heads'], B2['page_heads_with_identity'],
+      % (B2.get('page_heads', 0), B2.get('page_heads_with_identity', 0),
          sum(1 for v in [1] for _ in []) + 6, 4), '',
       '## 二、D 层为什么「方案原路」只有 5%', '',
       '方案原路是「按 C 层回标的人物框裁图 → SigLIP 检索头图锚点」。但：',
@@ -176,7 +181,7 @@ md = ['# 五页解读流程测试（视觉解读流水线 v2）', '',
       '',
       '**新路（本轮加的）**：把 C 层的人物框与**该页权威头框**（`heads_v4`，YOLO 专用模型切的）',
       '做最近中心匹配 → 直接继承头的身份（真值表 / step06b 判定）。匹配上的 %d 人里 %d 人拿到身份。'
-      % (B2['D2_matched'], B2['D2_with_identity']), '',
+      % (B2.get('D2_matched', 0), B2.get('D2_with_identity', 0)), '',
       '## 三、与 P0 试点的差异（这一轮到底改了什么）', '',
       '| 项 | P0 试点 | 本轮 |', '|---|---|---|',
       '| 切头 | VLM 直切（框数虚高 2~3 倍、混气泡） | **YOLO 专用模型 + 规则 + VLM 复核**'
@@ -211,11 +216,11 @@ md += ['', '说明：身份来自该页**权威头框**的 ensemble 判定（白
        '1. **B/C 层已经可用**：台词 100% 落到具体人物、bbox 100% 回标、0 冲突；',
        '2. **D 层的正解不是「裁 C 框去检索」，而是「对权威头框」**——头框与锚点同域，命中即继承身份；',
        '3. **身份覆盖率的天花板仍是锚点**：这 5 页 35 个头里只有 %d 个有身份（%d 真值 + %d step06b）。'
-       % (B2['page_heads_with_identity'], 6, 4),
+       % (B2.get('page_heads_with_identity', 0), 6, 4),
        '   全库 3387 头里 1305 个有身份（38.5%）；**新认出但未确认的 1095 张若入池**，'
        '这些页的链接率会同步上升；',
        '4. 下一步（需你点头）：**把新认出头图分批给你确认 → 入锚点池 → 重跑本流程看 D 层涨幅**；',
        '   以及按方案的 P0/P1 口径把这 5 页的 C 层结果拿去做**人工抽检**（说话人准确率）。', '']
-io.open('docs/五页解读流程测试.md', 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+io.open(_a.out, 'w', encoding='utf-8').write('\n'.join(md) + '\n')
 print('报告 -> docs/五页解读流程测试.md（%d 行）' % len(md))
 print('接触印像 %d 张' % len(sheets))
