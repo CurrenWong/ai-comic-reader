@@ -169,10 +169,17 @@ md = ['# 五页解读流程测试（视觉解读流水线 v2）', '',
       '| D 身份链接（对权威头框） | 其中拿到身份 | %d / %d = %.0f%% | **旧口径 10 → 新 %d** |'
       % (B2.get('D2_opt_with_identity', 0), B2.get('C_people', 0),
          B2.get('D2_rate_identity', 0), B2.get('D2_opt_with_identity', 0)),
-      '| F 校验 | 冲突条数 | %d | — |' % B2['F_conflicts'], '',
-      '该 5 页权威头框 **%d 个**，其中带身份 **%d 个**（真值表 %d + step06b 判定 %d）'
+      '| F 校验 | 冲突条数 | %d | — |' % B2['F_conflicts'],
+      '| D 层自检 | 裁图判定 ≠ 头框判定（图上已按头框） | %d 条 | 模板定位修复后新增 |'
+      % B2.get('conflicts', 0),
+      '| D 层自检 | 一个 C 框含多个头（需人工看） | %d 条 | 新增 |'
+      % B2.get('multi_head', 0),
+      '| 合起来 | 最终拿到身份的人物 | %d / %d = **%.0f%%** | 旧 10/60 |'
+      % (B2.get('C_people_final_identity', 0), B2.get('C_people', 0),
+         B2.get('final_identity_rate', 0)), '',
+      '该 5 页权威头框 **%d 个**，其中带身份 **%d 个**（已剔除 %d 个重复头）'
       % (B2.get('page_heads', 0), B2.get('page_heads_with_identity', 0),
-         sum(1 for v in [1] for _ in []) + 6, 4), '',
+         B2.get('page_heads_dup', 0)), '',
       '## 二、D 层为什么「方案原路」只有 5%', '',
       '方案原路是「按 C 层回标的人物框裁图 → SigLIP 检索头图锚点」。但：',
       '',
