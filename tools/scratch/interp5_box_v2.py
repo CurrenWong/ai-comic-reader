@@ -214,6 +214,7 @@ def build_b(pg):
     return {'file': idx[pg]['file'], 'chapter': idx[pg]['chapter'], 'panels': out}
 
 
+_COLMAP = {'red': (210, 40, 30), 'orange': (220, 140, 20), 'gray': (140, 145, 155)}
 B = {pg: build_b(pg) for pg in PAGES}
 DUPOF = {}
 for r in rows:
@@ -251,10 +252,8 @@ for pg in PAGES:
             continue
         x0, y0 = bb[0] / 1000 * W2, bb[1] / 1000 * H2
         x1, y1 = bb[2] / 1000 * W2, bb[3] / 1000 * H2
-        nm = m.get('head_truth') or m.get('char')
-        src = ('头框' if m.get('head_truth') else ('裁图' if m.get('char') else ''))
-        col = (210, 40, 30) if m.get('head_truth') else (
-            (0, 150, 90) if m.get('char') else (140, 145, 155))
+        lab = m.get('label') or '未认出'
+        col = _COLMAP.get(m.get('label_col') or 'gray', (140, 145, 155))
         if m.get('head_match'):
             hm2 = DUPOF.get(m['head_match'], m['head_match'])
             hh = next((h for h in hl if h['file'] == hm2), None)
@@ -263,9 +262,7 @@ for pg in PAGES:
                 d.line([(x0 + 6, y0 + 6), (hx, hy)], fill=col, width=2)
                 d.ellipse([hx - 4, hy - 4, hx + 4, hy + 4], fill=col)
         d.rectangle([x0, y0, x1, y1], outline=col, width=4)
-        tag = m.get('ref') or '?'
-        tag += ('=' + nm + '(%s)' % src) if nm else ('(未认出)' if not m.get('head_match')
-                                                    else '(头未命名)')
+        tag = (m.get('ref') or '?') + '=' + lab
         if m.get('head_match'):
             hm2 = DUPOF.get(m['head_match'], m['head_match'])
             hh = next((h for h in hl if h['file'] == hm2), None)
@@ -282,11 +279,10 @@ for pg in PAGES:
            '── 头框清单 ' + ' ｜ '.join(
                '%s:%s' % (h['tag'], (head_verdict(h)[0] or '未认出')) for h in hl),
            '── 人物框清单 ' + ' ｜ '.join(
-               '%s=%s' % (m.get('ref'), (m.get('head_truth') or m.get('char') or '未认出'))
-               for m in by_page[pg]),
+               '%s=%s' % (m.get('ref'), (m.get('label') or '未认出')) for m in by_page[pg]),
            ] + [
-           '⚠ 裁图判定 vs 头框判定冲突（图上已按头框显示）：' + ' ｜ '.join(
-               '%s 裁图=%s ≠ 头框=%s' % (m.get('ref'), m.get('crop_char'), m.get('head_truth'))
+           '⚠ 裁图参考与头框结论不一致（口径A：裁图不作结论，仅列此对照）：' + ' ｜ '.join(
+               '%s 裁图曾判=%s ≠ 头框=%s' % (m.get('ref'), m.get('crop_char'), m.get('identity'))
                for m in by_page[pg] if m.get('conflict'))] * (
                1 if any(m.get('conflict') for m in by_page[pg]) else 0) + [
            '※ 一个框里有多个头（身份取离头部最近的，需人工确认）：' + ' ｜ '.join(
@@ -297,9 +293,7 @@ for pg in PAGES:
     if card.get('要旨'):
         txt.append('要旨：%s' % card['要旨'])
     spk = {x.get('no'): x.get('speaker') for x in (C[pg].get('lines') or [])}
-    ref2name = {m.get('ref'): (m.get('head_truth') or m.get('char') or
-                               ('未命名头' if m.get('head_match') else '?'))
-                for m in by_page[pg]}
+    ref2name = {m.get('ref'): (m.get('label') or '未认出') for m in by_page[pg]}
     for p in B[pg]['panels']:
         for l in p['lines']:
             s0 = spk.get(l['no'])
@@ -310,9 +304,9 @@ for pg in PAGES:
     out = Image.new('RGB', (W2, H2 + ph), 'white')
     out.paste(im, (0, 0))
     dd = ImageDraw.Draw(out)
-    dd.text((8, H2 + 6), '图例：蓝框=小头框(带判定) ｜ 紫框=小头框(未过门限) ｜ '
-                         '红框=人物框(身份来自头框) ｜ 绿框=人物框(身份来自裁图) ｜ '
-                         '灰框=未认出 ｜ 连线=人物框→它继承的头框', font=fS, fill=(90, 90, 90))
+    dd.text((8, H2 + 6), '图例（口径A：身份只信头框）｜ 蓝框=小头框(有判定) ｜ 紫框=小头框(未过门限) ｜ '
+                         '红框=人物框(身份来自头框) ｜ 橙框=人物框(擦线疑似) ｜ '
+                         '灰框=人物框(未认出) ｜ 连线=人物框→它依据的头框', font=fS, fill=(90, 90, 90))
     for i, t in enumerate(txt):
         dd.text((8, H2 + 34 + i * 27), t, font=fS, fill=(20, 20, 20))
     pp = os.path.join(OUT, 'p%04d_解读框版v2.jpg' % pg)

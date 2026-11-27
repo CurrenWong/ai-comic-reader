@@ -34,6 +34,8 @@ d1 = sum(1 for m in D if m.get('char'))
 d2 = sum(1 for m in D if m.get('head_match'))
 d2i = sum(1 for m in D if m.get('head_truth'))
 ident_n = sum(1 for m in D if m.get('identity'))
+near_n = sum(1 for m in D if m.get('identity_src') == '头框擦线')
+none_n = sum(1 for m in D if m.get('identity_src') == '未认出')
 S.update({'D1_opt_linked': d1, 'D1_opt_rate': round(100 * d1 / n, 1),
           'D2_opt_matched': d2, 'D2_rate': round(100 * d2 / n, 1),
           'D2_opt_with_identity': d2i, 'D2_rate_identity': round(100 * d2i / n, 1),
@@ -41,12 +43,15 @@ S.update({'D1_opt_linked': d1, 'D1_opt_rate': round(100 * d1 / n, 1),
           'final_identity_rate': round(100 * ident_n / n, 1),
           'conflicts': sum(1 for m in D if m.get('conflict')),
           'multi_head': sum(1 for m in D if m.get('multi_head')),
+          'near_miss_n': near_n, 'unidentified_n': none_n,
+          'policy': 'A（身份只信头框；裁图仅参考）',
           'page_heads': ph, 'page_heads_with_identity': phi, 'page_heads_dup': pd,
           'stat_src': 'recomputed from d_layer.json after template-match fix'})
 json.dump(S, io.open(os.path.join(OUT, 'stat.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 print('已更新 stat.json：')
 for k in ('D1_opt_linked', 'D1_opt_rate', 'D2_opt_matched', 'D2_rate', 'D2_opt_with_identity',
-          'D2_rate_identity', 'C_people_final_identity', 'final_identity_rate', 'conflicts',
-          'multi_head', 'page_heads', 'page_heads_with_identity', 'page_heads_dup'):
+          'D2_rate_identity', 'C_people_final_identity', 'final_identity_rate', 'near_miss_n',
+          'unidentified_n', 'conflicts', 'multi_head', 'page_heads', 'page_heads_with_identity',
+          'page_heads_dup'):
     print('  %-26s %s' % (k, S[k]))

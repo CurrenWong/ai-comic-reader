@@ -54,7 +54,7 @@ d.text((16, 52), '规则：先看 h（精确切出的头，域对）；h 没有�
        font=font(19), fill=(30, 90, 170))
 y = 96
 for m, crop, heads in rows:
-    ident_txt = m.get('identity') or '未认出'
+    ident_txt = m.get('label') or '未认出'
     src = m.get('identity_src') or '无'
     col = (20, 140, 80) if src == '头框' else ((190, 110, 20) if src == '裁图' else (130, 140, 150))
     d.rectangle([12, y + 34, 12 + 330, y + PH + 34], outline=col, width=3)
@@ -64,7 +64,7 @@ for m, crop, heads in rows:
     s = min(320 / max(1, im.size[0]), PH / max(1, im.size[1]))
     im = im.resize((max(1, int(im.size[0] * s)), max(1, int(im.size[1] * s))), Image.LANCZOS)
     sheet.paste(im, (18, y + 36))
-    d.text((14, y), '%s 最终=%s（来源 %s）｜ 裁图路径=%s z=%s'
+    d.text((14, y), '%s 结论=%s（来源 %s）｜ 裁图参考=%s z=%s（仅参考，不作结论）'
            % (m.get('ref'), ident_txt, src, m.get('crop_char') or '无', m.get('score')),
            font=font(20, True), fill=col)
     x = 360
