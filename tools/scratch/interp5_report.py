@@ -98,16 +98,11 @@ for pg in PAGES:
         if not bb:
             continue
         x0, y0, x1, y1 = [v / 1000 for v in bb]
-        nm = m.get('head_truth') or m.get('char')
-        src = ('头框' if m.get('head_truth') else ('裁图' if m.get('char') else ''))
-        col = (200, 40, 30) if m.get('head_truth') else (
-            (20, 140, 80) if m.get('char') else (130, 140, 150))
+        nm = m.get('label') or '未认出'
+        _cm = {'red': (200, 40, 30), 'orange': (220, 140, 20), 'gray': (130, 140, 150)}
+        col = _cm.get(m.get('label_col') or 'gray', (130, 140, 150))
         d.rectangle([x0 * W2, y0 * H2, x1 * W2, y1 * H2], outline=col, width=3)
-        tag = m.get('ref') or '?'
-        if nm:
-            tag += '=' + nm + ('' if not src else '(%s)' % src)
-        elif m.get('head_match'):
-            tag += '(头未命名)'
+        tag = (m.get('ref') or '?') + '=' + nm
         d.rectangle([x0 * W2, max(0, y0 * H2 - 26), x0 * W2 + 12 * len(tag) + 8,
                      max(26, y0 * H2)], fill=col)
         d.text((x0 * W2 + 4, max(0, y0 * H2 - 25)), tag, font=fL, fill=(255, 255, 255))
@@ -122,7 +117,7 @@ for pg in PAGES:
     spk = {x.get('no'): x.get('speaker') for x in (C[pg].get('lines') or [])}
     ref2name = {}
     for m in by_page[pg]:
-        ref2name[m.get('ref')] = m.get('head_truth') or ('未命名头' if m.get('head_match') else '?')
+        ref2name[m.get('ref')] = m.get('label') or '未认出'
     for p in B[pg]['panels']:
         for l in p['lines']:
             s0 = spk.get(l['no'])
@@ -216,13 +211,14 @@ md += ['## 五、D 层优化后拿到身份的每一位', '',
        '| 页 | 人物记号 | 匹配到的权威头框 | 身份 | 头框的（best/decision/z） |',
        '|---|---|---|---|---|']
 for pg in PAGES:
-    for m in sorted([x for x in by_page[pg] if x.get('head_truth')],
+    for m in sorted([x for x in by_page[pg] if x.get('head_match')],
                     key=lambda x: x.get('ref') or ''):
         md.append('| p%d | %s | `%s` | **%s** | %s |'
                   % (pg, m.get('ref'), os.path.basename(m.get('head_match') or ''),
-                     m.get('head_truth'), m.get('head_ens') or '—'))
-md += ['', '说明：身份来自该页**权威头框**的 ensemble 判定（白化 + 三模型 + 逐角色分位门限）；'
-       '头框自身没过门限时回退到真值表标注。', '',
+                     m.get('label') or '未认出', m.get('head_ens') or '—'))
+md += ['', '说明（口径 A）：身份**只信头框**的 ensemble 判定（白化 + 三模型 + 逐角色分位门限）；'
+       '头框没过门限但 z ≥ 95%×门限 → 标「疑似」；其余一律「未认出」，'
+       '**不用人物框裁图顶替**（裁图判定仅留在 crop_char 作对照）。', '',
        '## 六、F 层校验', '',
        '四查结果：说话人是否在人物表 ✓、人物是否都有 bbox ✓（%d/%d）、台词行号是否越界 ✓'
        '（只允许引用 OCR 行号）、两路身份是否冲突 ✓。**冲突 %d 条**。'
