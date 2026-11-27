@@ -92,11 +92,14 @@ for pg in PAGES:
         if not bb:
             continue
         x0, y0, x1, y1 = [v / 1000 for v in bb]
-        col = (25, 90, 200) if not m.get('head_truth') else (200, 40, 30)
+        nm = m.get('head_truth') or m.get('char')
+        src = ('头框' if m.get('head_truth') else ('裁图' if m.get('char') else ''))
+        col = (200, 40, 30) if m.get('head_truth') else (
+            (20, 140, 80) if m.get('char') else (130, 140, 150))
         d.rectangle([x0 * W2, y0 * H2, x1 * W2, y1 * H2], outline=col, width=3)
         tag = m.get('ref') or '?'
-        if m.get('head_truth'):
-            tag += '=' + m['head_truth']
+        if nm:
+            tag += '=' + nm + ('' if not src else '(%s)' % src)
         elif m.get('head_match'):
             tag += '(头未命名)'
         d.rectangle([x0 * W2, max(0, y0 * H2 - 26), x0 * W2 + 12 * len(tag) + 8,

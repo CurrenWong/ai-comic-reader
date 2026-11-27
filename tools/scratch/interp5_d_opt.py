@@ -239,24 +239,34 @@ D2id = 0
 for m in meta:
     if not m.get('bbox'):
         continue
-    cx = (m['bbox'][0] + m['bbox'][2]) / 2
-    cy = (m['bbox'][1] + m['bbox'][3]) / 2
-    best, bd = None, 9e9
+    bx0, by0, bx1, by1 = m['bbox']
+    cx = (bx0 + bx1) / 2
+    cy = (by0 + by1) / 2
+    top_cx, top_cy = cx, by0 + 0.25 * (by1 - by0)      # 人框上部中心（头通常在这）
+    best, bd, how = None, 9e9, None
     for h in head_pg.get(m['page'], []):
-        d0 = ((h['cx'] - cx) ** 2 + (h['cy'] - cy) ** 2) ** 0.5
-        if d0 < bd:
-            best, bd = h, d0
-    if best and bd <= 90:
+        # ① 头中心落在人框内 → 优先（取离"人框上部中心"最近的）
+        if bx0 <= h['cx'] <= bx1 and by0 <= h['cy'] <= by1:
+            d0 = ((h['cx'] - top_cx) ** 2 + (h['cy'] - top_cy) ** 2) ** 0.5
+            if d0 < bd:
+                best, bd, how = h, d0, 'inbox'
+    if best is None:                                    # ② 否则退回最近中心 ≤90
+        for h in head_pg.get(m['page'], []):
+            d0 = ((h['cx'] - cx) ** 2 + (h['cy'] - cy) ** 2) ** 0.5
+            if d0 < bd:
+                best, bd, how = h, d0, 'near'
+        if best is not None and bd > 90:
+            best = None
+    if best:
         m['head_match'] = best['file']
         m['head_dist'] = round(bd, 1)
+        m['head_how'] = how
         m['head_truth'] = best.get('ens_char') or best.get('truth')
         m['head_desc'] = best.get('desc')
         m['head_ens'] = '%s %s %.2f' % (best.get('ens_best'), best.get('ens_decision'),
                                         best.get('ens_score') or 0)
         D2 += 1
-        if best.get('ens_char'):
-            D2id += 1
-        elif best.get('truth'):
+        if best.get('ens_char') or best.get('truth'):
             D2id += 1
 json.dump(meta, io.open(os.path.join(OUT, 'd_layer.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
