@@ -13,8 +13,17 @@ import json
 import os
 import shutil
 
-os.chdir(r'D:\Project\AI_comic_reader')
-OUT = 'data/tmp/interp5c'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
+
+import argparse
+_ap = argparse.ArgumentParser(description='身份口径（A：只信头框）')
+_ap.add_argument('--outdir', default='data/tmp/interp5c')
+_ap.add_argument('--pages', default='48,236,718,875,957')
+_A = _ap.parse_args()
+OUT = _A.outdir
+PAGES = [int(x) for x in _A.pages.split(',') if x.strip()]
+
 GATE = json.load(io.open('data/tmp/id_ens.jsonl.summary.json', encoding='utf-8'))['gate']
 D = json.load(io.open(os.path.join(OUT, 'd_layer.json'), encoding='utf-8'))
 HENS = json.load(io.open(os.path.join(OUT, 'head_ens_all.json'), encoding='utf-8'))

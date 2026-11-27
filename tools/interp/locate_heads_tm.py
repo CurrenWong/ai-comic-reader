@@ -13,7 +13,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 PAGES = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '48,236,718,875,957').split(',')]
 SRC = 'data/heads_v4.jsonl'
 BAK = 'data/tmp/heads_v4.jsonl.bak_before_tm'

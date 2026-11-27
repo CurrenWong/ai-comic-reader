@@ -16,7 +16,8 @@ import types
 import importlib.machinery
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 sys.path.insert(0, os.path.join(os.getcwd(), 'tools', 'pipeline'))
 if 'torchaudio' not in sys.modules:
     try:
@@ -33,9 +34,16 @@ from PIL import Image
 import vlm
 import step06_heads as S06
 
-OUT = 'data/tmp/interp5c'
+
+import argparse
+_ap = argparse.ArgumentParser(description='B→C→D→E→F 跑指定页并写盘')
+_ap.add_argument('--outdir', default='data/tmp/interp5c')
+_ap.add_argument('--pages', default='48,236,718,875,957')
+_A = _ap.parse_args()
+OUT = _A.outdir
+PAGES = [int(x) for x in _A.pages.split(',') if x.strip()]
+
 os.makedirs(OUT, exist_ok=True)
-PAGES = [48, 236, 718, 875, 957]
 MODELS = [('siglip', 'google/siglip-base-patch16-224', 'data/tmp/emb_siglipbasepatch16224',
            'siglip'),
           ('clip', 'openai/clip-vit-base-patch32', 'data/tmp/emb_clipvitbasepatch32', 'clip'),

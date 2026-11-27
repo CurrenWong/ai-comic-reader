@@ -5,7 +5,8 @@ import json
 import os
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 D = json.load(io.open('data/tmp/interp5c/d_layer.json', encoding='utf-8'))
 pages = [int(x) for x in (sys.argv[1:] or ['48', '236', '718', '875', '957'])]
 for pg in pages:

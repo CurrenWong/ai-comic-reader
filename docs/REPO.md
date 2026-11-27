@@ -16,6 +16,7 @@
 | `REPO.md`（本文） | 目录职责与脚本地图：什么在哪儿、谁是"在用"、谁已归档 |
 | [`FINDINGS.md`](FINDINGS.md) | 所有实验的结论与教训（含失败路线，别重复踩） |
 | [`PIPELINE.md`](PIPELINE.md) | 主线 20 步的输入输出与依赖顺序 |
+| [`解读流水线.md`](解读流水线.md) | **视觉解读流水线（正式版）**：七层、身份口径 A、脚本清单、验收数字、未决事项 |
 | [`角色标注流程.md`](角色标注流程.md) | 人工确认角色头图的作业流程 |
 | `CLEANUP.md` | 整理记录：哪些东西被移走、移到哪、为什么（可恢复） |
 | `data/truth_final.json` | **唯一权威真值表**（角色→头图） |
@@ -31,6 +32,7 @@
 | `pages/` | `v{1-4}/ch{NN}-{章节名}/p{NNNN}.jpg`（1028 张） | 拆包后按卷/章/页重排的页面图 | ❌ |
 | `chapters/` | `v{卷}-{章}.md`（35 份）、概览 | **最终成品**：人可读的逐章速读 | ✅ |
 | `tools/pipeline/` | `step01…step20` + `run_all.py` + `vlm.py` + `coords.py`（23 个） | 主干管线，编号即顺序 | ✅ |
+| `tools/interp/` | **视觉解读流水线（2026-11-27 固化，14 个）**：`run_all.py` 一键跑；`run_pages` / `render_sheets` / `recalc_match` / `apply_policy` / `update_stat` / `render_report` / `render_ph_compare` / `locate_heads_tm` / `pack` / `verify_zip` / `inspect_*` | 把一页漫画读成「谁在场、谁说了哪句、他是谁」；说明见 `docs/解读流水线.md` | ✅ |
 | `tools/util/` | **当前在用**脚本（逐个说明见第二节；数量以目录为准，不硬写） | 真值表 / 嵌入 / 新角色 / 命名线索 / 交付渲染 | ✅ |
 | `tools/scratch/` | 264 个被取代或一次性的脚本（含 `probe/`） | **历史归档，不再维护、不要引用** | ✅ |
 | `models/` | `head_v20s_model.onnx`（+labels/type/threshold）、`yolov8n-face.onnx`、`yunet.onnx`、`lbpcascade_animeface.xml` | **切头用的专用检测模型**。`head_v20s_model.onnx` 是正式管线 `step06_heads.py` 的检测内核 → **必须保留**（2026-11-26 从 `_trash` 恢复）；其余为实验备份 | ✅ |

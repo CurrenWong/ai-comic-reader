@@ -7,7 +7,8 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 PG = int(sys.argv[1] if len(sys.argv) > 1 else 957)
 OUT = 'data/tmp/interp5c'
 GATE = json.load(io.open('data/tmp/id_ens.jsonl.summary.json', encoding='utf-8'))['gate']

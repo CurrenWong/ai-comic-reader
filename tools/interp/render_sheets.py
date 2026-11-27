@@ -10,7 +10,8 @@ import types
 import importlib.machinery
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 if 'torchaudio' not in sys.modules:
     try:
         import torchaudio  # noqa
@@ -23,8 +24,15 @@ import numpy as np
 import torch
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = 'data/tmp/interp5c'
-PAGES = [48, 236, 718, 875, 957]
+
+import argparse
+_ap = argparse.ArgumentParser(description='渲染双图层框版')
+_ap.add_argument('--outdir', default='data/tmp/interp5c')
+_ap.add_argument('--pages', default='48,236,718,875,957')
+_A = _ap.parse_args()
+OUT = _A.outdir
+PAGES = [int(x) for x in _A.pages.split(',') if x.strip()]
+
 MODELS = [('siglip', 'google/siglip-base-patch16-224', 'data/tmp/emb_siglipbasepatch16224',
            'siglip'),
           ('clip', 'openai/clip-vit-base-patch32', 'data/tmp/emb_clipvitbasepatch32', 'clip'),

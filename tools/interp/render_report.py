@@ -6,7 +6,8 @@ import json
 import os
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 _ap = argparse.ArgumentParser()
 _ap.add_argument('--dir', default='data/tmp/interp5', help='流程输出目录')
 _ap.add_argument('--pages', default='48,236,718,875,957')

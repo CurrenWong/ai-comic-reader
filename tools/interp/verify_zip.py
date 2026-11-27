@@ -5,8 +5,18 @@ import os
 import zipfile
 import zlib
 
-os.chdir(r'D:\Project\AI_comic_reader')
-D = 'data/tmp/interp5c'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
+
+import argparse
+_ap = argparse.ArgumentParser(description='校验 zip 是否为最新')
+_ap.add_argument('--outdir', default='data/tmp/interp5c')
+_ap.add_argument('--pages', default='48,236,718,875,957')
+_A = _ap.parse_args()
+OUT = _A.outdir
+PAGES = [int(x) for x in _A.pages.split(',') if x.strip()]
+D = OUT
+
 z = zipfile.ZipFile(os.path.join(D, '五页解读_口径A全套.zip'))
 same = diff = 0
 for i in z.infolist():

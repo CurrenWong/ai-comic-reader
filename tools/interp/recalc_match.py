@@ -11,9 +11,17 @@ import os
 import shutil
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
-OUT = 'data/tmp/interp5c'
-PAGES = [48, 236, 718, 875, 957]
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
+
+import argparse
+_ap = argparse.ArgumentParser(description='用模板匹配坐标重算 p↔h 匹配')
+_ap.add_argument('--outdir', default='data/tmp/interp5c')
+_ap.add_argument('--pages', default='48,236,718,875,957')
+_A = _ap.parse_args()
+OUT = _A.outdir
+PAGES = [int(x) for x in _A.pages.split(',') if x.strip()]
+
 D = json.load(io.open(os.path.join(OUT, 'd_layer.json'), encoding='utf-8'))
 HENS = json.load(io.open(os.path.join(OUT, 'head_ens_all.json'), encoding='utf-8'))
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
