@@ -23,8 +23,8 @@ names = []
 for f in sorted(os.listdir(D)):
     if not os.path.isfile(os.path.join(D, f)):
         continue
-    if (f.endswith('_解读框版v2.jpg') or f.endswith('_解读框版.jpg')
-            or f.endswith('_p与h对照.jpg') or f == 'p0957_下半_放大.jpg'
+    if (f.endswith('_解读框版v2.jpg') or f.endswith('_p与h对照.jpg')
+            or f == 'p0957_下半_放大.jpg'
             or f in ('五页解读流程测试_完整重跑.png', '五页解读流程测试_完整重跑.md')):
         names.append(f)
 z = zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED)

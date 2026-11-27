@@ -65,8 +65,8 @@ for m, crop, heads in rows:
     s = min(320 / max(1, im.size[0]), PH / max(1, im.size[1]))
     im = im.resize((max(1, int(im.size[0] * s)), max(1, int(im.size[1] * s))), Image.LANCZOS)
     sheet.paste(im, (18, y + 36))
-    d.text((14, y), '%s 结论=%s（来源 %s）｜ 旧口径裁图猜测=%s（已废弃，不作结论）'
-           % (m.get('ref'), ident_txt, src, m.get('crop_char') or '无'),
+    d.text((14, y), '%s 结论=%s（来源 %s）'
+           % (m.get('ref'), ident_txt, src),
            font=font(20, True), fill=col)
     x = 360
     if not heads:

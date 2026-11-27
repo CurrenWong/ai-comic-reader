@@ -131,7 +131,8 @@ for pg in PAGES:
     dd = ImageDraw.Draw(out)
     for i, t in enumerate(txts):
         dd.text((8, yy + i * 26), t, font=fS, fill=(20, 20, 20))
-    p = os.path.join(OUT, 'p%04d_解读框版.jpg' % pg)
+    p = os.path.join(OUT, '_report_style', 'p%04d_解读框版.jpg' % pg)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
     out.save(p, quality=86)
     sheets.append(p)
     print('  -> %s %s' % (p, out.size))
