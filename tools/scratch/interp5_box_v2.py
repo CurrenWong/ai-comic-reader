@@ -237,12 +237,17 @@ for pg in PAGES:
     hl = sorted(HEADS[pg], key=lambda h: (h['cy'], h['cx']))
     for i, h in enumerate(hl, 1):
         h['tag'] = 'h%d' % i
+        # 归属：哪些人物框把该头中心包在里面
+        h['owners'] = [m.get('ref') for m in by_page[pg]
+                       if m.get('bbox') and m['bbox'][0] <= h['cx'] <= m['bbox'][2]
+                       and m['bbox'][1] <= h['cy'] <= m['bbox'][3]]
         x0, y0 = h['box'][0] / 1000 * W2, h['box'][1] / 1000 * H2
         x1, y1 = (h['box'][0] + h['box'][2]) / 1000 * W2, (h['box'][1] + h['box'][3]) / 1000 * H2
         nm, why, ok = head_verdict(h)
         col = (30, 110, 200) if ok else (150, 30, 160)
         d.rectangle([x0, y0, x1, y1], outline=col, width=3)
-        lab = '%s %s' % (h['tag'], nm if nm else '未认出')
+        owner = ('→' + '/'.join(h['owners'])) if h['owners'] else '→无p'
+        lab = '%s %s %s' % (h['tag'], nm if nm else '未认出', owner)
         d.rectangle([x0, max(0, y0 - 24), x0 + 11 * len(lab) + 8, max(24, y0)], fill=col)
         d.text((x0 + 4, max(0, y0 - 23)), lab, font=fT, fill=(255, 255, 255))
     # ② 人物框 + ③ 连线
@@ -277,7 +282,8 @@ for pg in PAGES:
               sum(1 for h in hl if head_verdict(h)[0])),
            '── 重复头已剔除 %d 个（标记 dup_of，未删文件）' % sum(1 for r in rows if r['page']==pg for h in (r.get('heads') or []) if h.get('dup_of')),
            '── 头框清单 ' + ' ｜ '.join(
-               '%s:%s' % (h['tag'], (head_verdict(h)[0] or '未认出')) for h in hl),
+               '%s:%s(属%s)' % (h['tag'], (head_verdict(h)[0] or '未认出'),
+                                '/'.join(h.get('owners') or []) or '无p') for h in hl),
            '── 人物框清单 ' + ' ｜ '.join(
                '%s=%s' % (m.get('ref'), (m.get('label') or '未认出')) for m in by_page[pg]),
            ] + [
