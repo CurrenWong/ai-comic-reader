@@ -283,7 +283,16 @@ for pg in PAGES:
                '%s:%s' % (h['tag'], (head_verdict(h)[0] or '未认出')) for h in hl),
            '── 人物框清单 ' + ' ｜ '.join(
                '%s=%s' % (m.get('ref'), (m.get('head_truth') or m.get('char') or '未认出'))
-               for m in by_page[pg])]
+               for m in by_page[pg]),
+           ] + [
+           '⚠ 裁图判定 vs 头框判定冲突（图上已按头框显示）：' + ' ｜ '.join(
+               '%s 裁图=%s ≠ 头框=%s' % (m.get('ref'), m.get('crop_char'), m.get('head_truth'))
+               for m in by_page[pg] if m.get('conflict'))] * (
+               1 if any(m.get('conflict') for m in by_page[pg]) else 0) + [
+           '※ 一个框里有多个头（身份取离头部最近的，需人工确认）：' + ' ｜ '.join(
+               '%s 框内 %s' % (m.get('ref'), ','.join(h['tag'] for h in (m.get('heads_inside') or [])))
+               for m in by_page[pg] if m.get('multi_head'))] * (
+               1 if any(m.get('multi_head') for m in by_page[pg]) else 0)
     card = cards.get(pg) or {}
     if card.get('要旨'):
         txt.append('要旨：%s' % card['要旨'])
