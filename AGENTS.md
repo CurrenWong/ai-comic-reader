@@ -140,6 +140,12 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 
 **凡是给用户看的报告，一律渲染成 PNG 再发，不要直接发 .md 文件。**
 
+**如果 `send_file_to_user` 报 `Outbound media storage quota exceeded`**（外发媒体配额是服务端
+累计计数，本地清磁盘无效），改用 workspace skill **`send-files-tmpfile`**（tmpfile.link 临时链接，
+匿名上传 7 天过期）：压缩包该站拒收 → 逐文件上传或打多页 PDF；再不行就落到本地目录
+（如 `Y:\copawdata` = `\\192.168.31.36\Data\copawdata`）并把绝对路径给用户。上传前先判断内容
+敏感性——匿名链接是公开的。
+
 ```bash
 python tools/util/md2png.py --all              # 渲染仓库内全部 .md 报告
 python tools/util/md2png.py docs/FINDINGS.md   # 单个文件
