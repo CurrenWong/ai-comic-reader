@@ -92,6 +92,11 @@
 | `sync_labeling_doc.py` | 把 `name_clues.py` 内嵌的 DOC 同步写出到 `docs/角色标注流程.md`（防两处漂移） |
 | `final_checkup.py` | 改完真值表的体检（见上表） |
 | `stub_torchaudio.py` | 环境里 torchaudio 损坏时的打桩模块（`transformers` 需要它才能 import） |
+| `build_pages5_full_interp.py` | 五页（48/236/718/875/957）**完整解读**合成器：把 B/C/D/E 层 + `data/ocr.jsonl` + `data/truth_final.json` + `data/pages.vlm.jsonl` 合成一份逐页解读（画面叙述层 + 逐格台本 + 人物身份 + 汇总），产出 `data/tmp/interp5c/五页解读_完整版.md/.json`（全本地，不调模型） |
+| `fix_pages5_bubbles.py` | 台词精校：每页 1 次 VLM，输出「气泡 → 覆盖的 OCR 行号 + 正确原文」，一次解决 OCR 乱码与行号映射（5 页共 5 次调用） |
+| `fix_pages5_speakers.py` | 按气泡内各 OCR 行的说话人重算气泡说话人（混合气泡标「旁白+p1」/「多人」），不调 API |
+| `make_pages5_unknown_sheet.py` | 五页**待确认头图拼图**（绿=已确认/红=未认出/黄=疑似 + 最像角色与 z 值），供人工一眼判定 |
+| `png2pdf.py` | `md2png.py` 产出的分页 PNG → 合成一份 PDF（单链接交付用） |
 | `cleanup_repo.py` / `cleanup_precheck.py` / `post_cleanup_check.py` | 2026-11-25 整理用的移动器与安全检查（一次性，可归档；用法见 `docs/CLEANUP.md`） |
 
 > 上表即 `tools/util/` 的**全部**在用脚本，每个都有说明；`ls tools/util/*.py` 应为上表所列（数量会随工作增删，故不在此硬写）。
