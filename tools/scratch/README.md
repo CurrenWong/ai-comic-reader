@@ -89,5 +89,8 @@
   `cluster_pair_matrix.py`、`cluster_stats.py`
 - 其它：`repo_survey*.py`、`show_snippets.py`、`quick_preview.py`
 - `probe/`（4 个）：第一轮 EPUB/OCR/版面可行性勘察脚本
+- 五页解读（2026-11-28）：`fix_pages5_text_v1.py`（台词精校第一版：逐行抄录，行号映射错位——VLM 会把
+  OCR 碎片并成整句，已被 `fix_pages5_bubbles.py` 取代）、`align_textfix_abandoned.py`（字符级/气泡级
+  对齐方案：短中文片段字符重叠太多，整页塌成一组，已弃用；最终改用「让 VLM 直接输出气泡→行号映射」）
 
-> 留在 `tools/util/` 的 28 个是**当前流程在用**的，每个在 `docs/REPO.md` 第二节有一句话说明。
+> 留在 `tools/util/` 的是**当前流程在用**的，每个在 `docs/REPO.md` 第二节有一句话说明。
