@@ -54,6 +54,9 @@ models/*.onnx
 
 # 清理回收站（确认无误后手动删）
 _trash/
-# 真值表配图是交付物，强制入库
-!chars/真值表.png
-!data/refs/*.jpg
+# 真值表配图含原书角色裁切图 → 公开仓库不入库（本地保留，需要时手动加）
+# chars/真值表.png / chars/真值表_附录.png / data/refs/*.jpg
+
+# 自绘的管线图与纯数据图表（无版权素材）→ 入库
+!docs/img/*.png
+!docs/img/*.svg

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <style>
+    .box { fill: #f7f9fc; stroke: #b9c4d4; stroke-width: 1.2; rx: 8; }
+    .main { fill: #e8f0fb; stroke: #4c78a8; stroke-width: 1.6; rx: 8; }
+    .out  { fill: #eaf6ec; stroke: #54a24b; stroke-width: 1.4; rx: 8; }
+    .warn { fill: #fdf3e3; stroke: #e8a33d; stroke-width: 1.4; rx: 8; }
+    .t    { font-size: 13px; fill: #1f2933; }
+    .tb   { font-size: 13.5px; font-weight: 600; fill: #16222e; }
+    .s    { font-size: 11px; fill: #5a6b7d; }
+    .ar   { stroke: #7d8da3; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+    .lab  { font-size: 10.5px; fill: #5a6b7d; }
+  </style>
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7d8da3"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#16222e">解读流水线（一页 → 结构化记录）</text>
+
+  <!-- 输入 -->
+  <rect class="box" x="20" y="52" width="140" height="58"/>
+  <text class="tb" x="32" y="76">漫画页 / EPUB</text>
+  <text class="s" x="32" y="95">原书不入库</text>
+
+  <rect class="main" x="20" y="128" width="140" height="52"/>
+  <text class="tb" x="32" y="152">OCR 文本行</text>
+  <text class="s" x="32" y="170">data/ocr.jsonl</text>
+
+  <rect class="main" x="20" y="198" width="140" height="52"/>
+  <text class="tb" x="32" y="222">画面结构</text>
+  <text class="s" x="32" y="240">格 / 人物 / 动作</text>
+
+  <rect class="main" x="20" y="268" width="140" height="52"/>
+  <text class="tb" x="32" y="292">切头（YOLO）</text>
+  <text class="s" x="32" y="310">heads_v4</text>
+
+  <!-- B/C/D/E/F/G -->
+  <rect class="main" x="205" y="52" width="150" height="58"/>
+  <text class="tb" x="218" y="76">B 台词层</text>
+  <text class="s" x="218" y="95">气泡挂格 · 几何聚类</text>
+
+  <rect class="main" x="205" y="128" width="150" height="58"/>
+  <text class="tb" x="218" y="152">C 联合判定</text>
+  <text class="s" x="218" y="171">谁在场 · 谁说了哪句</text>
+
+  <rect class="main" x="205" y="204" width="150" height="58"/>
+  <text class="tb" x="218" y="228">D 身份链接</text>
+  <text class="s" x="218" y="247">只信权威头框判定</text>
+
+  <rect class="main" x="205" y="280" width="150" height="58"/>
+  <text class="tb" x="218" y="304">E 叙事层</text>
+  <text class="s" x="218" y="323">每页一张剧情卡</text>
+
+  <rect class="box" x="205" y="356" width="150" height="52"/>
+  <text class="tb" x="218" y="378">F 校验层</text>
+  <text class="s" x="218" y="396">四查 · 冲突 0</text>
+
+  <!-- 真值表 -->
+  <rect class="out" x="405" y="128" width="165" height="90"/>
+  <text class="tb" x="418" y="154">唯一真值表</text>
+  <text class="s" x="418" y="176">data/truth_final.json</text>
+  <text class="s" x="418" y="194">245 条人工确认</text>
+  <text class="s" x="418" y="212">清凝·老君·无限·玄离·明王</text>
+
+  <rect class="warn" x="405" y="280" width="165" height="58"/>
+  <text class="tb" x="418" y="304">口径 A</text>
+  <text class="s" x="418" y="323">没依据就标「未认出」</text>
+
+  <!-- 产出 -->
+  <rect class="out" x="620" y="52" width="175" height="58"/>
+  <text class="tb" x="633" y="76">逐格台本</text>
+  <text class="s" x="633" y="95">格 → 说话人 → 原文</text>
+
+  <rect class="out" x="620" y="128" width="175" height="58"/>
+  <text class="tb" x="633" y="152">人物身份表</text>
+  <text class="s" x="633" y="171">确认 / 疑似 / 未认出</text>
+
+  <rect class="out" x="620" y="204" width="175" height="58"/>
+  <text class="tb" x="633" y="228">剧情卡</text>
+  <text class="s" x="633" y="247">场景 · 要旨 · 在场</text>
+
+  <rect class="out" x="620" y="280" width="175" height="58"/>
+  <text class="tb" x="633" y="304">待确认拼图</text>
+  <text class="s" x="633" y="323">人工一眼判定</text>
+
+  <rect class="out" x="620" y="356" width="175" height="52"/>
+  <text class="tb" x="633" y="378">交付 PNG / PDF</text>
+  <text class="s" x="633" y="396">md2png</text>
+
+  <!-- 连线 -->
+  <path class="ar" d="M160,81 L205,81"/>
+  <path class="ar" d="M160,154 L205,154"/>
+  <path class="ar" d="M160,224 L205,224"/>
+  <path class="ar" d="M160,294 L205,294"/>
+  <path class="ar" d="M280,110 L280,128"/>
+  <path class="ar" d="M280,186 L280,204"/>
+  <path class="ar" d="M280,262 L280,280"/>
+  <path class="ar" d="M280,338 L280,356"/>
+  <path class="ar" d="M355,160 L405,160"/>
+  <path class="ar" d="M355,232 L405,185"/>
+  <path class="ar" d="M355,300 L405,300"/>
+  <path class="ar" d="M570,160 L620,81"/>
+  <path class="ar" d="M570,170 L620,150"/>
+  <path class="ar" d="M570,180 L620,225"/>
+  <path class="ar" d="M570,300 L620,300"/>
+  <path class="ar" d="M707,338 L707,356"/>
+  <path class="ar" d="M280,382 L620,382"/>
+
+  <text class="lab" x="363" y="152">继承身份</text>
+  <text class="lab" x="362" y="224">门限/分位</text>
+  <text class="lab" x="556" y="62">产物</text>
+  <text class="lab" x="286" y="404">整条链路的产物最终落到交付图</text>
+</svg>
