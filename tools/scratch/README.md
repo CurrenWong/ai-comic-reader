@@ -109,6 +109,10 @@
 - audit_models_used.py —— 盘点**完整方法**用到的全部模型 + 全书规模（1028 页 / 102 章）
   （用于纠正"本地复用=不要模型"的误导表述：A 层分格每页 1 次视觉调用、C 层每页 1 次、E 层每 5 页 1 次文本调用）
 - check_A_layer.py —— 查 A 层（分格层）在项目里的定义，以及五页产物是否已进仓库
+- dig_model_scores.py —— 汇总三模型各自表现与集成口径自检数字（文章「为什么三个模型一起投票」那节的出处）
+- dig_embedding_code.py —— 从 `step06b_head_identity.py` 提取编码/集成实现细节（模型 ID、维度、白化、门限）
+- dig_render_sheets.py —— 从 `tools/interp/render_sheets.py` 提取「解读框版」的版式公式
+  （画面区高 = 原页高 × min(2.0, 1100/页宽)，台本文字从 `H2+34` 开始）—— 裁样张就靠它
 
 > 提醒：`data/tmp/` **不在 git 里**（.gitignore），所以上面脚本依赖的 `data/tmp/interp5c/` 对外不可见；
 > 对外引用请用仓库内的 `docs/五页解读流程测试_完整重跑.md` 与 `docs/P0试点报告_5页.md`。
