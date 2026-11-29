@@ -7,7 +7,7 @@ import shutil
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'chars/头图聚类/v4'
 man = json.load(io.open('data/tmp/v4_sheets.json', encoding='utf-8'))
 keep = {os.path.basename(m['path']) for m in man}

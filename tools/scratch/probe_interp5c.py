@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-B = r'D:\Project\AI_comic_reader\data\tmp\interp5c'
+B = r'%REPO%\data\tmp\interp5c'
 
 
 def load(n):

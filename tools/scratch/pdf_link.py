@@ -6,7 +6,7 @@ import re
 import subprocess
 import time
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 pdf = 'data/tmp/tf_upload/interp_all_in_one.pdf'
 for i in range(4):
     r = subprocess.run(['curl', '-s', '-X', 'POST', '-F', 'file=@%s' % pdf,

@@ -2,7 +2,7 @@
 import zipfile, re, io, os, collections
 from PIL import Image
 
-PATH = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\89c1ff805ba3097278fbfa9e.epub'
+PATH = r'%WORKSPACE%\media\89c1ff805ba3097278fbfa9e.epub'
 OUT = os.path.dirname(os.path.abspath(__file__))
 z = zipfile.ZipFile(PATH)
 names = z.namelist()

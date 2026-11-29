@@ -6,7 +6,7 @@ import os
 import shutil
 import time
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 clusters = {c['id']: c for c in json.load(open('data/tmp/clusters_v2.json', encoding='utf-8'))}
 rows = {r['id']: r for r in json.load(open('data/tmp/auto_labels_v3.json', encoding='utf-8'))}

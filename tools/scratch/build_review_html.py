@@ -11,7 +11,7 @@ import io
 import json
 import os
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 
 clusters = json.load(open('data/tmp/clusters_v2.json', encoding='utf-8'))

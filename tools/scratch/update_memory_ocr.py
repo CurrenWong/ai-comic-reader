@@ -2,8 +2,8 @@
 """记忆：OCR 词频找角色 + 文档路径。"""
 import io
 
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
 
 c = io.open(COLD, encoding='utf-8').read()
 ADD = """

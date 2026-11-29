@@ -8,7 +8,7 @@ import sys
 import types
 import importlib.machinery
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 if 'torchaudio' not in sys.modules:
     try:
         import torchaudio  # noqa

@@ -2,7 +2,7 @@
 import re, zipfile, os
 import xml.etree.ElementTree as ET
 NS = {'opf': 'http://www.idpf.org/2007/opf', 'c': 'urn:oasis:names:tc:opendocument:xmlns:container'}
-z = zipfile.ZipFile(r'D:\Project\AI_comic_reader\src\book.epub')
+z = zipfile.ZipFile(r'%REPO%\src\book.epub')
 opf_path = ET.fromstring(z.read('META-INF/container.xml')).find('.//c:rootfile', NS).get('full-path')
 opf = ET.fromstring(z.read(opf_path))
 base = os.path.dirname(opf_path)

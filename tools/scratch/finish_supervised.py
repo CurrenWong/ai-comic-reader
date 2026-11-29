@@ -2,7 +2,7 @@
 """记录：第一个通过验证的自动方法（有监督归属），并给报告补结论。"""
 import io
 
-P = r'D:\Project\AI_comic_reader\chars\头图聚类\有监督归属实验.md'
+P = r'%REPO%\chars\头图聚类\有监督归属实验.md'
 s = io.open(P, encoding='utf-8').read()
 add = """
 ---
@@ -50,7 +50,7 @@ if '第一个通过留一验证的自动方法' not in s:
     io.open(P, 'w', encoding='utf-8').write(s.rstrip() + '\n' + add)
     print('报告已补结论')
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add2 = """
 ---

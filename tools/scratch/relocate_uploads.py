@@ -5,8 +5,8 @@ import io
 import os
 import shutil
 
-MEDIA = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media'
-DST = r'D:\Project\AI_comic_reader\src\_uploads_2026-11-27'
+MEDIA = r'%WORKSPACE%\media'
+DST = r'%REPO%\src\_uploads_2026-11-27'
 os.makedirs(DST, exist_ok=True)
 MIN = 20 * 1024 * 1024
 moved = []

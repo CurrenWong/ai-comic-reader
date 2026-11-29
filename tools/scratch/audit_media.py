@@ -2,7 +2,7 @@
 """列出 media/ 下各子目录占用，找出还在吃配额的大头。"""
 import os
 
-root = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media'
+root = r'%WORKSPACE%\media'
 
 
 def size_of(p):

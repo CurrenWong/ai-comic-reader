@@ -6,7 +6,7 @@ import os
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 for tag in ['emb_siglipbasepatch16224', 'emb_extra_siglipbasepatch16224',
             'panel_emb_siglip', 'emb_clipvitbasepatch32', 'emb_dinov2small']:

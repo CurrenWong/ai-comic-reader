@@ -7,7 +7,7 @@ import os
 import shutil
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 SRC = 'data/tmp/interp5c'
 WORK = 'data/tmp/tf_upload'
 os.makedirs(WORK, exist_ok=True)

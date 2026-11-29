@@ -7,7 +7,7 @@ import zipfile
 
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 bad = []
 print('=== 渲染产物 ===')
 for p in ['docs/png/故事主线.png'] + sorted(glob.glob('docs/png/逐话梗概_p*.png')):

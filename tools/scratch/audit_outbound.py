@@ -2,7 +2,7 @@
 """统计外发暂存区占用（排查发送配额超限）。"""
 import os
 
-root = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\outbound'
+root = r'%WORKSPACE%\media\outbound'
 tot = 0
 files = []
 for dp, _, fs in os.walk(root):

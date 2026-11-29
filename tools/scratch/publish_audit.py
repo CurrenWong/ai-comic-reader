@@ -7,7 +7,7 @@ import re
 import subprocess
 from collections import Counter
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 
 

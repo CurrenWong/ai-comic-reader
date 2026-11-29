@@ -20,7 +20,7 @@ try:
 except Exception:
     pass
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 torch.set_num_threads(os.cpu_count() or 8)

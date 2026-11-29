@@ -2,7 +2,7 @@
 """把 MEMORY.md 压到 200 行以内（并掉两处冗余）。"""
 import io
 
-P = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+P = r'%WORKSPACE%\MEMORY.md'
 s = io.open(P, encoding='utf-8').read()
 reps = [
     ('- **聚类方法**：`tools/util/cluster_heads.py` = scipy **层次聚类 + 固定阈值切树**\n'

@@ -12,7 +12,7 @@ import os
 import numpy as np
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 CHAR_TAGS = {'清凝': ['black_hair', 'hair_ribbon'],

@@ -8,7 +8,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 print('=' * 70)
 print('① 取证：切头方法（step06_heads.py）')

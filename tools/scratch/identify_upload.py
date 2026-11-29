@@ -12,7 +12,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 sys.path.insert(0, 'tools/pipeline')
 try:
     import stub_torchaudio  # noqa
@@ -20,7 +20,7 @@ except Exception:
     pass
 from transformers import AutoProcessor, SiglipModel  # noqa
 
-NEW = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\2207131ceb7a45cc00887751.png'
+NEW = r'%WORKSPACE%\media\2207131ceb7a45cc00887751.png'
 im = Image.open(NEW)
 print('上传图：%s  %s  %.2f MB' % (im.size, im.mode,
                                  os.path.getsize(NEW) / 1048576))

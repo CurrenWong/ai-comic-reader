@@ -6,7 +6,7 @@ import os
 import shutil
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 log = []
 
 

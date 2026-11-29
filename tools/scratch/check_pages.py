@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 f2p = {}
 for line in io.open('data/tmp/heads_full.jsonl', encoding='utf-8'):

@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 C = json.load(io.open('data/clusters/heads_v4_t016_groupsplit.json',
                       encoding='utf-8'))['clusters']
 man = json.load(io.open('data/tmp/v4_sheets.json', encoding='utf-8'))

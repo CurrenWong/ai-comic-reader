@@ -6,7 +6,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 rows = []
 for line in io.open('data/tmp/heads_full.jsonl', encoding='utf-8'):

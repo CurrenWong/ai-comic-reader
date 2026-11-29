@@ -14,7 +14,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 OUT = 'chars/未知角色候选'

@@ -5,7 +5,7 @@ import json
 import os
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PG = 957
 C = {int(k): v for k, v in json.load(io.open('data/tmp/interp5/c_layer.json',
                                             encoding='utf-8')).items()}

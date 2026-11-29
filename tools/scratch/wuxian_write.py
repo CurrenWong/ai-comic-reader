@@ -10,7 +10,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 # 1) 取这三页的无限
 PAGES = {227, 228, 230}

@@ -2,7 +2,7 @@
 """压缩 MEMORY.md 的项目段，回到预算内（≤200 行）。"""
 import io
 
-P = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+P = r'%WORKSPACE%\MEMORY.md'
 s = io.open(P, encoding='utf-8').read()
 old_start = '## AI漫画解读（D:\\Project\\AI_comic_reader）'
 i = s.find(old_start)

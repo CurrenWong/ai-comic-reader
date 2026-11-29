@@ -6,7 +6,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 seeds = json.load(open('data/truth_seeds.json', encoding='utf-8'))
 desc_of, page_of = {}, {}

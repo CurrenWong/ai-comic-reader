@@ -6,7 +6,7 @@ import os
 import re
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 final = json.load(open('data/truth_final.json', encoding='utf-8'))
 page_of, desc_of = {}, {}

@@ -2,7 +2,7 @@
 """把 AI漫画解读 的项目状态更新到最新（真值表 163 条 + 聚类方法 + 硬结论）。"""
 import io
 
-P = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+P = r'%WORKSPACE%\MEMORY.md'
 s = io.open(P, encoding='utf-8').read()
 
 OLD_START = '## AI漫画解读（D:\\Project\\AI_comic_reader）'

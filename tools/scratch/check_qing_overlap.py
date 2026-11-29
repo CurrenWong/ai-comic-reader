@@ -7,7 +7,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 pf = json.load(open('data/names_k_files.json', encoding='utf-8'))
 pg = {}

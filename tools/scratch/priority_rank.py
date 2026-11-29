@@ -10,7 +10,7 @@ import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 OUT = 'chars/未知池排序'
 F_T = ImageFont.truetype('C:/Windows/Fonts/msyh.ttc', 17)

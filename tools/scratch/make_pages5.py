@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/gallery5'
 os.makedirs(OUT, exist_ok=True)
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))

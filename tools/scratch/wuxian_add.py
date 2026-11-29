@@ -7,7 +7,7 @@ import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 # 1) 找 p542 与 p541 上「深蓝发 + 头带」的头
 TARGET = {541, 542}

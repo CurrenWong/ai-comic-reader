@@ -2,7 +2,7 @@
 """记忆：OCR 空间匹配定位 + 最终优先级。"""
 import io
 
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
 c = io.open(COLD, encoding='utf-8').read()
 ADD = """
 

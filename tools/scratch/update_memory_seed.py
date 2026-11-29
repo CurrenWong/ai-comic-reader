@@ -2,7 +2,7 @@
 """记忆：圈人→扩样流程的验证数字 + 工具。"""
 import io
 
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
 c = io.open(COLD, encoding='utf-8').read()
 ADD = """
 

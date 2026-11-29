@@ -6,7 +6,7 @@ import os
 import subprocess
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 bad = []
 
 print('=== ① 三样是否确已移出顶层 ===')

@@ -4,7 +4,7 @@ import io
 import os
 import re
 
-MEM = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+MEM = r'%WORKSPACE%\MEMORY.md'
 s = io.open(MEM, encoding='utf-8').read()
 old = '- **唯一真值表 = `data/truth_final.json`**（48 条：清凝10 / 老君10 / 无限18 / 玄离10）。'
 new = ('- **唯一真值表 = `data/truth_final.json`**（**118 条：清凝80 / 老君10 / 无限18 / 玄离10**，'
@@ -16,7 +16,7 @@ elif '48 条：清凝10' in s:
 io.open(MEM, 'w', encoding='utf-8').write(s)
 print('MEMORY.md 已更新')
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add = """
 ---

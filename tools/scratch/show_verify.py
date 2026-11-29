@@ -3,7 +3,7 @@
 import io
 import json
 
-r = json.load(io.open(r'D:\Project\AI_comic_reader\data\tmp\verify_full.json',
+r = json.load(io.open(r'%REPO%\data\tmp\verify_full.json',
                       encoding='utf-8'))
 P = ['清凝', '老君', '无限', '玄离']
 print('锚点：%d' % list(r.values())[0]['n'])

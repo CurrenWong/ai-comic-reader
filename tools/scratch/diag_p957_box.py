@@ -6,7 +6,7 @@ import os
 import re
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PAGE = int(os.environ.get('PG', '957'))
 D = json.load(io.open('data/tmp/interp5c/d_layer.json', encoding='utf-8'))
 print('=== d_layer.json 中 page=%d ===' % PAGE)

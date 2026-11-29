@@ -11,7 +11,7 @@ import os
 import shutil
 import time
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 bk = sorted(glob.glob('data/names_k.json.bak-*'))[-1]
 names = json.load(open(bk, encoding='utf-8'))

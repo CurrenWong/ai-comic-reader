@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 rep = json.load(open('data/tmp/verify_report.json', encoding='utf-8'))
 MARK = '## SigLIP 在干净锚点上的真实成绩'

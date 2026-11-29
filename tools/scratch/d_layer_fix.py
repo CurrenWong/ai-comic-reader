@@ -21,7 +21,7 @@ if 'torchaudio' not in sys.modules:
 import numpy as np
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 hf = json.load(io.open('data/tmp/emb_siglipbasepatch16224.json', encoding='utf-8'))
 H = np.load('data/tmp/emb_siglipbasepatch16224.npy')

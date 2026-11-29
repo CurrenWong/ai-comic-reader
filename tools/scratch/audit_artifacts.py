@@ -6,7 +6,7 @@ import os
 import time
 import zipfile
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 D = 'data/tmp/interp5c'
 A_TIME = os.path.getmtime('tools/scratch/apply_policy_A.py')  # 口径A脚本落盘时刻≈A生效
 print('口径 A 生效参照时刻：%s\n' % time.strftime('%m-%d %H:%M', time.localtime(A_TIME)))

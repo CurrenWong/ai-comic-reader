@@ -2,7 +2,7 @@
 """更新 MEMORY.md：加「报告发 PNG」偏好 + 有监督方法成功；并压回 200 行内。"""
 import io
 
-P = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+P = r'%WORKSPACE%\MEMORY.md'
 s = io.open(P, encoding='utf-8').read()
 
 # 1) 交付物行 + PNG 偏好

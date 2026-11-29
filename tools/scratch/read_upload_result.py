@@ -5,7 +5,7 @@ import json
 import os
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 for f in ['data/tmp/upload_zip.json', 'data/tmp/upload_png.json']:
     if not os.path.exists(f):
         print('--- %s 缺失 ---' % f)

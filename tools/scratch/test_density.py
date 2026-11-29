@@ -11,7 +11,7 @@ import os
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 
 e = np.load('data/tmp/emb_siglipbasepatch16224.npy')

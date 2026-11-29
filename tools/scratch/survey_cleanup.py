@@ -2,7 +2,7 @@
 """摸底：头图目录、data/tmp 体积、chars 下的 HTML、tools 下的脚本。"""
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 
 def size(p):

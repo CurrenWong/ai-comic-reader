@@ -10,7 +10,7 @@ import json
 import os
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 

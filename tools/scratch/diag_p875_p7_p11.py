@@ -9,7 +9,7 @@ from collections import defaultdict
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PG = 875
 TAU = 0.90
 C = {int(k): v for k, v in json.load(io.open('data/tmp/interp5/c_layer.json',

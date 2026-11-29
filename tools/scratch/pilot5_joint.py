@@ -9,7 +9,7 @@ import os
 import sys
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 sys.path.insert(0, os.path.join(os.getcwd(), 'tools', 'pipeline'))
 OUT = 'data/tmp/pilot5'
 os.makedirs(OUT, exist_ok=True)

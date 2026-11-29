@@ -3,7 +3,7 @@ import os
 
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 im = Image.open('chars/真值表.png').convert('RGB')
 print('原图', im.size, os.path.getsize('chars/真值表.png') // 1024, 'KB')
 im2 = im.copy()

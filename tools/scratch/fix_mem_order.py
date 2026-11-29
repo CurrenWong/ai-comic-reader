@@ -2,7 +2,7 @@
 """把追加在文件尾的笔记块移到 <!-- notes:auto --> 之前（符合该日记格式约定）。"""
 import io
 
-p = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\2026-11-28.md'
+p = r'%WORKSPACE%\memory\2026-11-28.md'
 t = io.open(p, encoding='utf-8').read()
 MARK = '<!-- notes:auto -->'
 END = '<!-- /notes:auto -->'

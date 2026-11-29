@@ -13,7 +13,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 COLOR = {'清凝': (30, 100, 220), '老君': (200, 40, 40),

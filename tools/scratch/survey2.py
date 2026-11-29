@@ -3,7 +3,7 @@
 import os
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 for d in ['chars/gallery', 'chars/temp/thumbs', 'chars/temp/sheets', 'data/tmp/crops',
           'data/tmp/faces', 'data/tmp/mplcache']:

@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import time
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 pdf_link = io.open('data/tmp/pdf_link.txt', encoding='utf-8').read().strip()
 lp = 'data/tmp/tf_upload/links.md'
 t = io.open(lp, encoding='utf-8').read()
@@ -39,7 +39,7 @@ if new_links:
     print('校验: HTTP %s' % (v.stdout or '').strip())
 
 # 同步到 Y 盘
-Y = r'\\192.168.31.36\Data\copawdata'
+Y = r'%NAS%\copawdata'
 for src, name in [('data/tmp/tf_upload/interp_all_in_one.pdf', 'interp_all_in_one.pdf'),
                   (lp, 'links.md')]:
     d = os.path.join(Y, name)

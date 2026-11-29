@@ -5,7 +5,7 @@ import io
 import os
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 src = subprocess.run(['git', 'show', '0da1d6f:tools/util/heads_yolo_verify.py'],
                      capture_output=True, text=True, encoding='utf-8').stdout
 assert 'heads_yolo_verify' or 'head_v20s_model' in src, 'git 取回失败'

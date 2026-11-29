@@ -2,7 +2,7 @@
 """把「相似度饱和、簇级分组不可行」这个结论记入 FINDINGS.md。"""
 import io
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add = """
 ---

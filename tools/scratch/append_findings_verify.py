@@ -2,7 +2,7 @@
 """把本轮复验结果追加到 docs/FINDINGS.md。"""
 import io
 
-P = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+P = r'%REPO%\docs\FINDINGS.md'
 SEC = """
 ---
 

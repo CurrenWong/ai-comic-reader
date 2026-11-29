@@ -13,7 +13,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 sys.path.insert(0, 'tools/pipeline')
 try:
     import stub_torchaudio  # noqa

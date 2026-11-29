@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 LAOJUN = ['0035_2_1', '0035_3_1', '0088_3_1', '0088_4_2', '0236_5_1', '0305_6_2',

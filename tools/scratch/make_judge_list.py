@@ -6,7 +6,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/pilot5'
 FIN = json.load(io.open(os.path.join(OUT, 'final.json'), encoding='utf-8'))
 OTHER = '其他未知角色'

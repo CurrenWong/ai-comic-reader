@@ -4,7 +4,7 @@ import io
 import os
 import shutil
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 DST = r'Y:\copawdata'
 SRC_DIR = os.path.join(ROOT, 'data', 'tmp', 'interp5c')
 os.makedirs(DST, exist_ok=True)

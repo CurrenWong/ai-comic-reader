@@ -10,7 +10,7 @@ import os
 import sys
 import time
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'util'))
 import stub_torchaudio  # noqa: F401,E402

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""把交付物复制到 Y: 对应的实际位置（UNC \\192.168.31.36\Data\copawdata），
+"""把交付物复制到 Y: 对应的实际位置（UNC %NAS%\copawdata），
    并尝试修复失效的 Y: 映射。"""
 import io
 import os
 import shutil
 import subprocess
 
-ROOT = r'D:\Project\AI_comic_reader'
-UNC = r'\\192.168.31.36\Data\copawdata'
+ROOT = r'%REPO%'
+UNC = r'%NAS%\copawdata'
 SRC_DIR = os.path.join(ROOT, 'data', 'tmp', 'interp5c')
 os.makedirs(UNC, exist_ok=True)
 print('目标目录：%s' % UNC)
@@ -54,7 +54,7 @@ print('已复制 %d 个文件' % n)
 r = subprocess.run(['net', 'use', 'Y:', '/delete'], capture_output=True, text=True,
                    encoding='gbk', errors='replace')
 print('解除旧映射:', (r.stdout or r.stderr).strip().splitlines()[-1:] if (r.stdout or r.stderr) else '')
-r2 = subprocess.run(['net', 'use', 'Y:', r'\\192.168.31.36\Data'], capture_output=True, text=True,
+r2 = subprocess.run(['net', 'use', 'Y:', r'\\<nas-host>\Data'], capture_output=True, text=True,
                     encoding='gbk', errors='replace')
 print('重新映射:', (r2.stdout or r2.stderr).strip())
 print('\n目标目录内容：')

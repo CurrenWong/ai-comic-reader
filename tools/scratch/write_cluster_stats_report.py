@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 st = json.load(io.open('data/clusters/cluster_stats.json', encoding='utf-8'))
 final = json.load(io.open('data/truth_final.json', encoding='utf-8'))

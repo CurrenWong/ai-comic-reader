@@ -4,7 +4,7 @@ import io
 import os
 import shutil
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 D = 'data/tmp/interp5c'
 MOVE = [(f, '_stale_preA') for f in ['五页解读_完整重跑.zip', '五页解读框版v2.zip',
                                      '五页解读框版v3.zip', '补切头_抽查_18个.jpg']] + \

@@ -2,7 +2,7 @@
 """热层瘦身：AI漫画解读段落压缩 + 清掉自相矛盾的旧句 + 更新项目状态表行。"""
 import io
 
-P = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+P = r'%WORKSPACE%\MEMORY.md'
 s = io.open(P, encoding='utf-8').read()
 before = (len(s.splitlines()), len(s.encode('utf-8')) / 1024)
 

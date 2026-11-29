@@ -4,7 +4,7 @@ import io
 import os
 import re
 
-d = r'C:\Users\curre\.copaw\workspaces\J6c4mu\skills\send-files-tmpfile'
+d = r'%WORKSPACE%\skills\send-files-tmpfile'
 print('skill 目录:', d)
 for dp, _, fs in os.walk(d):
     for f in fs:

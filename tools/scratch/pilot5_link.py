@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/pilot5'
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 RES = json.load(io.open(os.path.join(OUT, 'vlm_results.json'), encoding='utf-8'))

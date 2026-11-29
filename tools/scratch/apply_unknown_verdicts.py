@@ -19,7 +19,7 @@ import os
 import subprocess
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 BUCKET = '未知角色'
 
 

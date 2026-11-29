@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 from rapidocr_onnxruntime import RapidOCR
 
-PATH = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\89c1ff805ba3097278fbfa9e.epub'
+PATH = r'%WORKSPACE%\media\89c1ff805ba3097278fbfa9e.epub'
 z = zipfile.ZipFile(PATH)
 pages = ['images/%05d.jpeg' % i for i in range(200, 212)]
 

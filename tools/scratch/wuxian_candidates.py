@@ -13,7 +13,7 @@ from collections import defaultdict
 import numpy as np
 from PIL import Image, ImageOps, ImageDraw
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PERSONS = ['清凝', '老君', '无限', '玄离', '明王']
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 

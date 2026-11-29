@@ -5,7 +5,7 @@ import io
 import json
 import os
 
-B = r'D:\Project\AI_comic_reader\data\tmp\interp5c'
+B = r'%REPO%\data\tmp\interp5c'
 c = json.load(io.open(os.path.join(B, 'c_layer.json'), encoding='utf-8'))
 d = json.load(io.open(os.path.join(B, 'd_layer.json'), encoding='utf-8'))
 p48 = c['48']
@@ -28,5 +28,5 @@ for pk, pv in c.items():
     print('  p%s lines=%d 带text=%d people=%d' % (pk, len(ls), wt, len(pv.get('people', []))))
 print('\n--- 仓库里可能的 B 层台词文件 ---')
 for pat in ['data/tmp/*b_layer*', 'data/tmp/**/b_layer*', 'data/ocr*', 'data/tmp/*ocr*']:
-    for f in glob.glob(os.path.join(r'D:\Project\AI_comic_reader', pat), recursive=True)[:10]:
+    for f in glob.glob(os.path.join(r'%REPO%', pat), recursive=True)[:10]:
         print('  ', f)

@@ -5,7 +5,7 @@ import os
 import subprocess
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 # 清单脚本里已确认的簇要跟着更新
 P = 'tools/scratch/write_sheet_index.py'
@@ -16,7 +16,7 @@ if old in s:
     io.open(P, 'w', encoding='utf-8').write(s.replace(old, new))
     print('已更新清单脚本的已确认簇集合')
 
-PY = r'C:\Users\curre\.conda\envs\copaw\python.exe'
+PY = r'python'
 for cmd in [['tools/util/cluster_stats.py'],
             ['tools/scratch/write_cluster_stats_report.py'],
             ['tools/scratch/write_sheet_index.py'],

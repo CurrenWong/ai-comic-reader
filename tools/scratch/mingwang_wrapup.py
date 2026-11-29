@@ -9,7 +9,7 @@ import re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 T = 'data/truth_final.json'
 t = json.load(io.open(T, encoding='utf-8'))
 H4 = 'chars/temp/heads_v4/'

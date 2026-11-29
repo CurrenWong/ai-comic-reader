@@ -9,7 +9,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 truth = json.load(open('data/truth_v3.json', encoding='utf-8'))
 assign = truth['assign']

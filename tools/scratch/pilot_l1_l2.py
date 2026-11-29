@@ -9,7 +9,7 @@ import os
 import re
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PILOT = ['ch002-〇一清凝', 'ch005-〇四玄离', 'ch027-二六无限']
 
 # ---------- 载入 ----------

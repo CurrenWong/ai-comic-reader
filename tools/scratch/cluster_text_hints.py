@@ -9,7 +9,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 
 desc_of = {}

@@ -8,7 +8,7 @@ import json
 import os
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/pilot5'
 
 

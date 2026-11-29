@@ -6,7 +6,7 @@ import os
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 P = np.load('data/tmp/tag_prob_r224.npy').astype('float32')
 tags = [r.split(',')[1] for r in io.open(

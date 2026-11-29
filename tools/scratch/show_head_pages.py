@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PG = int(sys.argv[1] if len(sys.argv) > 1 else 957)
 rows = [json.loads(l) for l in io.open('data/heads_v4.jsonl', encoding='utf-8') if l.strip()]
 for r in rows:

@@ -19,7 +19,7 @@ import os
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 pos = {str(p): [e['file'] for e in v['entries']] for p, v in T['person'].items()}
 CH = sorted(pos)

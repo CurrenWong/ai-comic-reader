@@ -5,7 +5,7 @@ import json
 import os
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 
 def sh(*a):

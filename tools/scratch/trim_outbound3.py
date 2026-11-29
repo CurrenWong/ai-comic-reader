@@ -3,8 +3,8 @@
 import os
 import shutil
 
-OUT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\outbound'
-DST = r'D:\Project\AI_comic_reader\_trash\2026-11-27\outbound_media\outbound'
+OUT = r'%WORKSPACE%\media\outbound'
+DST = r'%REPO%\_trash\2026-11-27\outbound_media\outbound'
 os.makedirs(DST, exist_ok=True)
 KEEP = {'五页解读_口径A全套.zip', '解读流水线.png', 'p0718_p与h对照.jpg',
         'p0875_解读框版v2.jpg', 'p0957_解读框版v2.jpg', 'p0957_p与h对照.jpg',

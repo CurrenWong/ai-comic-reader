@@ -4,7 +4,7 @@
 import io
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 E = [
  ('docs/REPO.md',

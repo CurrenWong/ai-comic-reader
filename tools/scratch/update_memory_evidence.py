@@ -2,8 +2,8 @@
 """记忆：标签后验零成本技巧 + 证据表 + 待人眼队列（按实际文本改写）。"""
 import io
 
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
 
 s = io.open(HOT, encoding='utf-8').read()
 old = ("- **标注走「原型」路线**（非聚类）：每人 12 张代表照 → 最近原型判定 + margin 弃权；"

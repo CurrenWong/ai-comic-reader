@@ -22,7 +22,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']

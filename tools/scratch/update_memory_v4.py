@@ -2,8 +2,8 @@
 """v4 定稿后更新记忆：热层指针 + 冷层第 8 节（含"我能看图"的重要更正）。"""
 import io
 
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
 
 s = io.open(HOT, encoding='utf-8').read()
 old = """- **聚类用 SigLIP-B、判定用 SigLIP-B⊕EVA02**（动画专用 tagger；无限 71%→86%）。

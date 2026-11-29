@@ -8,8 +8,8 @@ import sys
 import numpy as np
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
-UP = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\f5a0e02e1d98037d8d64e288.png'
+os.chdir(r'%REPO%')
+UP = r'%WORKSPACE%\media\f5a0e02e1d98037d8d64e288.png'
 
 im = Image.open(UP).convert('RGB')
 W, H = im.size

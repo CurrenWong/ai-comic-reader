@@ -7,7 +7,7 @@ import random
 
 import numpy as np
 
-p = r'D:\Project\AI_comic_reader\tools\util\spotcheck_direct.py'
+p = r'%REPO%\tools\util\spotcheck_direct.py'
 s = io.open(p, encoding='utf-8').read()
 
 s = s.replace("""CHAR_TAG = {'清凝': 'black_hair', '老君': 'headband',

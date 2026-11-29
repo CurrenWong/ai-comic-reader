@@ -2,7 +2,7 @@
 """记录第三种失败的自动归类法：剧情名字共现。"""
 import io
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add = """
 ---

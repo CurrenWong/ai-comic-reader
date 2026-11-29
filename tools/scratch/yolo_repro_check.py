@@ -5,7 +5,7 @@ import json
 import os
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PAGES = {48, 236, 718, 875, 957}
 
 

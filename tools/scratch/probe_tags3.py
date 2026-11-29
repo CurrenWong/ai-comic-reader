@@ -5,7 +5,7 @@ import io
 import subprocess
 import sys
 
-p = r'D:\Project\AI_comic_reader\data\tmp\selected_tags.csv'
+p = r'%REPO%\data\tmp\selected_tags.csv'
 rows = list(csv.reader(io.open(p, encoding='utf-8')))[1:]
 chars = [(r[0], r[1], int(r[3])) for r in rows if r[2] == '4']
 print('角色标签 %d 个，前 15 个示例:' % len(chars))

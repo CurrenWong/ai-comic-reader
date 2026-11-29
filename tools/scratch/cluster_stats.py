@@ -24,7 +24,7 @@ from scipy.spatial.distance import pdist
 matplotlib.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei']
 matplotlib.rcParams['axes.unicode_minus'] = False
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 H4 = 'chars/temp/heads_v4/'
 D = 0.10

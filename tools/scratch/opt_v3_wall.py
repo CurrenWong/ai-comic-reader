@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/pilot5'
 V = json.load(io.open(os.path.join(OUT, 'variants.json'), encoding='utf-8'))
 P = V['P']

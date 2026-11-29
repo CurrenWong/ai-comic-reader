@@ -4,7 +4,7 @@ import os
 
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 p = 'data/tmp/_quota_probe.png'
 Image.new('RGB', (64, 64), (30, 90, 170)).save(p)
 print('%s %d 字节' % (p, os.path.getsize(p)))

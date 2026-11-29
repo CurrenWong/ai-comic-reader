@@ -4,7 +4,7 @@ import io
 import os
 import shutil
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 DST = os.path.join(ROOT, '交付_2026-11-27')
 os.makedirs(DST, exist_ok=True)
 items = [

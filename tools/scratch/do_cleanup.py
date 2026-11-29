@@ -13,7 +13,7 @@ import os
 import shutil
 import time
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 TRASH = '_trash'
 os.makedirs(TRASH, exist_ok=True)
 log = []

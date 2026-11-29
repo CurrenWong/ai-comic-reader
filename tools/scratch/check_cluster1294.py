@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 
 unk = json.load(io.open('data/clusters/unknown_clusters.json', encoding='utf-8'))

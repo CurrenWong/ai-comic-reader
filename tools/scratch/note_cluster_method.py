@@ -2,7 +2,7 @@
 """记录：当前聚类方法 + 为什么不能用 HDBSCAN（附实测证据）。"""
 import io
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add = """
 ---

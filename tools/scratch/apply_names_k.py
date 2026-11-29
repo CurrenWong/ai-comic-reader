@@ -13,7 +13,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 cl = {c['id']: c for c in json.load(open('data/tmp/clusters_full.json', encoding='utf-8'))}
 

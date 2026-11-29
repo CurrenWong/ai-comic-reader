@@ -12,7 +12,7 @@ from collections import defaultdict
 
 from PIL import Image, ImageOps, ImageDraw
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 TARGETS = ['索灵', '郑先生', '周汝琦', '王先生', '李大夫', '老王', '潘铁右', '孙亚']
 
 # ---------- 1. 从 OCR 找名字出现的页 ----------

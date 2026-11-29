@@ -6,7 +6,7 @@ import os
 import re
 from collections import Counter
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 
 idx = json.load(io.open('data/index.json', encoding='utf-8'))['entries']

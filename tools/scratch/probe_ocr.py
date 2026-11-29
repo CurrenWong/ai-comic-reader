@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-R = r'D:\Project\AI_comic_reader'
+R = r'%REPO%'
 B = os.path.join(R, 'data', 'tmp', 'interp5c')
 p = os.path.join(R, 'data', 'ocr.jsonl')
 print('ocr.jsonl 大小 %.1f MB' % (os.path.getsize(p) / 1048576))

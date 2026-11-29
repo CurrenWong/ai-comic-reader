@@ -4,7 +4,7 @@ import glob
 import os
 import zipfile
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 ps = sorted(glob.glob('docs/png/逐话梗概_p*.png'))
 z = 'docs/png/逐话梗概_全5页.zip'
 with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as f:

@@ -12,7 +12,7 @@ import subprocess
 import sys
 from datetime import datetime
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 TP = 'data/truth_final.json'
 shutil.copy2(TP, 'data/tmp/truth_final.before_p513_full.json')
 T = json.load(io.open(TP, encoding='utf-8'))

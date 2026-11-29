@@ -4,7 +4,7 @@ import csv
 import io
 from collections import Counter
 
-p = r'D:\Project\AI_comic_reader\data\tmp\selected_tags.csv'
+p = r'%REPO%\data\tmp\selected_tags.csv'
 rows = list(csv.reader(io.open(p, encoding='utf-8')))
 body = rows[1:]
 print('前 20 行:', body[:20])

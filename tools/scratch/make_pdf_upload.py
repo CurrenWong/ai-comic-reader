@@ -8,7 +8,7 @@ import time
 
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 SRC = 'data/tmp/interp5c'
 PAGES = ['0048', '0236', '0718', '0875', '0957']
 FILES = [os.path.join(SRC, 'p%s_解读框版v2.jpg' % pg) for pg in PAGES]

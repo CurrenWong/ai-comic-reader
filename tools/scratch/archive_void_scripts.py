@@ -6,7 +6,7 @@ import io
 import os
 import shutil
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 VOID_PAT = ('names_k.json', 'names_k_files.json', 'truth_v2', 'truth_v3', 'truth_seeds')
 KEEP = {'make_truth_final.py', 'four_people_img.py', 'emb_report.py'}

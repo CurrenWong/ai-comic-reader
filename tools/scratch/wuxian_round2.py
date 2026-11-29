@@ -10,7 +10,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 names = json.load(open('data/names_k.json', encoding='utf-8'))
 seeds = names['无限']['files']

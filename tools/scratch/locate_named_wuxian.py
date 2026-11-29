@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 NAMES = ['p0228_1_1', 'p0230_2_1', 'p0219_1_1', 'p0220_4_1', 'p0514_2_1',
          'p0512_5_1', 'p0514_4_1', 'p0542_2_1', 'p0542_5_1', 'p0513_5_1',

@@ -11,9 +11,9 @@ import subprocess
 import sys
 import time
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
-PY = r'C:\Users\curre\.conda\envs\copaw\python.exe'
+PY = r'python'
 PAGES = [48, 236, 718, 875, 957]
 CHS = ['约定', '喜事', '出关', '聚集', '天真']
 BK = 'data/tmp/backup_flow'

@@ -5,7 +5,7 @@ import json
 import os
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 clusters = {c['id']: c for c in json.load(open('data/tmp/clusters_v2.json', encoding='utf-8'))}
 attrs = json.load(open('data/tmp/cluster_attrs_v3.json', encoding='utf-8'))

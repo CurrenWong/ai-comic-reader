@@ -7,7 +7,7 @@ import zipfile
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comc_reader'.replace('AI_comc_', 'AI_comic_'))
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 OUT = 'data/tmp/pilot5'
 FIN = json.load(io.open(os.path.join(OUT, 'final.json'), encoding='utf-8'))
 

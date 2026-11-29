@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 TP = 'data/truth_final.json'
 T = json.load(io.open(TP, encoding='utf-8'))
 C = json.load(io.open('data/tmp/wuxian_candidates.json', encoding='utf-8'))

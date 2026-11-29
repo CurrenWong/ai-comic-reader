@@ -7,7 +7,7 @@ from collections import Counter
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PERSONS = ['清凝', '老君', '无限', '玄离', '明王']
 hf = json.load(io.open('data/tmp/emb_siglipbasepatch16224.json', encoding='utf-8'))
 H = np.load('data/tmp/emb_siglipbasepatch16224.npy')

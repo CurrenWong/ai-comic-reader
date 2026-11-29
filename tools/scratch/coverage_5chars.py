@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))

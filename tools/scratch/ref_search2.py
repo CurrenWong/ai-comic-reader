@@ -23,7 +23,7 @@ try:
 except Exception:
     pass
 
-REF = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png'
+REF = r'%WORKSPACE%\media\59ec4787a867fd5620083abc.png'
 NAME = '明王'
 H4 = 'chars/temp/heads_v4/'
 

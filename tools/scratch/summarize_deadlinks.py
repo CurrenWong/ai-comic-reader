@@ -6,9 +6,9 @@ import re
 import subprocess
 from collections import Counter
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
-r = subprocess.run([r'C:\Users\curre\.conda\envs\copaw\python.exe',
+r = subprocess.run([r'python',
                     'tools/util/doc_link_check.py'],
                    capture_output=True, text=True, encoding='utf-8', errors='replace')
 lines = (r.stdout or '').splitlines()

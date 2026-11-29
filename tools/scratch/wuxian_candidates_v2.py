@@ -7,7 +7,7 @@ import os
 import numpy as np
 from PIL import Image, ImageOps, ImageDraw
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PERSONS = ['清凝', '老君', '无限', '玄离', '明王']
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 print('dropped_no_v4 结构：', json.dumps(T.get('dropped_no_v4'), ensure_ascii=False)[:400])

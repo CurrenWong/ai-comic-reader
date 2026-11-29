@@ -6,7 +6,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/gallery5'
 D = json.load(io.open('data/tmp/pages5.json', encoding='utf-8'))
 CH = ['清凝', '老君', '无限', '玄离', '明王', '未知角色']

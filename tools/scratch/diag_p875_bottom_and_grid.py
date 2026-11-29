@@ -7,7 +7,7 @@ import os
 import sys
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 sys.path.insert(0, os.path.join(os.getcwd(), 'tools', 'pipeline'))
 from PIL import Image  # noqa: E402
 import step06_heads as S  # noqa: E402

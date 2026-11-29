@@ -5,7 +5,7 @@ import json
 import os
 import re
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 C = json.load(io.open('data/tmp/interp5c/c_layer.json', encoding='utf-8'))
 D = json.load(io.open('data/tmp/interp5c/d_layer.json', encoding='utf-8'))

@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 rows = [json.loads(l) for l in io.open('data/heads_v4.jsonl', encoding='utf-8') if l.strip()]
 dup = [(r['page'], os.path.basename(h['file']), os.path.basename(h['dup_of']))
        for r in rows for h in (r.get('heads') or []) if h.get('dup_of')]

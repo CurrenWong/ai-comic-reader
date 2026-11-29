@@ -11,7 +11,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 COLS, ROWS = 12, 6                 # 每页最多 72 张
 CELL = 150
 FONT = ImageFont.truetype('C:/Windows/Fonts/msyh.ttc', 13)

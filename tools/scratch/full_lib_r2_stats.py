@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/pilot5'
 hf = json.load(io.open('data/tmp/emb_siglipbasepatch16224.json', encoding='utf-8'))
 H = np.load('data/tmp/emb_siglipbasepatch16224.npy').astype('float32')

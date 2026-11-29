@@ -4,7 +4,7 @@ import io
 import os
 import shutil
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 REPL = [
     ('| `tools/util/` | 28 个**当前在用**脚本（见第二节） |',
      '| `tools/util/` | **当前在用**脚本（逐个说明见第二节；数量以目录为准，不硬写） |'),

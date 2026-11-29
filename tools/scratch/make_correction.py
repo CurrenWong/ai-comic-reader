@@ -7,7 +7,7 @@ from collections import Counter
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 H4 = 'chars/temp/heads_v4/'
 heads = sorted(H4 + os.path.basename(p) for p in os.listdir(H4) if p.endswith('.jpg'))

@@ -8,7 +8,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 CJK = re.compile(r'[\u4e00-\u9fff]')
 

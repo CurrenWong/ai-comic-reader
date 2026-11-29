@@ -9,7 +9,7 @@ from collections import defaultdict
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/unknown30'
 os.makedirs(OUT, exist_ok=True)
 FIVE = {'清凝', '老君', '无限', '玄离', '明王'}

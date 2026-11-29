@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-R = r'D:\Project\AI_comic_reader'
+R = r'%REPO%'
 B = os.path.join(R, 'data', 'tmp', 'interp5c')
 want = {48: 'p0048.jpg', 236: 'p0236.jpg', 718: 'p0718.jpg', 875: 'p0875.jpg', 957: 'p0957.jpg'}
 found = {}

@@ -2,7 +2,7 @@
 """记录：VLM 描述会不准，归属一律以用户判断为准（用户 2026-11-23 明确指出）。"""
 import io
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add = """
 ---
@@ -28,7 +28,7 @@ if '用户明确指出：VLM 描述会不准' not in s:
     io.open(F, 'w', encoding='utf-8').write(s.rstrip() + '\n' + add)
     print('FINDINGS.md 已记录')
 
-M = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+M = r'%WORKSPACE%\MEMORY.md'
 s = io.open(M, encoding='utf-8').read()
 old = ('- **本机模型当前无法看图**（多模态被剥离），涉及图像的判断要交给用户。')
 new = ('- **本机模型当前无法看图**（多模态被剥离），涉及图像的判断要交给用户。\n'

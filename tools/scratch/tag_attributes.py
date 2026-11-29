@@ -11,7 +11,7 @@ from collections import defaultdict
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 TAGGER = r'D:\hf_cache\models_local\wd-eva02-large-tagger-v3'

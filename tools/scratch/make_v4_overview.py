@@ -5,7 +5,7 @@ import json
 import os
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 v4 = json.load(io.open('data/clusters/heads_v4_t016_groupsplit.json', encoding='utf-8'))
 tv = json.load(io.open('data/truth_v4.json', encoding='utf-8'))

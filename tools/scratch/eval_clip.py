@@ -9,7 +9,7 @@ import os
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 emb = np.load('data/tmp/emb_clipvitbasepatch32.npy')
 files = json.load(open('data/tmp/emb_clipvitbasepatch32.json', encoding='utf-8'))

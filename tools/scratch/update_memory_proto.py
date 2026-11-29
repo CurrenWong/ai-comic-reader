@@ -2,8 +2,8 @@
 """修正记忆里的视觉特征表（老君那条错了）+ 记录原型方案。"""
 import io
 
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
 
 s = io.open(HOT, encoding='utf-8').read()
 old = ("- **四人视觉特征**（判图用）：老君=八字胡+额头红点｜玄离=深蓝紫发+紫眼+尖耳｜"

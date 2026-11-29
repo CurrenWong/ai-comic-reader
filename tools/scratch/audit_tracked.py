@@ -5,7 +5,7 @@ import os
 import subprocess
 from collections import Counter
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 out = subprocess.run(['git', 'ls-files'], capture_output=True, text=True,
                      encoding='utf-8', errors='replace').stdout

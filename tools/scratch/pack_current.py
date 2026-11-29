@@ -3,7 +3,7 @@
 import os
 import zipfile
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 D = 'data/tmp/interp5c'
 OUT = os.path.join(D, '五页解读_口径A全套.zip')
 want = []

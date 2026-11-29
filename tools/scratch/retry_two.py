@@ -4,7 +4,7 @@ import json
 import os
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 JOBS = [('data/tmp/interp5c/p0718_解读框版v2.jpg', 'page0718_v2_boxed.jpg'),
         ('data/tmp/interp5c/p0875_p与h对照.jpg', 'page0875_ph_compare.jpg'),
         ('data/tmp/interp5c/p0048_解读框版v2.jpg', 'page0048_v2_boxed.jpg')]

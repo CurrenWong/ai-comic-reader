@@ -2,7 +2,7 @@
 """热层瘦身：AI漫画解读整段降到冷存储，只留 4 行要点 + 索引行。"""
 import io
 
-P = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+P = r'%WORKSPACE%\MEMORY.md'
 s = io.open(P, encoding='utf-8').read()
 i = s.find('## AI漫画解读（D:\\Project\\AI_comic_reader）')
 assert i > 0

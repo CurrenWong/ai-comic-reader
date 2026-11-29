@@ -7,7 +7,7 @@ import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 desc_of = {}
 for line in io.open('data/tmp/heads_full.jsonl', encoding='utf-8'):

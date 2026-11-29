@@ -10,7 +10,7 @@ import numpy as np
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.spatial.distance import pdist
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 H4 = 'chars/temp/heads_v4/'
 

@@ -9,7 +9,7 @@ import os
 import re
 import shutil
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 STAMP = '2026-11-25'
 TRASH = os.path.join('_trash', STAMP)
 JOB = [('.venv-cv', 'local_env/.venv-cv', '本地虚拟环境（cv2 那套），非仓库内容；'

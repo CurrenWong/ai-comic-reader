@@ -4,7 +4,7 @@ import io
 import os
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 # 渲染
 for s in ['tools/util/render_truth_md.py', 'tools/util/render_truth_final.py']:

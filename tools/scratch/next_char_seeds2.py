@@ -7,7 +7,7 @@ from collections import defaultdict
 
 from PIL import Image, ImageOps, ImageDraw
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 # ---- 诊断 ----
 line = next(iter(io.open('data/ocr.jsonl', encoding='utf-8')))

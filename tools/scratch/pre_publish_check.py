@@ -6,7 +6,7 @@ import os
 import re
 import subprocess
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 
 print('=== 1. 真值表：权威 vs 已渲染交付物 ===')

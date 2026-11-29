@@ -12,7 +12,7 @@ from collections import Counter
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 KW = ['短发', '齐肩', '长发', '中长发', '束髻', '马尾', '双马尾', '刘海', '圆脸',

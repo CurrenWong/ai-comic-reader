@@ -14,7 +14,7 @@ import time
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 
 old = json.load(open('data/tmp/truth_v2_confirmed.json', encoding='utf-8'))

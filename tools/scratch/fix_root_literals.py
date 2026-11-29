@@ -5,9 +5,9 @@ import os
 import re
 import subprocess
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
-PY = r'C:\Users\curre\.conda\envs\copaw\python.exe'
+PY = r'python'
 
 r = subprocess.run(['git', 'checkout', '--', 'tools/scratch'], capture_output=True, text=True)
 print('撤回 tools/scratch：rc=%s' % r.returncode)

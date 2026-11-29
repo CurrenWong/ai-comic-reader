@@ -5,7 +5,7 @@ import os
 import subprocess
 import tarfile
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 os.makedirs('data/tmp/tf_test', exist_ok=True)
 # tar：把交付 zip 与图片打包
 with tarfile.open('data/tmp/tf_test/bundle.tar', 'w') as t:

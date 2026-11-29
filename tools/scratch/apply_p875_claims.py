@@ -8,7 +8,7 @@ import os
 import subprocess
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PY = sys.executable
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 

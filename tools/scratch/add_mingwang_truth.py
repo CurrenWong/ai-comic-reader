@@ -5,7 +5,7 @@ import json
 import os
 import shutil
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 T = 'data/truth_final.json'
 t = json.load(io.open(T, encoding='utf-8'))
 print('真值表顶层：%s' % list(t.keys()))

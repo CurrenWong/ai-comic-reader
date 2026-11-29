@@ -3,7 +3,7 @@
 import io
 import re
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add = """
 ---
@@ -50,7 +50,7 @@ if '判据「白带/银饰 → 无限、黑带 → 老君」不成立' not in s:
     io.open(F, 'w', encoding='utf-8').write(s.rstrip() + '\n' + add)
     print('FINDINGS.md 已更正')
 
-M = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+M = r'%WORKSPACE%\MEMORY.md'
 s = io.open(M, encoding='utf-8').read()
 old = ('- **老君 ↔ 无限 只能人眼认**：文本描述逐字相同（都深蓝发+蓝瞳+额饰），\n'
        '  CLIP 同角色检索时老君相似度(0.908)还高于无限(0.903)。唯一区分是\n'

@@ -10,7 +10,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 NAMES = ['清凝', '老君', '无限', '玄离', '罗小白', '阿根', '小黑', '狗哥']
 
 pan = [json.loads(l) for l in io.open('data/panels.jsonl', encoding='utf-8') if l.strip()]

@@ -2,7 +2,7 @@
 """给 add_character.py 加 --seed-file（从文件读逗号分隔的种子清单）。"""
 import io
 
-p = r'D:\Project\AI_comic_reader\tools\util\add_character.py'
+p = r'%REPO%\tools\util\add_character.py'
 s = io.open(p, encoding='utf-8').read()
 old = """ap.add_argument('--n', type=int, default=12)"""
 new = """ap.add_argument('--n', type=int, default=12)

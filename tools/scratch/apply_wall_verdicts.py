@@ -10,7 +10,7 @@ import shutil
 import sys
 from collections import defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/pilot5'
 META = json.load(io.open(os.path.join(OUT, 'rerun_heads_meta.json'), encoding='utf-8'))
 ITEMS = json.load(io.open(os.path.join(OUT, 'wall_items.json'), encoding='utf-8'))

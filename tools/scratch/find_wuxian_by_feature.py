@@ -5,7 +5,7 @@ import json
 import os
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 desc_of, page_of = {}, {}
 for line in io.open('data/tmp/heads_full.jsonl', encoding='utf-8'):

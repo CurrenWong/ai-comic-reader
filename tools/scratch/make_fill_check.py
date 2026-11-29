@@ -6,7 +6,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 ident = {e['file']: str(p) for p, v in T['person'].items() for e in v['entries']}
 rows = [json.loads(l) for l in io.open('data/heads_v4.jsonl', encoding='utf-8') if l.strip()]

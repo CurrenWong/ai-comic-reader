@@ -4,7 +4,7 @@ import io
 import os
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 print('=== 谁引用 models/ 或 head_v20s ===')
 r = subprocess.run(['git', 'grep', '-l', '-e', 'head_v20s', '-e', 'models/',

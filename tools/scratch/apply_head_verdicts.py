@@ -12,7 +12,7 @@ import subprocess
 import sys
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 ITEMS = {it['id']: it for it in (json.loads(l) for l in
          io.open('data/tmp/newheads/items.jsonl', encoding='utf-8') if l.strip())}
 verdict = json.load(io.open(sys.argv[1], encoding='utf-8'))

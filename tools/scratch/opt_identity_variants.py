@@ -16,7 +16,7 @@ import types
 import importlib.machinery
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 if 'torchaudio' not in sys.modules:
     try:

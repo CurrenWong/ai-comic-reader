@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 D = json.load(io.open('data/tmp/bench_cross.json', encoding='utf-8'))
 S, ACC, DIST = D['summary'], D['acc5'], D['dist']
 CH = ['清凝', '老君', '无限', '玄离', '明王']

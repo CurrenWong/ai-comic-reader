@@ -2,8 +2,8 @@
 """把「三部件定位」等关键结论与 html2png 工具写进记忆。"""
 import io
 
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
 
 s = io.open(HOT, encoding='utf-8').read()
 old = "- **标注走「原型」路线**（非聚类）：每人 12 张代表照 → 最近原型判定 + margin 弃权；角色卡在 `chars/角色卡/`。直给 2198 张(留一 99.3%)，待人眼 1216 张，疑似新角色 1101 张。"

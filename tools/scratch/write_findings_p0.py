@@ -4,7 +4,7 @@ import io
 import os
 from datetime import datetime
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 SEC = '''
 

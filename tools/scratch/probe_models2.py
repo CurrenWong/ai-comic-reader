@@ -15,16 +15,16 @@ for k, v in sorted(os.environ.items()):
 print('\n--- 本地模型缓存搜索 ---')
 roots = [os.path.join(os.path.expanduser('~'), '.cache', 'huggingface'),
          os.path.join(os.path.expanduser('~'), '.cache'),
-         r'C:\Users\curre\.conda', r'D:\Project\AI_comic_reader']
+         r'%USERPROFILE%\.conda', r'%REPO%']
 pat = 'models--*'
 for r in roots[:2]:
     for d in glob.glob(os.path.join(r, 'hub', pat)):
         print('  ', d)
-for d in glob.glob(r'C:\Users\curre\.cache\huggingface\*'):
+for d in glob.glob(r'%USERPROFILE%\.cache\huggingface\*'):
     print('  cache:', d)
-hits = glob.glob(r'C:\Users\curre\**\models--google--siglip*', recursive=False)
+hits = glob.glob(r'%USERPROFILE%\**\models--google--siglip*', recursive=False)
 print('  siglip 直接命中:', hits)
-for base in [r'C:\Users\curre\.cache', r'C:\Users\curre\.conda', r'D:\Project\AI_comic_reader']:
+for base in [r'%USERPROFILE%\.cache', r'%USERPROFILE%\.conda', r'%REPO%']:
     h = glob.glob(base + r'\**\models--google--siglip-base-patch16-224', recursive=True)
     if h:
         print('  找到 SigLIP 缓存:', h[:3])

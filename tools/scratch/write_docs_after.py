@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 BA = json.load(io.open('data/tmp/before_after.json', encoding='utf-8'))
 
 doc = '''# 补锚效果对照（无限 +36 条入表，2026-11-25）

@@ -7,7 +7,7 @@ import os
 import numpy as np
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 # 1) 定位这三张
 TARGET = {705: 'p705', 809: 'p809', 523: 'p523'}

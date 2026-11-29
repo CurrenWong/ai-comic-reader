@@ -5,7 +5,7 @@ import json
 import os
 import re
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 print('=== 含 Qxx 的文件 ===')
 for f in glob.glob('data/**/*.json', recursive=True) + glob.glob('data/*.jsonl'):

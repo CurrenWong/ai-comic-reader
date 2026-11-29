@@ -13,7 +13,7 @@ import os
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 MODELS = {
     'CLIP ViT-B/32': 'data/tmp/emb_clipvitbasepatch32.npy',

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import zipfile, collections, os, re, sys
 
-PATH = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\89c1ff805ba3097278fbfa9e.epub'
+PATH = r'%WORKSPACE%\media\89c1ff805ba3097278fbfa9e.epub'
 z = zipfile.ZipFile(PATH)
 names = z.namelist()
 print('entries', len(names))

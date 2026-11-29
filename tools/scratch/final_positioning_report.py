@@ -5,7 +5,7 @@ import json
 import os
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 fin = json.load(io.open('data/tmp/final_split.json', encoding='utf-8'))
 red = json.load(io.open('data/tmp/red_review.json', encoding='utf-8'))

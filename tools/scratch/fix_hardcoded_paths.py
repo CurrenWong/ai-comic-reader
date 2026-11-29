@@ -9,7 +9,7 @@ import os
 import re
 import subprocess
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 OLD = "os.chdir(r'D:\\Project\\AI_comic_reader')"
 pat = re.compile(re.escape(OLD) + r"|os\.chdir\(\s*r?[\"']D:[\\\\/]Project[\\\\/]AI_comic_reader[\"']\s*\)")

@@ -5,7 +5,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 ent = json.load(io.open('data/index.json', encoding='utf-8'))['entries']
 cm = {int(e['page']): e.get('chapter') for e in ent if e.get('page') is not None}
 p = 'data/heads_v4.jsonl'

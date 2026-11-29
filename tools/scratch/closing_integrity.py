@@ -5,7 +5,7 @@ import json
 import os
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 bad = []
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 

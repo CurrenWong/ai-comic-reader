@@ -2,7 +2,7 @@
 """把 make_final_plan.py 里的「视觉特征」文案换成标签证据（撤回未经验证的外貌描述）。"""
 import io
 
-p = r'D:\Project\AI_comic_reader\tools\util\make_final_plan.py'
+p = r'%REPO%\tools\util\make_final_plan.py'
 s = io.open(p, encoding='utf-8').read()
 old = """TRAIT = {
     '清凝': '深色短发（波波头）+ 青绿眼 + 绿色发带/头绳',

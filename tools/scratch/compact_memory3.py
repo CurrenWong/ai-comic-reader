@@ -2,7 +2,7 @@
 """把项目段重写得更紧凑，压到 200 行以内。"""
 import io
 
-P = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+P = r'%WORKSPACE%\MEMORY.md'
 s = io.open(P, encoding='utf-8').read()
 i = s.find('## AI漫画解读（D:\\Project\\AI_comic_reader）')
 j = s.find('\n## ', i + 1)

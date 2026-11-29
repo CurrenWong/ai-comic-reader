@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 idx = {e['page']: e for e in json.load(io.open('data/index.json', encoding='utf-8'))['entries']}
 for f, pg in [('chars/temp/heads_v4/0957_6_1.jpg', 957),
               ('chars/temp/heads_v4/0957_9_2.jpg', 957),

@@ -3,8 +3,8 @@
 import os
 import shutil
 
-src_dir = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\_trash_outbound\2026-11-27'
-dst_dir = r'D:\Project\AI_comic_reader\_trash\2026-11-27\outbound_media'
+src_dir = r'%WORKSPACE%\media\_trash_outbound\2026-11-27'
+dst_dir = r'%REPO%\_trash\2026-11-27\outbound_media'
 os.makedirs(dst_dir, exist_ok=True)
 for f in os.listdir(src_dir):
     s = os.path.join(src_dir, f)
@@ -31,4 +31,4 @@ def size_of(p):
     return t
 
 
-print('media/ 现有占用 %.1f MB' % (size_of(r'C:\Users\curre\.copaw\workspaces\J6c4mu\media') / 1048576))
+print('media/ 现有占用 %.1f MB' % (size_of(r'%WORKSPACE%\media') / 1048576))

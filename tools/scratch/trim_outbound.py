@@ -3,8 +3,8 @@
 import os
 import shutil
 
-root = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\outbound'
-trash = r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\_trash_outbound\2026-11-27'
+root = r'%WORKSPACE%\media\outbound'
+trash = r'%WORKSPACE%\media\_trash_outbound\2026-11-27'
 os.makedirs(trash, exist_ok=True)
 moved = 0
 freed = 0

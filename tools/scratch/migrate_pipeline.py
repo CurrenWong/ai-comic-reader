@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 ROOT = os.getcwd()
 MOVES = [
     # 正式流水线（tools/interp/）

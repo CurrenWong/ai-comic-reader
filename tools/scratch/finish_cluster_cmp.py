@@ -2,7 +2,7 @@
 """给聚类方法对比报告补结论，并记入 FINDINGS。"""
 import io
 
-P = r'D:\Project\AI_comic_reader\chars\头图聚类\聚类方法对比.md'
+P = r'%REPO%\chars\头图聚类\聚类方法对比.md'
 s = io.open(P, encoding='utf-8').read()
 add = """
 ---
@@ -39,7 +39,7 @@ if '结论（已实测' not in s:
     io.open(P, 'w', encoding='utf-8').write(s.rstrip() + '\n' + add)
     print('对比报告已补结论')
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add2 = """
 ---

@@ -11,7 +11,7 @@ from collections import Counter
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 hf = json.load(io.open('data/tmp/emb_siglipbasepatch16224.json', encoding='utf-8'))
 H = np.load('data/tmp/emb_siglipbasepatch16224.npy').astype('float32')
 hidx = {f: i for i, f in enumerate(hf)}

@@ -3,7 +3,7 @@
 import io
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 n = len([f for f in os.listdir('tools/util') if f.endswith('.py')])
 print('tools/util 实际 %d 个' % n)
 for p in ['docs/REPO.md', 'AGENTS.md', 'chars/README.md', 'tools/scratch/README.md']:

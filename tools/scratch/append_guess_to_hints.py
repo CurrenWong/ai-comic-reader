@@ -3,7 +3,7 @@
 import io
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 P = 'chars/头图聚类/簇描述摘要.md'
 SEC = """
 ---

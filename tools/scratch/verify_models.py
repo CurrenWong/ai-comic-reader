@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 matplotlib.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei']
 matplotlib.rcParams['axes.unicode_minus'] = False
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 MODELS = [('CLIP ViT-B/32', 'data/tmp/emb_clipvitbasepatch32', 'clipvitbasepatch32'),

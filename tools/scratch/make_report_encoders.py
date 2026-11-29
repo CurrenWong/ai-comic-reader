@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 cmp_ = json.load(io.open('data/tmp/encoder_cmp.json', encoding='utf-8'))
 s2 = json.load(io.open('data/tmp/v2_summary.json', encoding='utf-8'))
 v2 = json.load(io.open('data/clusters/heads_v2_t015_eva02split.json',

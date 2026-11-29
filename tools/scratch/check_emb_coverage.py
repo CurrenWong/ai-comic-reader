@@ -4,7 +4,7 @@ import json
 import os
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 for name, base in [('CLIP', 'data/tmp/emb_clipvitbasepatch32'),
                    ('DINOv2', 'data/tmp/emb_dinov2small'),

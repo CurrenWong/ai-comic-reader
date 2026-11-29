@@ -15,9 +15,9 @@ import shutil
 import subprocess
 import sys
 
-REPO = r'D:\Project\AI_comic_reader'
-DEST = r'D:\Project\_pubtest\ai-comic-reader'
-PY = r'C:\Users\curre\.conda\envs\copaw\python.exe'
+REPO = r'%REPO%'
+DEST = os.path.join(os.environ.get('TEMP', '.'), '_pubtest_ai_comic_reader')
+PY = r'python'
 
 
 def run(cmd, cwd=None, timeout=1800):

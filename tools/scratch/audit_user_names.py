@@ -7,7 +7,7 @@ import json
 import os
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 un = json.load(open('data/user_names.json', encoding='utf-8'))
 names_k = json.load(open('data/names_k.json', encoding='utf-8'))

@@ -6,7 +6,7 @@ import os
 import subprocess
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PY = sys.executable
 PG, PANEL = 875, '5'
 NEW = {'i': 1, 'bbox_page': [33, 780, 176, 133], 'score': 0.29,

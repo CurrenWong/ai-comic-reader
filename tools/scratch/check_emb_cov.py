@@ -7,7 +7,7 @@ import os
 
 import numpy as np
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 all_heads = sorted(os.path.basename(p) for p in glob.glob('chars/temp/heads_v4/*.jpg'))
 print('heads_v4 文件数：%d' % len(all_heads))

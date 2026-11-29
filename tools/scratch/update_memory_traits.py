@@ -2,8 +2,8 @@
 """把视觉特征表 + 低置信结论写进记忆（这是以后判图最值钱的东西）。"""
 import io
 
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
 
 c = io.open(COLD, encoding='utf-8').read()
 ADD = """

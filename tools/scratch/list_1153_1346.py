@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 unk = json.load(io.open('data/clusters/unknown_clusters.json', encoding='utf-8'))
 for cid in (1153, 1346):
     c = next(x for x in unk if x['cluster'] == cid)

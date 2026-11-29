@@ -5,7 +5,7 @@ import json
 import os
 import re
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 idx = {e['page']: e for e in json.load(io.open('data/index.json', encoding='utf-8'))['entries']}
 NAMES = ['清凝', '老君', '玄离', '无限', '明王', '郑夫人', '顾婕', '罗小白', '王元生', '玄离大人']

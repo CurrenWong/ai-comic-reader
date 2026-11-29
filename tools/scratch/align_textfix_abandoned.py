@@ -14,7 +14,7 @@ import io
 import json
 import os
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 OUT = 'data/tmp/interp5c/text_fix/merged.json'
 PAGES = [48, 236, 718, 875, 957]

@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 H4 = 'chars/temp/heads_v4/'
 NAME = '明王'
 OUT = 'chars/新角色'

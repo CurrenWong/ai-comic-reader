@@ -5,7 +5,7 @@ import io
 import os
 import urllib.request
 
-os.makedirs(r'D:\Project\AI_comic_reader\data\tmp', exist_ok=True)
+os.makedirs(r'%REPO%\data\tmp', exist_ok=True)
 URLS = [
     ('https://huggingface.co/SmilingWolf/wd-eva02-large-tagger-v3/resolve/main/selected_tags.csv'),
     ('https://huggingface.co/SmilingWolf/wd-eva02-large-tagger-v3/resolve/main/tags.json'),
@@ -13,7 +13,7 @@ URLS = [
 out = {}
 for u in URLS:
     name = u.rsplit('/', 1)[-1]
-    p = os.path.join(r'D:\Project\AI_comic_reader\data\tmp', name)
+    p = os.path.join(r'%REPO%\data\tmp', name)
     try:
         if not os.path.exists(p):
             urllib.request.urlretrieve(u, p)

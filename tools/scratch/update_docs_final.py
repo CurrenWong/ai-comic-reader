@@ -3,7 +3,7 @@
 import io
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 AGENTS_ADD = """## 唯一真值表
 

@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 # 本轮候选：页号 → 描述关键词（用于定位具体头文件）
 CAND = [

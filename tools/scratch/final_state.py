@@ -4,7 +4,7 @@ import io
 import os
 import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 if os.path.exists('_c3.txt'):
     os.remove('_c3.txt')
     print('已删除临时文件 _c3.txt')

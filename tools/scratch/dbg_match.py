@@ -3,7 +3,7 @@
 import io
 import os
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 SEL = os.path.join(ROOT, 'tools', 'util', 'select_seeds.py')
 

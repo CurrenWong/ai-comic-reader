@@ -6,7 +6,7 @@ import os
 import re
 from collections import Counter
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 pan = [json.loads(l) for l in io.open('data/panels.jsonl', encoding='utf-8') if l.strip()]
 pan_by = {p.get('page'): p for p in pan}

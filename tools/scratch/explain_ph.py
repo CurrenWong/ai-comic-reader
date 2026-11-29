@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 PG = int(sys.argv[1] if len(sys.argv) > 1 else 48)
 OUT = 'data/tmp/interp5c'
 D = json.load(io.open(os.path.join(OUT, 'd_layer.json'), encoding='utf-8'))

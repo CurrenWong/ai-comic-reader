@@ -2,8 +2,8 @@
 """更正记忆：撤回「我能看图」及其派生结论，只保留数值证据。"""
 import io
 
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
 
 s = io.open(HOT, encoding='utf-8').read()
 old = ("- ✅ **我能用 `view_image` 直接看图**（2026-11-23 实测有效）→ 可自查拼图、判断簇内是否多人。")

@@ -2,8 +2,8 @@
 """把编码器实测与 v2 方案写进记忆（热层一行指针 + 冷层细节）。"""
 import io
 
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
 
 s = io.open(HOT, encoding='utf-8').read()
 old = """- **唯一能用的自动方法 = 有监督归属**（`supervised_attr.py`，逐张 97.5%、逐簇留一 4/4）——

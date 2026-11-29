@@ -2,7 +2,7 @@
 """把「文本层能读到什么 / 能反向校验角色表什么」记入 docs，并提交 1108 登记。"""
 import io
 
-F = r'D:\Project\AI_comic_reader\docs\FINDINGS.md'
+F = r'%REPO%\docs\FINDINGS.md'
 s = io.open(F, encoding='utf-8').read()
 add = """
 ---

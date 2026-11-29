@@ -2,7 +2,7 @@
 """记录「报告一律发 PNG，不发 md」这条偏好（MEMORY.md + 仓库 AGENTS.md）。"""
 import io
 
-AG = r'D:\Project\AI_comic_reader\AGENTS.md'
+AG = r'%REPO%\AGENTS.md'
 s = io.open(AG, encoding='utf-8').read()
 add = """
 ## 交付偏好：报告发 PNG，不发 md（2026-11-23 用户要求）
@@ -27,7 +27,7 @@ if '交付偏好：报告发 PNG' not in s:
     io.open(AG, 'w', encoding='utf-8').write(s.rstrip() + '\n' + add)
     print('AGENTS.md 已记录')
 
-M = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+M = r'%WORKSPACE%\MEMORY.md'
 s = io.open(M, encoding='utf-8').read()
 old = '- 交付物：`chars/真值表.md/.png`'
 new = ('- **交付偏好：给用户的报告一律渲染成 PNG 再发，不要直接发 .md**'

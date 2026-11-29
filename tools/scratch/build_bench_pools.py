@@ -9,7 +9,7 @@ import json
 import os
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 FIVE = {'清凝', '老君', '无限', '玄离', '明王'}
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 pos = {str(p): [e['file'] for e in v['entries']] for p, v in T['person'].items()}

@@ -4,7 +4,7 @@ import io
 import json
 import os
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 
 LEGACY = [('0230_2_1', 230), ('0219_1_1', 219), ('0514_2_1', 514),
           ('0512_5_1', 512), ('0514_4_1', 514), ('0542_5_1', 542)]

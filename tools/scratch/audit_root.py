@@ -3,7 +3,7 @@
 import io
 import os
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 print('--- README.md (%d 字节) ---' % os.path.getsize('README.md'))
 print(io.open('README.md', encoding='utf-8').read()[:2200])

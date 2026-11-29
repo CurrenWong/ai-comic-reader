@@ -2,8 +2,8 @@
 """记忆：空间重叠的证明 + seriation 方案 + 优先级表。"""
 import io
 
-COLD = r'C:\Users\curre\.copaw\workspaces\J6c4mu\memory\cold\ai-reader-pipeline.md'
-HOT = r'C:\Users\curre\.copaw\workspaces\J6c4mu\MEMORY.md'
+COLD = r'%WORKSPACE%\memory\cold\ai-reader-pipeline.md'
+HOT = r'%WORKSPACE%\MEMORY.md'
 
 c = io.open(COLD, encoding='utf-8').read()
 ADD = """

@@ -15,7 +15,7 @@ import threading
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 import vlm  # noqa: E402

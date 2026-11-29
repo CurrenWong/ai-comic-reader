@@ -6,7 +6,7 @@ import os
 import subprocess
 import zipfile
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 os.makedirs('data/tmp/tf_test', exist_ok=True)
 # 造一个小 zip（1KB 级）
 small = 'data/tmp/tf_test/tiny.zip'

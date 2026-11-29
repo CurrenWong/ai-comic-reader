@@ -9,7 +9,7 @@ import json
 import os
 import shutil
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = r'%REPO%'
 os.chdir(ROOT)
 
 # ---------- ① 权威记录入库 ----------

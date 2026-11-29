@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+os.chdir(r'%REPO%')
 OUT = 'data/tmp/pilot5'
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 hf = json.load(io.open('data/tmp/emb_siglipbasepatch16224.json', encoding='utf-8'))
