@@ -8,7 +8,7 @@ import io
 import json
 import os
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
 from PIL import Image, ImageDraw, ImageFont
 

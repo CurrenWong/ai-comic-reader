@@ -6,7 +6,7 @@ import sys
 
 from PIL import Image
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
 src = sys.argv[1] if len(sys.argv) > 1 else 'data/tmp/interp5c/png'
 out = sys.argv[2] if len(sys.argv) > 2 else 'data/tmp/interp5c/五页解读_完整版.pdf'

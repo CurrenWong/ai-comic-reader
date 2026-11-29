@@ -89,8 +89,8 @@
 # 单件恢复
 move "_trash\2026-11-25\chars_expired\头图聚类" "chars\头图聚类"
 # 代码从 git 取
-git log --oneline -- tools/util/cluster_heads.py     # 找到删除前的提交
-git checkout <commit>^ -- tools/util/cluster_heads.py
+git log --oneline -- tools/scratch/cluster_heads.py     # 找到删除前的提交
+git checkout <commit>^ -- tools/scratch/cluster_heads.py
 ```
 
 `_trash/` 已 gitignore，不会被提交；确认一个月内没人喊要，直接删目录即可。

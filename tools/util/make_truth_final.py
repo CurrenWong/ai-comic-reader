@@ -21,7 +21,8 @@ from collections import Counter
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 PEOPLE = ['清凝', '老君', '无限', '玄离']
 
 # ⚠️ 防误删护栏（2026-11-25 加）：本脚本只重建"4 人种子版"，

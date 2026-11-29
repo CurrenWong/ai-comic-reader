@@ -20,7 +20,8 @@ from collections import Counter
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 H4 = 'chars/temp/heads_v4/'
 PEOPLE = list(json.load(io.open('data/truth_final.json',
                                encoding='utf-8'))['person'].keys())

@@ -9,7 +9,8 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 t = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 im = Image.open('chars/真值表.png').convert('RGB')
 print('原图 %s  %.2f MB' % (im.size, os.path.getsize('chars/真值表.png') / 1048576))

@@ -15,7 +15,7 @@ import os
 import sys
 import time
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 import vlm  # noqa

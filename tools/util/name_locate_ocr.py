@@ -9,7 +9,8 @@ import json
 import os
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 H4 = 'chars/temp/heads_v4/'
 
 panels = {pg['page']: pg for pg in

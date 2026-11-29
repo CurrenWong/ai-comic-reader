@@ -24,9 +24,7 @@ try:
 except Exception:
     pass
 
-REF = r'C:\Users\curre\.conda\envs\..\..\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png'
-REF = (sys.argv[1] if len(sys.argv) > 1 else
-       r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png')
+REF = (sys.argv[1] if len(sys.argv) > 1 else '')
 NAME = sys.argv[2] if len(sys.argv) > 2 else '明王'
 if not os.path.exists(REF):
     raise SystemExit('用法：python tools/util/ref_search.py <参考图路径> [角色名]\n'

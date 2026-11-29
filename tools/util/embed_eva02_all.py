@@ -20,7 +20,8 @@ try:
 except Exception:
     pass
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 H4 = 'chars/temp/heads_v4/'
 TAGGER = r'D:\hf_cache\models_local\wd-eva02-large-tagger-v3'
 OUT = 'data/tmp/emb_eva02_r224.npy'

@@ -152,7 +152,7 @@ python tools/util/emb_report.py      # 嵌入模型评估报告
 python tools/util/verify_siglip.py   # N 类留一 1-NN + 混淆矩阵
 ```
 
-> 旧的 `tools/util/stats.py`、`show_facts.py`、`merge_final.py` 已在 2026-11-23 随 167 个
+> 旧的 `stats.py`（脚本已删）、`show_facts.py`、`merge_final.py` 已在 2026-11-23 随 167 个
 > 脚本一起删除（git 历史可取回），所以上面三条老的健康检查不再可用。
 
 判断是否健康的三条：

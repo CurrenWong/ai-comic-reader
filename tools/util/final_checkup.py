@@ -9,7 +9,8 @@ import re
 import subprocess
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 
 print('=== ① 语法检查（改动过的脚本）===')
 for p in ['tools/util/make_truth_final.py', 'tools/util/render_truth_md.py',

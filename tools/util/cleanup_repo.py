@@ -12,7 +12,8 @@ import os
 import shutil
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 DRY = '--dry' in sys.argv
 STAMP = '2026-11-25'
 TRASH = os.path.join('_trash', STAMP)

@@ -12,7 +12,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
 os.chdir(ROOT)
 try:
@@ -21,14 +21,15 @@ except Exception:
     pass
 from transformers import AutoProcessor, SiglipModel  # noqa
 
-REF = (sys.argv[1] if len(sys.argv) > 1 else
-       r'C:\Users\curre\.copaw\workspaces\J6c4mu\media\59ec4787a867fd5620083abc.png')
-if not os.path.exists(REF):
-    raise SystemExit('用法：python tools/util/panel_match.py <参考图路径>\n'
+REF = (sys.argv[1] if len(sys.argv) > 1 else '')
+if REF and not os.path.exists(REF):
+    raise SystemExit('用法：python tools/util/panel_match.py [参考图路径]\n'
                      '（把参考图与全库 4274 个画格做原图匹配，自检它是不是本库画格：\n'
                      ' 若 >0.95 说明是原格，能定位；只有 ~0.88 说明是域外 promo 图，\n'
-                     ' 检索结果不可自证。还需要头像裁剪时见 tools/util/ref_search.py）')
-print('参考图：%s' % REF)
+                     ' 检索结果不可自证。还需要头像裁剪时见 tools/util/ref_search.py）\n'
+                     ' 不传参考图 = 只做「全库画格编码」这一步，结果存 data/tmp/panel_emb_siglip.*）')
+if REF:
+    print('参考图：%s' % REF)
 OUT_NPY = 'data/tmp/panel_emb_siglip.npy'
 OUT_JSN = 'data/tmp/panel_emb_siglip.json'
 
@@ -90,7 +91,12 @@ else:
     json.dump(files, io.open(OUT_JSN, 'w', encoding='utf-8'), ensure_ascii=False)
     print('编码完成 %s' % (E.shape,))
 
-# 匹配
+# 匹配（没给参考图就只做编码那一步）
+if not REF:
+    print('\n未给参考图：已完成全库画格编码，跳过匹配。'
+          '要匹配请传参：python tools/util/panel_match.py <参考图路径>')
+    raise SystemExit(0)
+
 proc = AutoProcessor.from_pretrained('google/siglip-base-patch16-224')
 model = SiglipModel.from_pretrained('google/siglip-base-patch16-224').eval()
 card = Image.open(REF).convert('RGB')

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 语法检查（tools/ 全部脚本）
+        run: |
+          python - <<'PY'
+          import os, py_compile, sys
+          bad = []
+          n = 0
+          for d in ('tools/util', 'tools/pipeline'):
+              if not os.path.isdir(d):
+                  continue
+              for f in sorted(os.listdir(d)):
+                  if f.endswith('.py'):
+                      n += 1
+                      try:
+                          py_compile.compile(os.path.join(d, f), doraise=True)
+                      except Exception as e:
+                          bad.append('%s/%s: %s' % (d, f, e))
+          print('检查 %d 个脚本，失败 %d 个' % (n, len(bad)))
+          for b in bad:
+              print('  FAIL', b)
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: 文档死引用检查
+        run: python tools/util/doc_link_check.py
+
+      - name: 真值表结构自检
+        run: |
+          python - <<'PY'
+          import json, sys
+          T = json.load(open('data/truth_final.json', encoding='utf-8'))
+          tot = sum(len(v.get('entries') or []) for v in T['person'].values())
+          assert T.get('authoritative') is True, 'truth_final.json 必须标记 authoritative'
+          assert tot == T.get('total'), 'total 字段与实际条目数不一致: %s vs %s' % (T.get('total'), tot)
+          print('真值表 OK：%d 条，%d 个角色' % (tot, len(T['person'])))
+          PY

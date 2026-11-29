@@ -10,7 +10,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 
 panels = [json.loads(l) for l in io.open('data/panels.jsonl', encoding='utf-8')]
 heads = sorted(os.listdir('chars/temp/heads_v4'))

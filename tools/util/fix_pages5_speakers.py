@@ -7,7 +7,7 @@ import io
 import json
 import os
 
-ROOT = r'D:\Project\AI_comic_reader'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(ROOT)
 P = 'data/tmp/interp5c/text_fix/bubbles.json'
 BUB = json.load(io.open(P, encoding='utf-8'))

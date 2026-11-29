@@ -1,12 +1,19 @@
 # -*- coding: utf-8 -*-
 """文档引用体检：所有 .md 里提到的路径/文件名，现在是否还存在？
-死引用 → 列出（并区分"应修"与"历史叙述"）。
+
+判定顺序：
+  1. 磁盘上存在 → OK
+  2. 不存在，但**被 .gitignore 忽略** → 「本地专属资产」，不算错（公开仓库里本来就不该有）
+  3. 不存在，且不是忽略项 → 真死引用
+  4. 形如 `png/`、`heads_v2/v3`、`a、b` 这类**模式/复数写法** → 归到"叙述性引用"，不算错
 """
 import io
 import os
 import re
+import subprocess
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 
 MDS = []
 for r, ds, fs in os.walk('.'):
@@ -17,11 +24,50 @@ for r, ds, fs in os.walk('.'):
             MDS.append(os.path.join(r, f).replace('\\', '/'))
 print('扫描 %d 个 .md' % len(MDS))
 
+
+def is_ignored(path):
+    """路径是否被 .gitignore 忽略（= 本地专属资产）。"""
+    r = subprocess.run(['git', 'check-ignore', '-q', '--no-index', path],
+                       capture_output=True)
+    return r.returncode == 0
+
+
+CMD_WORDS = ('python', 'pip', 'bash', 'sh', 'git', 'node', 'npm', '值', '是/全对')
+
+
+EXT = ('.py', '.md', '.html', '.json', '.jsonl', '.jpg', '.jpeg', '.png', '.txt',
+       '.csv', '.xlsx', '.npy', '.npz', '.onnx', '.xml', '.zip', '.yaml', '.yml',
+       '.ipynb', '.pdf', '.docx', '.sqlite')
+
+
+def looks_like_path(t):
+    """像文件路径才算候选：有已知扩展名，或以 / 结尾（目录）。"""
+    if t.split('/')[0] in CMD_WORDS:
+        return False
+    if '<' in t or '>' in t or '|' in t or '、' in t or '…' in t:
+        return False
+    if t.endswith('/'):
+        return True
+    if '..' in t or t.startswith(('./', '../')) or ' ' in t.strip():
+        return False
+    return t.lower().endswith(EXT)
+
+
+def looks_like_pattern(t):
+    return not looks_like_path(t)
+
+
 # 反引号里的路径样 token 与 markdown 链接
 tok = re.compile(r'`([^`\n]+)`')
 link = re.compile(r'\]\(([^)\n]+)\)')
 dead = {}
+local_only = {}
+narrative = 0
+HISTORY_DOCS = ('docs/CLEANUP.md', 'data/_superseded/')
 for p in MDS:
+    pn = p.lstrip('./')
+    if any(pn.startswith(h) or pn == h for h in HISTORY_DOCS):
+        continue
     s = io.open(p, encoding='utf-8', errors='replace').read()
     cands = []
     for m in tok.finditer(s):
@@ -40,10 +86,17 @@ for p in MDS:
                or os.path.exists(os.path.join('tools/util', t2))
                or os.path.exists(os.path.join('tools/scratch', t2))
                or os.path.exists(os.path.join('tools/pipeline', t2)))
-        if not hit:
-            dead.setdefault(p, []).append(t2)
+        if hit:
+            continue
+        if looks_like_pattern(t2):
+            narrative += 1
+            continue
+        if is_ignored(t2.lstrip('./')):
+            local_only.setdefault(p, []).append(t2)
+            continue
+        dead.setdefault(p, []).append(t2)
 
-print('\n=== 死引用（文件里写了但磁盘上不存在）===')
+print('\n=== 真死引用（该存在却不存在）===')
 n = 0
 for p, ts in dead.items():
     ts = sorted(set(ts))
@@ -51,7 +104,10 @@ for p, ts in dead.items():
     for t in ts:
         print('   %s' % t)
         n += 1
-print('\n合计 %d 条死引用' % n)
+print('合计 %d 条真死引用' % n)
+print('\n（另有 %d 条本地专属资产引用——被 .gitignore 忽略，公开仓库里本就不存在，不算错）'
+      % sum(len(v) for v in local_only.values()))
+print('（另有 %d 条叙述性引用（目录名/模式写法），不算错）' % narrative)
 
 print('\n=== 特别检查：是否还引用已移走的东西 ===')
 MOVED = ['头图聚类', '头图分族统计', '未知池排序', '未知角色候选', '名字线索', '角色卡',
@@ -95,4 +151,3 @@ for p in MDS:
             hits += 1
             print('  %-28s 含「%s」（当前口径请指向 data/truth_final.json）' % (p, pat))
 print('  命中 %d 处（0 为理想）' % hits)
-

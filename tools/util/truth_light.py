@@ -11,7 +11,8 @@ import zipfile
 
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 T = json.load(io.open('data/truth_final.json', encoding='utf-8'))
 OUT = 'chars/真值表_分角色'
 os.makedirs(OUT, exist_ok=True)

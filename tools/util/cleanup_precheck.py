@@ -6,7 +6,8 @@ import os
 import re
 import sys
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 sys.argv = ['x', '--dry']
 exec(io.open('tools/util/cleanup_repo.py', encoding='utf-8').read().split(
     '# ---------- 执行')[0])   # 只加载 moves 清单

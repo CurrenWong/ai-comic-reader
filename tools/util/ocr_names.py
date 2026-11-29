@@ -16,7 +16,8 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 
-os.chdir(r'D:\Project\AI_comic_reader')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
 
 # ---------- ① 汇总文本 ----------
 rows = [json.loads(l) for l in io.open('data/ocr.jsonl', encoding='utf-8')]
