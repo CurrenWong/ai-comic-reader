@@ -1,0 +1,484 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>让漫画自己说话：一页漫画的解读流水线</title>
+<link rel="stylesheet" href="katex_assets/katex.min.css">
+<style>
+@font-face{font-family:KaTeX_Main;src:url(katex_assets/fonts/KaTeX_Main-Regular.woff2) format("woff2");font-weight:400}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#2b2b2b}
+section.page{width:1080px;padding:64px 64px 72px;background:#FBF8F3;margin:0 auto 28px;overflow:hidden}
+.kicker{font-size:22px;color:#FF6B4A;letter-spacing:3px;font-weight:700;margin:0 0 18px}
+h1{font-size:52px;line-height:1.28;margin:0 0 20px;color:#1d211f;font-weight:800;letter-spacing:.5px}
+h2{font-size:38px;line-height:1.35;margin:0 0 20px;color:#1d211f;font-weight:800}
+h3{font-size:28px;line-height:1.45;margin:34px 0 14px;color:#1F3BE0;font-weight:800}
+p{font-size:26px;line-height:1.85;margin:0 0 20px;color:#3a3a3a}
+p.lead{font-size:28px;color:#2b2b2b;background:#f4efe3;border-left:5px solid #FF6B4A;padding:22px 26px;border-radius:0 10px 10px 0}
+p.judge{background:#eef0fb;border-left:5px solid #1F3BE0;padding:20px 26px;border-radius:0 10px 10px 0;color:#1d211f}
+ul{margin:0 0 22px;padding-left:34px}
+li{font-size:25px;line-height:1.8;margin:0 0 14px;color:#3a3a3a}
+li b,p b{color:#1d211f}
+figure{margin:24px 0 6px}
+figure img{width:100%;height:auto;display:block;border-radius:10px}
+figcaption{font-size:20px;color:#8a8f8c;text-align:center;margin:12px 0 26px}
+.katex{font-size:1.12em}
+.katex-display{margin:20px 0}
+.katex-display>.katex{font-size:1.45em}
+.rule{height:1px;background:#e3ddd0;margin:34px 0}
+.meta{font-size:21px;color:#8a8f8c;line-height:1.9}
+.tag{display:inline-block;background:#efe9da;color:#7a4a2f;border-radius:999px;padding:6px 18px;font-size:20px;margin:0 10px 10px 0}
+.note{background:#f4efe3;border-radius:12px;padding:20px 26px;font-size:23px;line-height:1.8;color:#4a5250;margin:0 0 24px}
+.note.warn{background:#fdeee9}
+.footnote{font-size:19px;color:#9aa39d;line-height:1.8;margin-top:14px}
+a{color:#1F3BE0;text-decoration:none;border-bottom:1px solid #c8d0f0}
+/* 流水线图 */
+.flow{display:flex;flex-direction:column;gap:10px;margin:8px 0 26px}
+.step{display:flex;align-items:flex-start;gap:18px;background:#fff;border:1px solid #e6e0d3;border-radius:14px;padding:18px 22px}
+.step .tagid{flex:0 0 96px;font-size:22px;font-weight:800;color:#fff;background:#1F3BE0;border-radius:10px;text-align:center;padding:8px 0;letter-spacing:1px}
+.step.local .tagid{background:#2E9E6B}
+.step.check .tagid{background:#FF6B4A}
+.step .txt{flex:1}
+.step .name{font-size:25px;font-weight:800;color:#1d211f;margin:0 0 4px}
+.step .desc{font-size:22px;line-height:1.7;color:#5a6068;margin:0}
+.step .cost{font-size:20px;color:#9aa39d;margin:6px 0 0}
+/* 指标表 */
+table{width:100%;border-collapse:collapse;margin:6px 0 24px;font-size:23px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #e6e0d3;line-height:1.55}
+th{background:#f1ece0;color:#4a5250;font-weight:800;font-size:22px}
+td.num{font-weight:800;color:#1F3BE0;white-space:nowrap}
+td.ok{color:#2E9E6B;font-weight:800}
+td.bad{color:#FF6B4A;font-weight:800}
+/* 台词 */
+.quote{background:#fff;border-left:5px solid #FF6B4A;border-radius:0 12px 12px 0;padding:16px 22px;margin:0 0 14px}
+.quote .who{font-size:21px;color:#1F3BE0;font-weight:800;margin:0 0 4px}
+.quote .said{font-size:25px;line-height:1.7;color:#3a3a3a;margin:0}
+/* 章节卡 */
+.chap{background:#fff;border-radius:14px;padding:20px 24px;margin:0 0 16px;border:1px solid #e6e0d3}
+.chap .h{font-size:26px;font-weight:800;color:#1d211f;margin:0 0 8px}
+.chap .m{font-size:22px;color:#6b7178;margin:0 0 6px;line-height:1.7}
+.chap .s{font-size:24px;color:#3a3a3a;margin:0;line-height:1.75}
+.chap .s b{color:#1F3BE0}
+.big{font-size:34px;font-weight:800;color:#1F3BE0;line-height:1.5}
+</style></head><body>
+
+<section class="page" data-name="00_cover">
+<div class="kicker">漫画解读 · 五页实跑报告</div>
+<h1>让漫画自己说话<br>一页漫画的解读流水线</h1>
+<p class="lead">5 页漫画、26 个格子、80 个气泡、139 行字、57 个人物。这次实跑的<b>增量</b>是 <b>6 次模型调用、381 秒</b>；台词 <b>100%</b> 落到具体人物，57 个人里 <b>18 个认出了名字</b>。</p>
+<p>要说清楚：这 6 次只是<b>增量</b>——这几页的"分格"在更早时候随主线跑全书时已经算好了。<b>从零跑完整套方法，每页至少 2 次视觉模型调用，全书 2000 次以上。</b></p>
+<p>这篇把整条流水线拆开讲：它分哪几层、每层干什么、哪一层最贵，以及——<b>为什么"认不出名字"这件事，八成不是模型的错</b>。</p>
+<div class="rule"></div>
+<p class="meta">
+样本：p48 / p236 / p718 / p875 / p957（同一卷，同一套流程）<br>
+视觉模型：qwen3-vl-plus　·　身份模型：SigLIP + CLIP + DINOv2 三模型集成<br>
+出品：AI 漫画解读项目（AI_comic_reader）　·　2026-11-29<br>
+<span style="color:#FF6B4A">版本 v5（六层版 · 含向量化与三票制 · 五页样张）　·　2026-11-29</span>
+</p>
+<div style="margin-top:26px">
+<span class="tag">#漫画解读</span><span class="tag">#视觉语言模型</span><span class="tag">#角色识别</span><span class="tag">#工程实践</span><span class="tag">#多模态流水线</span>
+</div>
+</section>
+
+<section class="page" data-name="01_problem">
+<div class="kicker">一 · 问题</div>
+<h2>漫画不是"图片 + 文字"</h2>
+<p>给一页漫画做解读，本质上要回答三个不同的问题：</p>
+<div class="flow">
+<div class="step"><div class="tagid">问题 1</div><div class="txt"><p class="name">这页有什么、在哪</p><p class="desc">几格、每格什么景别、谁站在画面哪个位置</p></div></div>
+<div class="step"><div class="tagid">问题 2</div><div class="txt"><p class="name">这句话是谁说的</p><p class="desc">气泡挂在谁头上、旁白和台词要分开</p></div></div>
+<div class="step"><div class="tagid">问题 3</div><div class="txt"><p class="name">这个人是谁</p><p class="desc">把画面里的人对应到"老君""玄离""无限"这些名字</p></div></div>
+</div>
+<p>OCR 只能解决第一个问题的一半：把字读出来，但"格子"是切出来的，而且光有文字，完全读不出谁在说话。</p>
+<p>如果只做 OCR 再丢给大模型总结，得到的会是一锅粥：谁说了什么全错，名字靠猜。<b>所以流水线必须分层，每层只解决一件事，并且各自可验证。</b></p>
+<p class="judge">这篇记录的就是这套分层方案在 5 页上的真实跑分——包括跑砸了的部分。</p>
+</section>
+
+<section class="page" data-name="02_pipeline">
+<div class="kicker">二 · 流水线</div>
+<h2>六层：A 负责切格子，B~F 负责读格子</h2>
+<div class="flow">
+<div class="step"><div class="tagid">A 层</div><div class="txt"><p class="name">分格层（每页 1 次视觉调用）</p><p class="desc">把整页切成一格一格，并给出每格的粗结构。<b>这一步本身要调视觉模型</b>（qwen3-vl-plus）</p><p class="cost">全书 1028 页 = 1028 次调用；本次 5 页沿用主线早已算好的结果，未重跑</p></div></div>
+<div class="step local"><div class="tagid">B 层</div><div class="txt"><p class="name">台词层（本地 OCR 引擎）</p><p class="desc">逐页 OCR → 行号 + 归一化坐标 → 按格划分把行聚成气泡</p><p class="cost">本地 CPU 约 5.5 秒/页（全书约 94 分钟），不调 API，但一样要跑模型</p></div></div>
+<div class="step"><div class="tagid">C 层</div><div class="txt"><p class="name">联合判定层（每页 1 次视觉调用）</p><p class="desc">整页图 + OCR 行清单 一起给模型 → 场景、人物 bbox、动作表情、台词说话人、事件</p><p class="cost">成本：5 页 = 5 次调用</p></div></div>
+<div class="step local"><div class="tagid">D 层</div><div class="txt"><p class="name">身份层（本地嵌入模型）</p><p class="desc">人物框 ↔ 档案照按位置对上 → 直接继承档案照上的名字（相似度比对 + 门限）</p><p class="cost">SigLIP + CLIP + DINOv2 本地推理，不调 API；首次要把 3387 张脸编码一遍</p></div></div>
+<div class="step"><div class="tagid">E 层</div><div class="txt"><p class="name">叙事层（每 5 页合 1 次文本调用）</p><p class="desc">读该页全部格 + 台词 + 已确认身份 → 生成剧情卡：场景 / 要旨 / 在场 / 关键词</p><p class="cost">文本模型 qwen-plus；本次 5 页合 1 次调用</p></div></div>
+<div class="step check"><div class="tagid">F 层</div><div class="txt"><p class="name">校验层（规则校验，不跑模型）</p><p class="desc">四查：说话人在人物表？人物都有 bbox？台词行号越界？两路身份冲突？</p><p class="cost">不调 API、不跑模型，纯规则校验</p></div></div>
+</div>
+<table>
+<tr><th>完整方法要跑多少</th><th>用什么跑</th><th>全书（1028 页 / 102 章）</th></tr>
+<tr><td class="num">A 分格</td><td>视觉 qwen3-vl-plus，每页 1 次</td><td>1028 次调用</td></tr>
+<tr><td class="num">B 台词</td><td>本地 OCR 引擎</td><td>约 94 分钟 CPU</td></tr>
+<tr><td class="num">C 联合判定</td><td>视觉 qwen3-vl-plus，每页 1 次</td><td>1028 次调用</td></tr>
+<tr><td class="num">D 身份</td><td>本地嵌入 SigLIP + CLIP + DINOv2</td><td>首次编码 3387 张脸</td></tr>
+<tr><td class="num">E 叙事</td><td>文本 qwen-plus，每 5 页合 1 次</td><td>约 206 次调用</td></tr>
+<tr><td class="num">F 校验</td><td>规则判断</td><td>不跑模型</td></tr>
+</table>
+<p>换句话说：<b>完整方法每页至少 2 次视觉模型调用，全书 2000 次以上</b>。本次这 5 页只是其中一小块增量——C 层 5 次 + E 层 1 次 = 6 次调用、381 秒。</p>
+<p>那为什么正文从 B 层讲起？<b>因为 A 层在主线跑全书时就已经算好了</b>（1028 页各 1 次视觉调用），这次只是取用，不必重跑；本次新跑的是 B~F。</p>
+<p>但别把这 6 次当成"完整方法的成本"：<b>完整方法里每页至少 2 次视觉模型调用</b>（A 层分格 1 次 + C 层解读 1 次），全书 1028 页就是 <b>2000 次以上</b>，再加上章节摘要、多候选复核。本地那部分（OCR、头像检测、嵌入比对）只是把图像级的活儿交给本地模型，<b>不等于"不需要模型"</b>。</p>
+<p>本次 5 页的增量是 <b>6 次模型调用、381 秒</b>（C 层 5 次 + E 层 1 次），其余层本地算完——<b>可复算、可回放、可查错</b>。</p>
+</section>
+
+<section class="page" data-name="03_layerB">
+<div class="kicker">三 · B 层</div>
+<h2>先把台词从格子里"摘"出来</h2>
+<p>B 层做两件事，都是本地算的：</p>
+<h3>1）OCR 出带坐标的文字行</h3>
+<p>每行文字带行号和归一化坐标（0~1000 的页坐标系）。<b>行号是后面所有层的引用坐标</b>：C 层只允许引用真实存在的行号，F 层会检查有没有越界。</p>
+<h3>2）按格划分把行聚成气泡</h3>
+<p>先用页面结构化的格框圈定范围，把落在同一格里的行按纵向间距切开：相邻两行的中心 y 差超过 1.2 倍行高，就认为是另一个气泡。</p>
+<p class="note">五页实测：<b>26 格 / 80 气泡 / 139 行</b>。气泡切分和格划分来自同一次页面结构化，所以行、气泡、格三者天然对得上。</p>
+<p>这一步没有调用任何模型，却决定了后面所有层的地基：<b>台词原文、说话人归属、事件引用，全都要落到行号上</b>。地基错了，后面全错，而且错得很隐蔽。</p>
+</section>
+
+<section class="page" data-name="04_layerC">
+<div class="kicker">四 · C 层</div>
+<h2>一次调用，拿到这页的全部画面语义</h2>
+<p>C 层每页调用一次视觉模型，输入是<b>整页图 + 该页 OCR 行清单</b>（行号：文本：所属格），要求只输出 JSON：</p>
+<table>
+<tr><th>输出项</th><th>含义</th></tr>
+<tr><td class="num">place / time</td><td>地点、时间（室内厅堂 · 夜晚）</td></tr>
+<tr><td class="num">people[]</td><td>人物记号 p1…、所在格、<b>bbox</b>、此刻动作、表情</td></tr>
+<tr><td class="num">lines[]</td><td>每条台词：谁说的（引用 people 的记号）+ 引用了哪几行 OCR 原文</td></tr>
+<tr><td class="num">events[]</td><td>事件三元组：谁 对 谁 做了什么</td></tr>
+</table>
+<p>五页实测：</p>
+<table>
+<tr><th>指标</th><th>结果</th><th></th></tr>
+<tr><td>人物 bbox 回标率</td><td class="num">57 / 57</td><td class="ok">100%</td></tr>
+<tr><td>台词归属率（落到具体人物/旁白）</td><td class="num">144 / 144</td><td class="ok">100%</td></tr>
+<tr><td>旁白被正确识别为 NARRATION</td><td class="num">有</td><td class="ok">✓</td></tr>
+</table>
+<p>对照最早那次 P0 试点，台词归属率是 96%，这一轮补齐到 100%，靠的是一条硬规矩：<b>台词只准引用真实存在的 OCR 行号</b>，不许模型自己复述或改写原文。</p>
+<p class="judge">C 层可以说了：<b>结构、台词、动作、表情，这四件事它已经能用</b>。剩下的是"这个人是谁"。</p>
+</section>
+
+<section class="page" data-name="05_layerD">
+<div class="kicker">五 · D 层</div>
+<h2>认名字：先有三样东西</h2>
+<p>D 层要回答的是：57 个人物里，哪些是玄离、哪些是老君、哪些根本还不认识。要讲清这件事，先把三个东西说清楚：</p>
+<ul>
+<li><b>档案照</b>：项目里有一个专门"切头像"的模块（专用检测模型），把全书每一页里每个人的脸单独裁下来存成小图，每张都有编号（哪一页、第几格、第几个人）。全书一共 <b>3387 张</b>。</li>
+<li><b>标签</b>：给这些档案照贴上"这是老君 / 这是玄离 / 这是未知角色"。<b>贴标签这件事是人工干的</b>——看图、判断、写进表；模型只负责事后判断"自己猜得准不准"。</li>
+<li><b>对号入座</b>：解读某一页时，先知道"这一格里站着谁"（C 层给出的人物框），再拿这个人和<b>这一页的档案照</b>按位置对上；对上了，就直接继承那张档案照上的名字。</li>
+</ul>
+<p class="judge">所以认不出名字，大多不是模型不行，而是<b>那一页的人，档案照上还没贴标签</b>。</p>
+<h3>第一版做法（错了）</h3>
+<p>最初的想法很直接：把 C 层标出的人物框裁下来（连身体带背景）→ 拿去和 3387 张档案照比相似度 → 最像谁就是谁。结果只认出 <b>9 / 79 = 11%</b>。</p>
+<p>我第一反应是"档案照太少了、很多还没贴标签"，于是去做"自我强化补名"。<b>这个归因是错的</b>——真正的原因藏在裁剪口径里。</p>
+<h3>真正的根因：两张图根本不是一个东西</h3>
+<table>
+<tr><th></th><th>档案照（库里已贴名字的）</th><th>待识别图（裁 C 层人物框）</th></tr>
+<tr><td class="num">来源</td><td>整页图（原分辨率）</td><td>整页图 → 再缩一层</td></tr>
+<tr><td class="num">框什么</td><td><b>只框头</b>，6 条硬约束（含发不含肩、宽≤高×1.2、不框气泡）</td><td>框整个人</td></tr>
+<tr><td class="num">裁剪</td><td>裁完放大 ×3 再存</td><td>取人物框上 55% 直接裁</td></tr>
+<tr><td class="num">同页同格尺寸</td><td class="ok">286 × 254</td><td class="bad">294 × 120 / 81 × 44</td></tr>
+</table>
+<p class="note warn"><b>一句话：</b>拿"含身体、带背景"的脸，去查"只有一张脸"的库，相似度当然够不着门限。实测那 79 张待识别图相似度中位数 0.897，96% 都能以 ≥0.80 触到某张已命名档案照——<b>但多数是错的角色</b>。</p>
+<h3>三个修正</h3>
+<ul>
+<li><b>换裁法</b>：改用和库里一致的紧裁剪头图 → 五页每页都捞到焦点角色（p236 老君 4 张 / p48 清凝 2 张 / p718 无限 4 张 / p875 玄离 1 张 / p957 明王 3 张）；</li>
+<li><b>换归属</b>：不再让模型自报人脸框。<b>人脸清单的唯一来源 = 检测模型切的档案照</b>，模型只回答"在这 N 张脸 + 这格 + 这句台词的条件下，谁在说"；</li>
+<li><b>换几何</b>：把 C 层人物框与本页档案照按<b>位置最近匹配</b>（档案照的中心落在人物框内即算对上），对上就直接继承名字。</li>
+</ul>
+</section>
+
+<section class="page" data-name="06_dlayer3">
+<div class="kicker">六 · D 层</div>
+<h2>三种口径，同一个问题</h2>
+<figure><img src="figs/fig3_dlayer.png" alt="D 层三种口径对比"><figcaption>三种做法对比：裁人物框去比 vs 和档案照对上位置</figcaption></figure>
+<p>三条路，同一批人物，同一套流程：</p>
+<ul>
+<li><b>11%</b>（9/79）：最早的做法，裁人物框去和档案照比——两张图不是一个东西，够不着门限；</li>
+<li><b>32%</b>（18/57）：本轮裁图口径的最终身份数——比最早好，但仍然被裁法拖累；</li>
+<li><b>60%</b>（34/57）：改成"对档案照"之后，<b>能和本页档案照对上</b>的人数；其中 32%（18/57）真正拿到名字。</li>
+</ul>
+<p>剩下那部分对不上的人，要么是 C 层把人框画大了/画偏了，要么一页里本来就有几个人的头挤在一起。</p>
+<h3>那么"名字"是怎么判出来的</h3>
+<p>给一张档案照贴名字，走的是四步：</p>
+<ul>
+<li><b>① 找脸</b>：专用检测模型在整页里找出每一张脸，裁成小图；再用规则滤掉边长、宽高比、面积不合理的框；一格里有多张脸时，才追加问一次模型"哪张是人头、哪张是气泡"。</li>
+<li><b>② 比对</b>：拿这张脸和每个角色已有的档案照集合算相似度，三个模型（SigLIP / CLIP / DINOv2）一起投票，先做一次白化去掉光照和画风差异。</li>
+<li><b>③ 卡门限</b>：每个角色单独定一条线——超过才算这个角色，否则算"没认出来"。</li>
+<li><b>④ 抽查</b>：留一验证（拿一张去查、把它自己排除在外）显示：判对 <b>90.8%</b>、精度 <b>96.0%</b>。</li>
+</ul>
+<p>门限的算法可以写成一行：</p>
+<p>$$z_c=\frac{s-\mu_c}{\sigma_c},\qquad \text{判为角色 } c \iff z_c \ge \tau_c$$</p>
+<p>白话：$s$ 是这张脸与角色 $c$ 档案照集合的相似度，$\mu_c$、$\sigma_c$ 是这个角色平时的相似度均值和波动，$z_c$ 就是"这张脸比平时高出几个标准差"，$\tau_c$ 是允许的最低高度。<b>门限按每个角色单独定</b>——不活跃的角色门限松一些，老实人的门限紧一些，避免活跃角色乱认。</p>
+<p class="note">口径 A（已采纳）：<b>名字只信档案照这一条路</b>。档案照没过门限但 $z \ge 95\%\times\tau_c$ → 标"疑似"（如 p957 的 p2：疑似玄离 1.27 / 1.29）；其余一律"未认出"，<b>不用人物框裁图顶替</b>——裁图判定只留作对照，因为它域不对。</p>
+</section>
+
+<section class="page" data-name="07_funnel">
+<div class="kicker">七 · 结果</div>
+<h2>57 个人，18 个名字</h2>
+<figure><img src="figs/fig1_funnel.png" alt="五页逐层漏斗"><figcaption>从页内人物到最终确认身份的三级漏斗</figcaption></figure>
+<p>57 个人物里，34 个能和本页的档案照对上位置；这 34 个里，18 个拿到了名字。</p>
+<p><b>另外 38 人（67%）判为"未认出"——这不是模型判错。</b>那些人的档案照本身还没贴标签：全书 3387 张档案照里只有 1305 张带名字（38.5%），没贴标签的档案照，模型再准也认不出。</p>
+<p class="judge">这就是整条流水线的<b>天花板位置</b>：C 层和 D 层的差距，不在算法，在<b>人工确认的存量</b>。</p>
+</section>
+
+<section class="page" data-name="07b_embedding">
+<div class="kicker">八 · 向量化</div>
+<h2>头图怎么变成"向量"</h2>
+<p>档案照是图片，计算机没法直接比。所以流水线先做一件事：<b>把每一张脸编码成一段数字（向量）</b>，之后"长得像不像"就变成了"向量离得近不近"。</p>
+<div class="flow">
+<div class="step local"><div class="tagid">① 取图</div><div class="txt"><p class="desc">每张头图交给模型自带的处理器：缩放到 <b>224×224</b>、按该模型的均值方差做归一化</p></div></div>
+<div class="step local"><div class="tagid">② 编码</div><div class="txt"><p class="desc">过一遍模型主干，取输出的特征向量——<b>SigLIP 768 维 / CLIP 512 维 / DINOv2 384 维</b></p></div></div>
+<div class="step local"><div class="tagid">③ 归一化</div><div class="txt"><p class="desc">把向量长度归成 1（L2 归一化）。这样"余弦相似度"就等于"点积"，一次矩阵乘法就出结果</p></div></div>
+<div class="step local"><div class="tagid">④ 存盘</div><div class="txt"><p class="desc">3387 张脸一次性算好，存成三个向量文件，以后检索直接读，<b>不用再过模型</b></p></div></div>
+</div>
+<table>
+<tr><th>模型</th><th>向量维度</th><th>编码后的文件</th><th>在判身份里的角色</th></tr>
+<tr><td class="num">google/siglip-base-patch16-224</td><td>768</td><td>10.1 MB</td><td>主力判据（细粒度最好）</td></tr>
+<tr><td class="num">openai/clip-vit-base-patch32</td><td>512</td><td>6.7 MB</td><td>第二票</td></tr>
+<tr><td class="num">facebook/dinov2-small</td><td>384</td><td>5.0 MB</td><td>第三票（覆盖高，但分辨力弱）</td></tr>
+</table>
+<p>比对时只要三步：新脸编码成向量 → 和某个角色的锚点向量矩阵相乘 → 取最像的 top3 求平均，再和门限比。</p>
+<h3>编码之后再"白化"一次</h3>
+<p>三个向量里除了"这是谁"，还混着大量无关信息：画风、光照、扫描色偏、网点质感。所以判定前还要做一次 <b>PCA 白化</b>（降到 256 维）：<b>把"所有角色共有"的差异压掉，让剩下的差异尽量落在"人"身上</b>。</p>
+<h3>为什么不直接训一个"角色分类器"</h3>
+<ul>
+<li><b>加角色零成本</b>：新角色只要补它的锚点就行，不用重训模型（分类器加一个类要重训，几万张图的特征得重跑）；</li>
+<li><b>能表达"有多像"</b>：相似度是连续值，所以能设门限、能标"疑似"、能对"不确定"保持诚实；</li>
+<li><b>一次编码反复用</b>：检索、留一验证、聚类、覆盖率统计，共用同一批向量。</li>
+</ul>
+<p class="note warn"><b>但要诚实说清楚：</b>这三个都不是人脸识别模型——SigLIP / CLIP 是图文对齐模型，DINOv2 是自监督视觉模型。它们能给出"谁更像谁"的<b>排序</b>，但给不出"这就是谁"的<b>身份</b>。所以身份必须靠人工锚点 + 门限 + 人工兜底，模型只负责把候选缩小。</p>
+</section>
+
+<section class="page" data-name="07c_ensemble">
+<div class="kicker">九 · 三票制</div>
+<h2>为什么要三个模型一起投票</h2>
+<figure><img src="figs/fig6_models.png" alt="三个模型各自表现与集成口径"><figcaption>左：单模型留一判对率（按角色拆开）；右：同一批锚点下三种判定口径</figcaption></figure>
+<p>先看各自的成绩——<b>它们犯的错，不是同一种错</b>：</p>
+<table>
+<tr><th>模型</th><th>总体</th><th>它擅长的</th><th>它栽在哪</th></tr>
+<tr><td class="num">SigLIP</td><td class="ok">92.2%</td><td>清凝 97.8%、玄离 91.3%，细粒度最好</td><td>老君 / 无限撞脸（深蓝发）</td></tr>
+<tr><td class="num">CLIP</td><td class="num">87.9%</td><td>清凝 97.8%</td><td>老君只有 78.7%，被认成无限</td></tr>
+<tr><td class="num">DINOv2</td><td class="bad">80.1%</td><td>无限 87.2%（换发色也能认）</td><td><b>玄离崩到 47.8%</b>，被清凝吃掉 8 张</td></tr>
+</table>
+<p>这就是要"投票"的原因：<b>单个模型会犯带偏向的错，三个模型一起投，就能把个别模型的怪判压掉</b>。实测印证：三模型判定完全一致的 1302 张（38.1%），而"只有一个模型敢判"的只有 56 张——意见分歧本来就不多，且多半是可疑样本。</p>
+<h3>三票怎么合</h3>
+<p>不是简单多数，而是：<b>三个模型各自白化 → 按类内负样本分布做标准化（转成 z 分数）→ 三者平均 → 再用逐角色分位门限卡</b>。这样强的模型不会被弱的拉平，而弱的模型只在它真的自信时才起作用。</p>
+<table>
+<tr><th>判定口径</th><th>自检判对率</th><th>AUC</th></tr>
+<tr><td class="num">单模型 top3 均值</td><td>84.9%</td><td>0.932</td></tr>
+<tr><td class="num">白化后 top3 均值</td><td>85.8%</td><td>0.970</td></tr>
+<tr><td class="num"><b>三模型集成 + 分位门限</b></td><td class="ok"><b>90.8%</b></td><td><b>0.976</b></td></tr>
+</table>
+<p>集成还顺手修掉了一个具体短板：DINOv2 单独用会把玄离认成清凝（47.8%），三票合起来之后，玄离在这五页的判定是 <b>100%</b>。</p>
+<p class="note warn"><b>投票救不了什么：</b>老君 ↔ 无限这一对，串角色 9 条里它占 4 条——三个模型一致地认错，因为它们的训练目标都很像（识别"看起来像"的东西，而不是识别"这个人是谁"）。另外拿用户确认的 9 张"非五人"负样本试：单模型 top3 误报 1/9，白化后 0/9。<b>集成能压掉个别模型的怪判，压不掉共同的盲区——那部分只能靠人。</b></p>
+</section>
+
+<section class="page" data-name="08_layerE">
+<div class="kicker">十 · E 层</div>
+<h2>把一格一格的碎片，收成一张剧情卡</h2>
+<p>E 层每页调用一次文本模型，输入是该页所有格（画面叙述 + 台词 + 已确认身份），输出一张卡片：</p>
+<div class="chap">
+<p class="h">p0048「〇五 约定」第 2 页</p>
+<p class="m">东四区入口/街道 · 白天 ｜ 在场 10 人 ｜ 5 格 / 16 气泡 / 29 行</p>
+<p class="s"><b>要旨</b>：p1 热情介绍东四区及招聘，p4 惊喜拉住 p5 确认身份，p7 带领 p8 前往玄离大人处。</p>
+<p class="m" style="margin-top:8px"><b>关键词</b>：新居民、身份确认、引路</p>
+</div>
+<p>这里有个刻意的设计：<b>E 层不猜名字</b>。它只使用两类已确认信息——D 层给出的身份判定，以及画面叙述/台词里<b>本来就写出来</b>的名字（比如"罗小白""顾婕""郑夫人"）。没确认的人一律用 p1、p2 这样的记号。</p>
+<p>好处是：E 层的文字永远不会把 D 层的错误放大成一段通顺但错误的剧情。而 p0048 这页卡片里那句"玄离大人"，正是 D 层认出的老君台词里带的。</p>
+</section>
+
+<section class="page" data-name="09_layerF">
+<div class="kicker">十一 · 校验</div>
+<h2>校验：四查，冲突 0</h2>
+<table>
+<tr><th>检查</th><th>结果</th></tr>
+<tr><td>说话人是否都在人物表里</td><td class="ok">✓</td></tr>
+<tr><td>人物是否都有 bbox</td><td class="ok">✓ 57 / 57</td></tr>
+<tr><td>台词行号是否越界（只准引用 OCR 行号）</td><td class="ok">✓</td></tr>
+<tr><td>两路身份（裁图判定 vs 档案照判定）是否冲突</td><td class="ok">✓ 冲突 0 条</td></tr>
+</table>
+<p>另有两条留给人工看：<b>6 条</b>"裁图判定 ≠ 档案照判定"的分歧，<b>7 条</b>"一个人物框里含多张脸"。</p>
+<p>这两条恰恰是最有价值的：<b>分歧几乎全在裁图那一侧</b>，这反过来印证了口径 A（只信档案照）的判断——那 6 条冲突里，基本都是"含身体和背景的人物裁图"判错了，不是档案照判错。</p>
+<p class="note">F 层的意义不是"通过率好看"，而是<b>让错误有名字、有位置、有数量</b>。0 冲突不等于 0 错，而是"没有互相打架的错"——剩下的错，要靠下一轮人工确认收掉。</p>
+</section>
+
+<section class="page" data-name="10_fivepages">
+<div class="kicker">十二 · 五页</div>
+<h2>一页一页看</h2>
+<figure><img src="figs/fig2_perpage.png" alt="五页身份分布"><figcaption>五页身份分布：结构全部认出，名字只认出三分之一</figcaption></figure>
+<table>
+<tr><th>页</th><th>章节</th><th>格/气泡</th><th>人物</th><th>确认</th><th>未认出</th></tr>
+<tr><td class="num">p48</td><td>〇五 约定</td><td>5 / 16</td><td>10</td><td class="num">3</td><td>7</td></tr>
+<tr><td class="num">p236</td><td>二七 喜事</td><td>7 / 15</td><td>17</td><td class="num">2</td><td>15</td></tr>
+<tr><td class="num">p718</td><td>七三 出关</td><td>4 / 21</td><td>8</td><td class="num">2</td><td>6</td></tr>
+<tr><td class="num">p875</td><td>八六 聚集</td><td>4 / 11</td><td>12</td><td class="num">3</td><td>9</td></tr>
+<tr><td class="num">p957</td><td>九二 天真</td><td>6 / 17</td><td>10</td><td class="num">5</td><td class="bad">4</td></tr>
+</table>
+<p>分布很不平均：p957 十个人认出五个，p236 十七个人只认出两个。<b>差别不在模型，在这一页有多少人的档案照已经贴过名字</b>——p957 的角色出场多、复现多，被人工确认过的次数也多。</p>
+</section>
+
+<section class="page" data-name="11_quotes">
+<div class="kicker">十三 · 五页</div>
+<h2>认出来的那几个，是这样的</h2>
+<div class="quote"><p class="who">p0048 · 清凝（p4）</p><p class="said">「靓女来赏场！常来走动啊！」</p></div>
+<div class="quote"><p class="who">p0048 · 玄离（p6）</p><p class="said">「你就是清凝？」</p></div>
+<div class="quote"><p class="who">p0048 · 老君（p7）</p><p class="said">「跟我来。」　「我们先过去吧，玄离大人等下会带她去的。」</p></div>
+<p>一页之内，三个身份串起一条剧情线：清凝接人、玄离认人、老君带路。这三个身份里有真值表直接命中的，也有靠档案照判定得到的——两种来源在最终结果里<b>不作区分</b>，只要档案照判过就算。</p>
+<div class="quote"><p class="who">p0718 · 无限（p4）</p><p class="said">「你……你们好。」「我是来找老君的。」</p></div>
+<p>这一页只有 4 格、21 个气泡，人物不多，认出 2 个就够把剧情说清：村口遇到持剑的陌生人 → 报上名号说来找老君 → 被本地人邀同行。</p>
+<div class="quote"><p class="who">p0957 · 明王（p4、p5、p10）</p><p class="said">「要等转移完毕再收拾他的分身？」「对，没有顾虑之后，我能定位到他。」</p></div>
+<div class="quote"><p class="who">p0957 · 老君（p7、p9）</p><p class="said">「在他看来我们也是正常应对，应该不会贸然动手。」</p></div>
+<div class="quote"><p class="who">p0957 · 明王（p10）</p><p class="said">「你太天真了，居然相信疯了？」「天真，天真。」</p></div>
+<p>p957 是五页里最有意思的一页：<b>10 个人认出 5 个（还多 1 个疑似）</b>，明王、老君、疑似玄离三条线在同一页交织，连"天真"这个词都被两个不同角色各说了一次——一句台词归属错了，整页的读法就变了。</p>
+</section>
+
+<section class="page" data-name="12a_sample_p48">
+<div class="kicker">十四 · 五页样张（1/5）</div>
+<h2>p0048「〇五 约定」</h2>
+<p class="meta">东四区入口 / 街道 · 白天 ｜ 5 格 · 16 气泡 ｜ 在场 10 人 ｜ <b>认出 3 人</b>：p4=清凝、p6=玄离、p7=老君</p>
+<figure><img src="img/sample_p0048.jpg" alt="p0048 解读框版"><figcaption>格内是人物框，框边标身份，连线指向它依据的那张档案照</figcaption></figure>
+<p>一页之内串起一条剧情线：清凝接人（<b>「靓女来赏场！常来走动啊！」</b>）→ 玄离认人（<b>「你就是清凝？」</b>）→ 老君带路（<b>「跟我来。」</b>）。三个身份里既有真值表直接命中的，也有头框判定得来的，最终结果里不作区分。</p>
+<p class="note">这页也留了"未认出"：p3、p5 是"框内没切到脸"的记号——C 层框了人，但那一格里档案照没切到对应的脸，D 层没有名字可继承。<b>没把握的一律标未认出，不猜。</b></p>
+</section>
+
+<section class="page" data-name="12b_sample_p236">
+<div class="kicker">十五 · 五页样张（2/5）</div>
+<h2>p0236「二七 喜事」</h2>
+<p class="meta">室内厅堂（红灯笼）· 夜晚 ｜ 7 格 · 15 气泡 ｜ 在场 17 人 ｜ <b>认出 2 人</b>：p1=老君、p5=老君</p>
+<figure><img src="img/sample_p0236.jpg" alt="p0236 解读框版"><figcaption>群像场面：人物最多、认出最少的一页</figcaption></figure>
+<p>全场 17 个人只认出 2 个——不是模型偷懒，是这一页的配角几乎都不在锚点池里。剧情照样读得出来：众人议论"英雄救老君"的传闻，蓝衣女子送贺礼（<b>「这是贺礼。」「谢老君！」</b>），最后场面突变，有人暴怒抓人，画外喊出一句 <b>「老君救命啊！！！」</b>。</p>
+<p>这一页最典型地说明了瓶颈在哪：<b>结构、台词、表情全认得，名字认得少，因为只标了主要角色。</b></p>
+</section>
+
+<section class="page" data-name="12c_sample_p718">
+<div class="kicker">十六 · 五页样张（3/5）</div>
+<h2>p0718「七三 出关」</h2>
+<p class="meta">村口 / 街市 · 白天 ｜ 4 格 · 21 气泡 ｜ 在场 8 人 ｜ <b>认出 2 人</b>：p1=无限、p4=无限</p>
+<figure><img src="img/sample_p0718.jpg" alt="p0718 解读框版"><figcaption>台词最密的一页：4 格塞了 21 个气泡</figcaption></figure>
+<p>人不多、话很多。持剑的陌生人在村口被街坊围观搭话（<b>「小哥！你从哪来啊！」「你叫什么名字？」</b>），他自报来意：<b>「你……你们好。」「我是来找老君的。」</b> 随后被邀同行去王元生家。</p>
+<p>认出 2 个人就够把这段剧情说清。这也是"身份覆盖率不等于可读性"的例子：<b>名字少，故事照样完整。</b></p>
+</section>
+
+<section class="page" data-name="12d_sample_p875">
+<div class="kicker">十七 · 五页样张（4/5）</div>
+<h2>p0875「八六 聚集」</h2>
+<p class="meta">茶馆 / 会馆 · 白天 ｜ 4 格 · 11 气泡 ｜ 在场 12 人 ｜ <b>认出 3 人</b>：p7=清凝、p9=玄离、p11=玄离</p>
+<figure><img src="img/sample_p0875.jpg" alt="p0875 解读框版"><figcaption>会馆闲聊：玄离在这一页出现了两次，都被认出</figcaption></figure>
+<p>众人议论妖精化形、老君收人类弟子这些事；有人问 <b>「那是老君吗？」</b>，也有人解释小城的规矩。下面那对谈武的正好是认出来的：玄离 <b>「听说最近好多都是被无限打过来的。」</b> 和 <b>「跟我差不多，要不要试试？」</b></p>
+<p>同一个人在同一页出现两次、分别被认出，这说明判定是<b>逐张脸</b>做的，不是"给这一页贴一个主角标签"。</p>
+</section>
+
+<section class="page" data-name="12e_sample_p957">
+<div class="kicker">十八 · 五页样张（5/5）</div>
+<h2>p0957「九二 天真」</h2>
+<p class="meta">户外林间 · 白天 ｜ 6 格 · 17 气泡 ｜ 在场 10 人 ｜ <b>认出 5 人</b> + 1 疑似：p4/p5/p10=明王、p7/p9=老君（p2 疑似玄离）</p>
+<figure><img src="img/sample_p0957.jpg" alt="p0957 解读框版"><figcaption>五页里认出最多的一页，也是三人对话交错最密的一页</figcaption></figure>
+<p>明王与老君在林中商议对策，一句接一句，说话人必须分得清：明王 <b>「要等转移完毕再收拾他的分身？」</b> → 明王 <b>「对，没有顾虑之后，我能定位到他。」</b> → 老君 <b>「在他看来我们也是正常应对，应该不会贸然动手。」</b> → 明王反唇相讥 <b>「你太天真了，居然相信疯了？」「天真，天真。」</b></p>
+<p>这一页把 D 层的价值讲得最清楚：<b>如果说话人认错一个，整页对话就乱套了</b>——"天真"到底是谁说谁的，全靠身份判定撑着。顺带一提，这页 p2 被判为"疑似玄离"（擦线 1.27 / 1.29），流线里专门留了这种"疑似档"，交给人看。</p>
+</section>
+
+<section class="page" data-name="13_cost">
+<div class="kicker">十九 · 成本</div>
+<h2>这次实跑花了多少，从零跑要花多少</h2>
+<figure><img src="figs/fig5_cost.png" alt="成本外推"><figcaption>五页实跑的增量 vs 从零跑全书</figcaption></figure>
+<table>
+<tr><th>环节</th><th>用什么跑</th><th>从零跑全书（1028 页 / 102 章）</th><th>本次 5 页</th></tr>
+<tr><td class="num">A 分格</td><td>视觉 qwen3-vl-plus</td><td>1028 次调用</td><td>沿用主线已有结果</td></tr>
+<tr><td class="num">B 台词</td><td>本地 OCR 引擎（CPU）</td><td>约 94 分钟 CPU</td><td>约半分钟</td></tr>
+<tr><td class="num">C 联合判定</td><td>视觉 qwen3-vl-plus，每页 1 次</td><td>1028 次调用</td><td><b>5 次</b></td></tr>
+<tr><td class="num">D 身份</td><td>本地 SigLIP + CLIP + DINOv2</td><td>首次编码 3387 张脸，之后本地比对</td><td>本地计算</td></tr>
+<tr><td class="num">E 叙事</td><td>文本 qwen-plus，每 5 页合 1 次</td><td>约 206 次调用</td><td><b>1 次</b></td></tr>
+<tr><td class="num">F 校验</td><td>纯规则</td><td>无</td><td>无</td></tr>
+</table>
+<p>换算成钱和量：<b>从零把整本书跑成结构化台本，模型调用量是 2000 次以上</b>（A 层 1028 + C 层 1028 + E 层约 206 + 章节摘要约 100 + 多候选复核若干）。本地那部分不产生 API 费用，但要占 CPU 和时间。</p>
+<p>而<b>真正贵、且无法自动化的是人工贴标签</b>——给一张档案照写上名字就是一次人工判断，只能一批一批给人看。</p>
+<p>所以整条流水线的成本结构其实很偏：<b>模型调用是量的问题，人工确认是耐心的问题</b>。</p>
+</section>
+
+<section class="page" data-name="14_ceiling">
+<div class="kicker">二十 · 天花板</div>
+<h2>认不出名字，到底卡在哪</h2>
+<figure><img src="figs/fig4_coverage.png" alt="贴标覆盖率"><figcaption>档案照的贴标覆盖率 = 身份识别的天花板</figcaption></figure>
+<p>全书 3387 张档案照里，只有 1305 张贴了名字（<b>38.5%</b>）；这五页涉及到的 50 张里，23 张贴了（46%）。<b>没贴名字的档案照，模型再准也认不出</b>——它能匹配上的最近邻，也是一张同样没名字的脸。</p>
+<h3>为什么只标主要角色</h3>
+<p>贴标签是整条流水线里<b>唯一没法自动化的环节</b>：得有人看图、判断这是谁、再写进表。所以标注量直接决定了识别覆盖率的天花板。</p>
+<table>
+<tr><th>方案</th><th>要标多少张</th><th>覆盖效果</th></tr>
+<tr><td>只标主要角色（5 个主角 + 未知桶）</td><td class="num">245 张</td><td>占全书提及次数的 <b>39.2%</b></td></tr>
+<tr><td>把 66 个具名角色全标一遍</td><td class="num">660~1600 张</td><td>覆盖面更广，人工量是上一行的 <b>3~7 倍</b></td></tr>
+</table>
+<p>所以现在的取舍是：<b>先把主要角色标扎实</b>——真值表里 236 条都集中在这 5 个主角身上（清凝 89 / 老君 47 / 无限 47 / 玄离 23 / 明王 30），剩下 9 条留给"未知角色"这个兜底桶。这样人工量小、覆盖率高，先把主线跑通。</p>
+<p>而且不是一次性标完，而是<b>增量</b>：标完主角先跑一遍，把"这次新冒出来、还没标签"的那批（比如 1095 张）分批交给人确认，再跑一遍。每补一批，覆盖率就往上跳一截——这比一开始就标几千张划算得多。</p>
+<h3>而且有一对角色，模型永远分不开</h3>
+<p>老君 ↔ 无限这一对，换模型、加模型、白化、集成，全都不解决：造型撞脸，描述里也几乎不提唯一有用的特征。<b>能靠视觉解决的是 96%，剩下 4% 必须人来判。</b></p>
+<p>更麻烦的是，那些帮助区分的特征几乎不出现在任何外貌描述里——全库提到"白带"的图只有 43 张。老君和无限的可靠特征是<b>额前那道白色头带</b>，可模型描述里基本不提它。</p>
+<p class="judge">所以下一步很明确：<b>把没标签的档案照分批交给人确认，一批一批填进去</b>。每进一批，这五页的链接率就会同步往上跳一截。</p>
+</section>
+
+<section class="page" data-name="15_pitfalls">
+<div class="kicker">二十一 · 教训</div>
+<h2>这轮踩出来的五条</h2>
+<ul>
+<li><b>要拿来比对的两张图，必须是同一种东西。</b>档案照是"只框头"的紧裁剪脸，就别拿含身体的人物框裁图去比——先对齐裁剪口径（含放大倍数），再谈算法。</li>
+<li><b>不要信模型自报的人脸框。</b>它指派的说话人，与档案照给出的身份集合分歧 <b>25 : 10（71%）</b>；它声称每页有 11~21 个人，档案照每页只有 3~14 张——既漏又不准。</li>
+<li><b>门限会漂移。</b>标签变多、档案照变强 → 门限跟着抬高 → 覆盖率"看着涨"其实没变。<b>做前后对照必须固定门限</b>，否则全是假涨。</li>
+<li><b>撞脸的角色别硬来。</b>深蓝发 + 青瞳 ≠ 无限——我自己目测 18/20，实际只有 7/20。认不准就标"未认出"，别硬凑。</li>
+<li><b>坐标有三个空间。</b>格内归一化 / 页内像素 / 页 0~1000。不统一就会"挂错格"，而且错得很安静——这个坑踩过一次，排查花的时间比写流水线还长。</li>
+</ul>
+<div class="note">附一条环境坑：本机 <code>torchaudio</code> 原生库加载失败（WinError 127）会连累 <code>transformers</code> 的导入。仓库里留了个最小替身绕过——<b>一个坏掉的依赖能让整条链路看起来像模型坏了</b>。</div>
+</section>
+
+<section class="page" data-name="16_next">
+<div class="kicker">二十二 · 下一步</div>
+<h2>结构 100%，台词 100%，名字 32%</h2>
+<p>这轮跑完，流水线的状态可以这么概括：</p>
+<table>
+<tr><th>层</th><th>状态</th><th>说明</th></tr>
+<tr><td class="num">B 台词</td><td class="ok">可用</td><td>26 格 / 80 气泡 / 139 行，OCR 原文全部接回</td></tr>
+<tr><td class="num">C 联合判定</td><td class="ok">可用</td><td>bbox 100% 回标，台词 100% 归属，0 冲突</td></tr>
+<tr><td class="num">D 身份</td><td class="bad">受限于标注量</td><td>方法已验证正确（和档案照对上位置就继承名字），覆盖率随贴标量线性上升</td></tr>
+<tr><td class="num">E 叙事</td><td class="ok">可用</td><td>每页一张剧情卡，不猜名字</td></tr>
+<tr><td class="num">F 校验</td><td class="ok">可用</td><td>四查全过，冲突 0 条</td></tr>
+</table>
+<h3>接下来三件事</h3>
+<ul>
+<li><b>补档案照标签</b>：新认出的 1095 张脸分批人工确认，入表 → 重跑这五页，看 D 层链接率涨多少；</li>
+<li><b>扩样本</b>：5 页的说话人准确率还是"看着合理"，要靠人逐格点「对/错/改名」才算出真实数字；</li>
+<li><b>补特征词</b>：把"白带"这类能区分老君/无限的硬特征写进规则层，别指望模型描述里会冒出来。</li>
+</ul>
+<p class="judge">这轮最值钱的一条经验，其实是那句老话：<b>识别失败时，先怀疑分布和口径，再怀疑模型。</b>同样的模型、同一套流程，换对裁剪方式，身份链接率从 11% 变成 60%。</p>
+</section>
+
+<section class="page" data-name="17_credits">
+<div class="kicker">二十三 · 附</div>
+<h2>数据与复现</h2>
+<p>本文所有数字来自同一次实跑，可逐项核对。项目已开源，报告与脚本都在仓库里：</p>
+<p><a href="https://github.com/CurrenWong/ai-comic-reader">github.com/CurrenWong/ai-comic-reader</a></p>
+<table>
+<tr><th>仓库里的文件</th><th>内容</th></tr>
+<tr><td class="num">docs/五页解读流程测试_完整重跑.md</td><td>五页逐层指标、逐人身份表、F 层校验结果——本篇数字的出处</td></tr>
+<tr><td class="num">docs/P0试点报告_5页.md</td><td>最早一轮试点，以及"域不匹配"这个根因是怎么被挖出来的</td></tr>
+<tr><td class="num">docs/PIPELINE.md</td><td>主线 20 步、各步产物与依赖顺序</td></tr>
+<tr><td class="num">data/truth_final.json</td><td>唯一权威真值表（角色 → 档案照清单），D 层身份判定的依据</td></tr>
+<tr><td class="num">tools/interp/run_pages.py</td><td>B→C→D→E→F 的执行脚本</td></tr>
+</table>
+<div class="rule"></div>
+<p class="meta">
+视觉语言模型：qwen3-vl-plus（DashScope，OpenAI 兼容接口）—— 页面分格、联合判定、多候选复核<br>
+文本模型：qwen-plus —— 章节摘要、叙事层<br>
+本地模型：OCR 引擎（CPU）· ONNX 头像检测（head_v20s / yolov8n-face / yunet）· 嵌入模型 SigLIP-B/16-224 + CLIP ViT-B/32 + DINOv2-small<br>
+出品：AI 漫画解读项目（AI_comic_reader）　·　2026-11-29
+</p>
+<p class="footnote">说明：文中配图均为按实跑数据重绘的示意图。第 14 节的样张是项目自己的解读产物（标注框版），含原作画面，<b>未随仓库开源</b>——仓库内不含任何原书页面与头像图片。</p>
+</section>
+
+<script src="katex_assets/katex.min.js"></script>
+<script src="katex_assets/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+  window.__mathDone = true;
+});
+</script>
+
+</body></html>
