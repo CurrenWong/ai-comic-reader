@@ -94,3 +94,21 @@
   对齐方案：短中文片段字符重叠太多，整页塌成一组，已弃用；最终改用「让 VLM 直接输出气泡→行号映射」）
 
 > 留在 `tools/util/` 的是**当前流程在用**的，每个在 `docs/REPO.md` 第二节有一句话说明。
+
+## 五页解读成文（2026-11-29）的一次性探查/抽取脚本
+
+为写「漫画解读流水线 + 五页实跑」那篇长文（文章成品在工作区 `articles/comic-pages5/`，不在本仓库），
+跑完即归档，结论已写进文章与 `docs/五页解读流程测试_完整重跑.md`：
+
+- survey_article_src.py —— 列出候选文档大小与 `data/tmp` 里与五页相关的产物，找文章素材
+- survey_interp.py —— 列 `tools/interp/`（解读侧脚本）与 `data/tmp/interp5c/`（五页产物）结构
+- survey_pages5_out.py —— 定位五页结果目录与 `data/tmp` 根下的文件
+- read_pages5.py —— 读 `data/tmp/pages5.json`（实测是混淆度矩阵，不是逐页结果）
+- extract_article_data.py —— 从《五页解读_完整版.md》抽逐页精确数字（格/气泡/行/人物/确认/疑似/未认出）
+- extract_quotes.py —— 从同一份 md 的「逐格台本」抽每页台词（带说话人与身份）
+- audit_models_used.py —— 盘点**完整方法**用到的全部模型 + 全书规模（1028 页 / 102 章）
+  （用于纠正"本地复用=不要模型"的误导表述：A 层分格每页 1 次视觉调用、C 层每页 1 次、E 层每 5 页 1 次文本调用）
+- check_A_layer.py —— 查 A 层（分格层）在项目里的定义，以及五页产物是否已进仓库
+
+> 提醒：`data/tmp/` **不在 git 里**（.gitignore），所以上面脚本依赖的 `data/tmp/interp5c/` 对外不可见；
+> 对外引用请用仓库内的 `docs/五页解读流程测试_完整重跑.md` 与 `docs/P0试点报告_5页.md`。
